@@ -9,6 +9,7 @@ import androidx.core.text.color
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityLoginBinding
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.register.RegisterActivity
 
 class LoginActivity : AppCompatActivity() {
@@ -27,6 +28,10 @@ class LoginActivity : AppCompatActivity() {
         binding.header.buttonBack.setOnClickListener { finish() }
         binding.buttonRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
+        }
+        // TODO: validate credentials before opening Home.
+        binding.buttonLogin.setOnClickListener {
+            startActivity(Intent(this, HomeActivity::class.java))
         }
         // TODO: login, forgot password, Google sign-in (needs backend).
     }

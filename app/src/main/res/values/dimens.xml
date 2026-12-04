@@ -50,4 +50,6 @@
     <dimen name="chip_icon">16dp</dimen>
     <dimen name="info_icon">40dp</dimen>
     <dimen name="info_icon_padding">10dp</dimen>
+    <dimen name="hero_height">280dp</dimen>
+    <dimen name="dot_inset">10dp</dimen>
 </resources>

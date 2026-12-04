@@ -46,4 +46,36 @@
     <string name="business_description">Pencatatan kas, inventori, dan QRIS instan tanpa biaya admin.</string>
     <string name="has_account">Sudah punya akun?</string>
     <string name="login_link">Masuk</string>
+    <string name="action_notification">Notifikasi</string>
+    <string name="action_qr">Tampilkan kode QR toko</string>
+    <string name="action_share">Bagikan katalog</string>
+    <string name="action_hide_balance">Sembunyikan saldo</string>
+    <string name="action_show_balance">Tampilkan saldo</string>
+    <string name="home_greeting">Selamat Pagi,</string>
+    <string name="home_store_name">Toko Berkah Utama</string>
+    <string name="home_balance_title">Saldo Penjualan</string>
+    <string name="home_balance_growth" formatted="false">+12%</string>
+    <string name="home_balance_amount">Rp 12.500.000</string>
+    <string name="home_balance_hidden">Rp ••••••••</string>
+    <string name="home_withdraw">Tarik</string>
+    <string name="home_payment_status">Tunai &amp; QRIS aktif</string>
+    <string name="home_updated_at">Update: Hari ini 09:41</string>
+    <string name="home_setup_title">Persiapan Usaha</string>
+    <string name="home_setup_progress" formatted="false">50% Selesai</string>
+    <string name="home_next_step">LANGKAH SELANJUTNYA</string>
+    <string name="home_next_step_text">Lengkapi Legalitas NIB &amp; Pajak</string>
+    <string name="home_continue">Lanjut</string>
+    <string name="home_pos">Catat POS</string>
+    <string name="home_status_title">Status Operasional</string>
+    <string name="home_open">Buka</string>
+    <string name="home_closed">Tutup</string>
+    <string name="home_orders_title">2 Pesanan Baru Masuk</string>
+    <string name="home_orders_text">Siap diproses &amp; dikemas</string>
+    <string name="home_check">Cek</string>
+    <string name="home_promo_badge">Fitur Unggulan UMKM</string>
+    <string name="home_promo_title">Tingkatkan Omzet dengan E-Katalog Online</string>
+    <string name="home_promo_text">Bagikan link tokomu ke WhatsApp pelanggan tanpa biaya transaksi tambahan.</string>
+    <string name="home_promo_button">Buat Sekarang</string>
+    <string name="home_products_title">Produk Terlaris</string>
+    <string name="home_see_all">Lihat Semua</string>
 </resources>
