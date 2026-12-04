@@ -110,4 +110,28 @@
         <item name="android:stateListAnimator">@null</item>
         <item name="android:elevation">@dimen/card_elevation</item>
     </style>
+    <style name="Widget.MitraUMKM.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Chip</item>
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeWidth">@dimen/input_stroke</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipMinHeight">@dimen/avatar_size</item>
+        <item name="chipCornerRadius">@dimen/button_height</item>
+    </style>
+    <style name="TextAppearance.MitraUMKM.Chip" parent="TextAppearance.MitraUMKM.Label">
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="TextAppearance.MitraUMKM.Tag" parent="TextAppearance.MitraUMKM.Label">
+        <item name="android:textSize">@dimen/text_tag</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MitraUMKM.Subtitle" parent="TextAppearance.MitraUMKM.Label">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+    </style>
 </resources>

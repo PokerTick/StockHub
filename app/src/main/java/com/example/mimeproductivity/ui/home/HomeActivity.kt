@@ -6,9 +6,6 @@ import android.text.style.RelativeSizeSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -16,6 +13,9 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityHomeBinding
 import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.ui.common.openTab
+import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
 
 class HomeActivity : AppCompatActivity() {
@@ -27,11 +27,9 @@ class HomeActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        applyInsets()
-
-        binding.nav.bottomNav.selectedItemId = R.id.nav_home
-        // Other tabs have no screen yet, so keep Beranda selected.
-        binding.nav.bottomNav.setOnItemSelectedListener { it.itemId == R.id.nav_home }
+        binding.root.padForMainScreen(binding.nav.root)
+        setUpTabs(binding.nav.bottomNav, R.id.nav_home)
+        binding.setup.shortcutStock.setOnClickListener { openTab(R.id.nav_stock) }
 
         val (first, second) = viewModel.topProducts
         binding.products.productFirst.show(first)
@@ -43,15 +41,6 @@ class HomeActivity : AppCompatActivity() {
         binding.buttonToggleBalance.setOnClickListener { viewModel.toggleBalance() }
         observeBalance()
         // TODO: remaining buttons and navigation to other screens.
-    }
-
-    // BottomNavigationView already pads itself for the bottom system bar.
-    private fun applyInsets() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(left = bars.left, top = bars.top, right = bars.right)
-            insets
-        }
     }
 
     private fun observeBalance() {

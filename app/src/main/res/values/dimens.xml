@@ -52,4 +52,9 @@
     <dimen name="info_icon_padding">10dp</dimen>
     <dimen name="hero_height">280dp</dimen>
     <dimen name="dot_inset">10dp</dimen>
+    <dimen name="product_image">68dp</dimen>
+    <dimen name="tag_padding">2dp</dimen>
+    <dimen name="text_tag">10sp</dimen>
+    <dimen name="decoration_size">56dp</dimen>
+    <dimen name="decoration_offset">-16dp</dimen>
 </resources>
