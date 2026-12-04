@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">MIME Productivity</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_guide">Panduan</string>
+    <string name="nav_finance">Keuangan</string>
+    <string name="nav_stock">Stok</string>
+    <string name="nav_add">Tambah data baru</string>
 </resources>
