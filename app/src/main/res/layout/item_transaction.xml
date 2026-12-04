@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_sm">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="@dimen/space_lg">
+        <ImageView android:id="@+id/icon_type" android:layout_width="@dimen/transaction_tile" android:layout_height="@dimen/transaction_tile" android:padding="@dimen/transaction_tile_padding" android:importantForAccessibility="no" tools:src="@drawable/ic_bag" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="@dimen/space_md" android:orientation="vertical">
+            <TextView android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MitraUMKM.Title" android:textSize="@dimen/text_body" tools:text="Penjualan Dimsum" />
+            <TextView android:id="@+id/text_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" tools:text="Hari ini, 14:20" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/text_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MitraUMKM.Title" tools:text="+Rp 45.000" />
+            <TextView android:id="@+id/text_method" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.MitraUMKM.Tag" android:textColor="?attr/colorOnSurfaceVariant" tools:text="QRIS Mitra" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

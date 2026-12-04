@@ -161,4 +161,23 @@
         <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.NavLabel</item>
         <item name="android:minHeight">@dimen/touch_target</item>
     </style>
+    <style name="Widget.MitraUMKM.RoundButton" parent="">
+        <item name="android:background">@drawable/bg_circle_surface</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="Widget.MitraUMKM.Button.Period" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:insetTop">@dimen/input_stroke</item>
+        <item name="android:insetBottom">@dimen/input_stroke</item>
+        <item name="android:paddingLeft">@dimen/space_xs</item>
+        <item name="android:paddingRight">@dimen/space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Chip</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="backgroundTint">@color/period_background</item>
+        <item name="android:textStyle">bold</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MitraUMKM.Pill</item>
+    </style>
+    <style name="ShapeAppearance.MitraUMKM.Pill" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>

@@ -34,11 +34,10 @@
 
                 <ImageButton
                     android:id="@+id/button_back"
+                    style="@style/Widget.MitraUMKM.RoundButton"
                     android:layout_width="@dimen/touch_target"
                     android:layout_height="@dimen/touch_target"
-                    android:background="@drawable/bg_circle_surface"
                     android:contentDescription="@string/action_back"
-                    android:scaleType="center"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="?attr/colorOnSurface" />
 

@@ -1,0 +1,34 @@
+<!-- Static stand-in for the sales chart. TODO: draw from real data. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="474dp"
+    android:height="195dp"
+    android:viewportWidth="474"
+    android:viewportHeight="195">
+    <path
+        android:pathData="M0,47h474M0,120h474M0,192h474"
+        android:strokeColor="@color/surface_container_highest"
+        android:strokeWidth="2" />
+    <path android:pathData="M15,167C45,163 80,123 115,123C130,123 140,126 160,125C200,122 225,86 275,85C290,84 300,86 315,86C355,84 390,50 415,50C432,50 445,80 462,78L462,192L15,192Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startColor="@color/chart_fill"
+                android:endColor="@color/chart_fill_end"
+                android:startX="0"
+                android:startY="50"
+                android:endX="0"
+                android:endY="192"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M15,167C45,163 80,123 115,123C130,123 140,126 160,125C200,122 225,86 275,85C290,84 300,86 315,86C355,84 390,50 415,50C432,50 445,80 462,78"
+        android:strokeColor="@color/primary"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M406,50a9,9 0,1 0,18 0a9,9 0,1 0,-18 0"
+        android:strokeColor="@color/primary"
+        android:strokeWidth="4" />
+</vector>

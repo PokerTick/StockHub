@@ -5,6 +5,7 @@ import android.content.Intent
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ViewBottomNavBinding
 import com.example.mimeproductivity.ui.addstock.AddStockActivity
+import com.example.mimeproductivity.ui.finance.FinanceActivity
 import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.stock.StockActivity
 
@@ -27,7 +28,8 @@ fun Activity.openTab(tab: Int) {
     val target = when (tab) {
         R.id.nav_home -> HomeActivity::class.java
         R.id.nav_stock -> StockActivity::class.java
-        else -> return // TODO: guide and finance screens.
+        R.id.nav_finance -> FinanceActivity::class.java
+        else -> return // TODO: guide screen.
     }
     // Reuse Home underneath instead of stacking a new copy on each tab switch.
     startActivity(

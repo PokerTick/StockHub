@@ -151,4 +151,30 @@
         <item>Sak</item>
         <item>Pouch</item>
     </string-array>
+    <string name="finance_title">Laporan Keuangan</string>
+    <string name="action_download">Unduh laporan</string>
+    <string name="period_daily">Harian</string>
+    <string name="period_weekly">Mingguan</string>
+    <string name="period_monthly">Bulanan</string>
+    <string name="finance_income">PEMASUKAN</string>
+    <string name="finance_income_value">Rp 2.450K</string>
+    <string name="finance_income_trend" formatted="false">+14% mgg lalu</string>
+    <string name="finance_expense">PENGELUARAN</string>
+    <string name="finance_expense_value">Rp 850K</string>
+    <string name="finance_expense_trend" formatted="false">-4% efisien</string>
+    <string name="finance_chart_title">Tren Penjualan</string>
+    <string name="finance_chart_range">7 Hari Terakhir</string>
+    <string name="finance_chart_peak">Rp 520K</string>
+    <string name="finance_chart_description">Grafik contoh tren penjualan 7 hari, tertinggi Rp 520K pada Sabtu</string>
+    <string name="day_mon">Sen</string>
+    <string name="day_tue">Sel</string>
+    <string name="day_wed">Rab</string>
+    <string name="day_thu">Kam</string>
+    <string name="day_fri">Jum</string>
+    <string name="day_sat">Sab</string>
+    <string name="day_sun">Min</string>
+    <string name="finance_recent">Transaksi Terakhir</string>
+    <string name="finance_all">Semua</string>
+    <string name="finance_tips" formatted="false">Penjualan Sabtu melonjak 22% karena pesanan katering akhir pekan. Pertahankan stok kemasan!</string>
+    <string name="finance_tips_highlight" formatted="false">22%</string>
 </resources>
