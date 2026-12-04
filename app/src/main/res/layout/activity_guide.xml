@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.guide.GuideActivity">
+
+    <include android:id="@+id/header" layout="@layout/view_main_header" />
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_guide_banner" android:paddingHorizontal="@dimen/space_lg" android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/banner_overlap_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <ImageButton android:id="@+id/button_back" style="@style/Widget.MitraUMKM.RoundButton" android:layout_width="@dimen/touch_target" android:layout_height="@dimen/touch_target" android:background="@drawable/bg_circle_translucent" android:contentDescription="@string/action_back" android:src="@drawable/ic_arrow_back" app:tint="?attr/colorOnPrimary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/guide_title" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginStart="@dimen/space_md" android:textColor="?attr/colorOnPrimary" android:accessibilityHeading="true" />
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_intro" android:textAppearance="?attr/textAppearanceBodyMedium" android:layout_marginTop="@dimen/space_md" android:textColor="?attr/colorOnPrimary" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="@dimen/banner_overlap" android:paddingHorizontal="@dimen/space_lg" android:paddingBottom="@dimen/space_lg" android:clipToPadding="false" android:clipChildren="false">
+
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                            <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_tile_surface" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_school" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="@dimen/space_sm" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_progress_title" android:textAppearance="?attr/textAppearanceTitleMedium" android:textSize="@dimen/text_body"  />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_progress_count" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+                            </LinearLayout>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_level" android:textStyle="bold" android:textAppearance="@style/TextAppearance.MitraUMKM.Chip" android:background="@drawable/bg_tag_secondary" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/space_xs" android:textColor="?attr/colorOnSecondaryContainer" />
+                        </LinearLayout>
+                        <com.google.android.material.progressindicator.LinearProgressIndicator android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:progress="43" android:contentDescription="@string/guide_progress_done" app:trackThickness="@dimen/progress_height" app:trackCornerRadius="@dimen/space_xs" app:trackStopIndicatorSize="@dimen/input_stroke" app:indicatorTrackGapSize="@dimen/input_stroke" app:trackColor="@color/surface_container" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/guide_progress_done" android:textStyle="bold" android:textAppearance="@style/TextAppearance.MitraUMKM.Chip" android:textColor="?attr/colorOnSurfaceVariant" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_progress_left" android:textStyle="bold" android:textAppearance="@style/TextAppearance.MitraUMKM.Chip" android:textColor="?attr/colorPrimary" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/guide_categories" android:textAppearance="?attr/textAppearanceTitleMedium" android:accessibilityHeading="true" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_categories_count" android:textStyle="bold" android:textAppearance="@style/TextAppearance.MitraUMKM.Chip" android:background="@drawable/bg_tag_surface" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/space_xs" android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:baselineAligned="false" android:clipChildren="false"><com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" >
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_tile_primary" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_gavel" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_legal" android:textAppearance="?attr/textAppearanceTitleMedium" android:layout_marginTop="@dimen/space_md" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_legal_text" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_tile_tertiary" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_campaign" android:importantForAccessibility="no" app:tint="?attr/colorTertiary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_marketing" android:textAppearance="?attr/textAppearanceTitleMedium" android:layout_marginTop="@dimen/space_md" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_marketing_text" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView></LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:baselineAligned="false" android:clipChildren="false"><com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" >
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_tile_secondary" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_payments" android:importantForAccessibility="no" app:tint="?attr/colorSecondary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_finance" android:textAppearance="?attr/textAppearanceTitleMedium" android:layout_marginTop="@dimen/space_md" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_finance_text" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_tile_surface" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_operations" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_operations" android:textAppearance="?attr/textAppearanceTitleMedium" android:layout_marginTop="@dimen/space_md" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_operations_text" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView></LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/guide_popular" android:textAppearance="?attr/textAppearanceTitleMedium" android:accessibilityHeading="true" />
+                    <Button android:id="@+id/button_see_all" style="@style/Widget.MitraUMKM.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_see_all" app:icon="@drawable/ic_chevron_next" app:iconGravity="textEnd" app:iconPadding="@dimen/space_xs" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_modules" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:clipChildren="false" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:itemCount="3" tools:listitem="@layout/item_guide_module" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:background="@drawable/bg_tips_card" android:padding="@dimen/space_lg" android:gravity="center_vertical">
+                    <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_circle_primary" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_lightbulb" android:importantForAccessibility="no" app:tint="?attr/colorOnPrimary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/space_md" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_tips_title" android:textAppearance="@style/TextAppearance.MitraUMKM.Title"  />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_tips_text" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include android:id="@+id/nav" layout="@layout/view_bottom_nav" />
+</LinearLayout>

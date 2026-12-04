@@ -39,6 +39,9 @@
             android:name=".ui.finance.FinanceActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.guide.GuideActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

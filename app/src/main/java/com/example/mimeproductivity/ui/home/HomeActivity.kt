@@ -31,6 +31,7 @@ class HomeActivity : AppCompatActivity() {
         setUpTabs(binding.nav, R.id.nav_home)
         binding.setup.shortcutStock.setOnClickListener { openTab(R.id.nav_stock) }
         binding.setup.shortcutFinance.setOnClickListener { openTab(R.id.nav_finance) }
+        binding.setup.shortcutGuide.setOnClickListener { openTab(R.id.nav_guide) }
 
         val (first, second) = viewModel.topProducts
         binding.products.productFirst.show(first)

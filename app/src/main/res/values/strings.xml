@@ -177,4 +177,29 @@
     <string name="finance_all">Semua</string>
     <string name="finance_tips" formatted="false">Penjualan Sabtu melonjak 22% karena pesanan katering akhir pekan. Pertahankan stok kemasan!</string>
     <string name="finance_tips_highlight" formatted="false">22%</string>
+    <string name="guide_title">Panduan Usaha</string>
+    <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari MitraUMKM.</string>
+    <string name="guide_progress_title">Progress Belajar</string>
+    <string name="guide_progress_count">3 dari 7 modul tuntas</string>
+    <string name="guide_level">Level: Siap Maju</string>
+    <string name="guide_progress_done" formatted="false">43% Terlaksana</string>
+    <string name="guide_progress_left">4 Modul Tersisa</string>
+    <string name="guide_categories">Kategori Belajar</string>
+    <string name="guide_categories_count">4 Kategori Utama</string>
+    <string name="guide_legal">Legalitas</string>
+    <string name="guide_legal_text">NIB, Izin Usaha Mikro, Sertifikat Halal</string>
+    <string name="guide_marketing">Marketing</string>
+    <string name="guide_marketing_text">Branding, Promosi WhatsApp &amp; Medsos</string>
+    <string name="guide_finance">Keuangan</string>
+    <string name="guide_finance_text">Hitung HPP, Pisah Akun Dompet &amp; Kas</string>
+    <string name="guide_operations">Operasional</string>
+    <string name="guide_operations_text">Kelola Stok Aman, Standar Kualitas</string>
+    <string name="guide_popular">Modul Terpopuler</string>
+    <string name="guide_see_all">Lihat Semua</string>
+    <string name="guide_continue">Lanjut</string>
+    <string name="guide_start">Mulai</string>
+    <string name="guide_progress_module">%1$d%% Selesai</string>
+    <string name="guide_not_started">Belum Mulai</string>
+    <string name="guide_tips_title">Tips Hari Ini</string>
+    <string name="guide_tips_text">Pelajari 1 modul kecil setiap pagi untuk mempermudah pencatatan pembukuan sore hari!</string>
 </resources>

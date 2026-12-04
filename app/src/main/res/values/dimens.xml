@@ -63,4 +63,8 @@
     <dimen name="transaction_tile_padding">12dp</dimen>
     <dimen name="autosize_min">8sp</dimen>
     <dimen name="autosize_max">11sp</dimen>
+    <dimen name="radius_banner">24dp</dimen>
+    <dimen name="banner_overlap_space">48dp</dimen>
+    <dimen name="banner_overlap">-36dp</dimen>
+    <dimen name="progress_height">8dp</dimen>
 </resources>

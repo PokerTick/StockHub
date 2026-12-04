@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary" />
+    <corners android:bottomLeftRadius="@dimen/radius_banner" android:bottomRightRadius="@dimen/radius_banner" />
+</shape>
