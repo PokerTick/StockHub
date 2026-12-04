@@ -39,11 +39,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_balance_growth"
+                android:textStyle="bold"
+                android:gravity="center_vertical"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textColor="?attr/colorPrimary"
                 android:background="@drawable/bg_pill"
                 android:padding="@dimen/space_sm"
-                app:drawableStartCompat="@drawable/ic_trending"
+                app:drawableStartCompat="@drawable/ic_trending_small"
                 android:drawablePadding="@dimen/space_xs" />
         </LinearLayout>
 
@@ -95,6 +97,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_updated_at"
+                android:textStyle="bold"
                 android:textAppearance="?attr/textAppearanceLabelMedium" />
         </LinearLayout>
     </LinearLayout>

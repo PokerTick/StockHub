@@ -128,7 +128,9 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_guide"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel" />
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
             <LinearLayout
@@ -157,7 +159,9 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_stock"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel" />
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
             <LinearLayout
@@ -186,7 +190,9 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_finance"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel" />
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
             <LinearLayout
@@ -215,7 +221,9 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/home_pos"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel" />
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
