@@ -6,4 +6,25 @@
     <string name="nav_finance">Keuangan</string>
     <string name="nav_stock">Stok</string>
     <string name="nav_add">Tambah data baru</string>
+    <string name="brand_name">MitraUMKM</string>
+    <string name="brand_first">Mitra</string>
+    <string name="brand_second">UMKM</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_profile">Profil</string>
+    <string name="login_subtitle">Sign In</string>
+    <string name="login_tagline">Partner setia untuk pertumbuhan usaha kecil Anda</string>
+    <string name="login_title">Masuk ke Akun</string>
+    <string name="login_description">Kelola transaksi dan stok toko hari ini</string>
+    <string name="label_phone">NOMOR HP</string>
+    <string name="phone_prefix">+62</string>
+    <string name="phone_hint">812 xxxx xxxx</string>
+    <string name="label_password">KATA SANDI</string>
+    <string name="password_hint">Masukkan kata sandi</string>
+    <string name="forgot_password">Lupa kata sandi?</string>
+    <string name="login_button">Masuk Sekarang</string>
+    <string name="login_divider">atau masuk dengan</string>
+    <string name="google_button">Lanjutkan dengan Google</string>
+    <string name="trust_badge">Dipercaya oleh 120.000+ UMKM di Indonesia</string>
+    <string name="no_account">Belum punya akun?</string>
+    <string name="register_link">Daftar Gratis</string>
 </resources>

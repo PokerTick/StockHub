@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.login.LoginActivity">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_auth_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:clipChildren="false"
+            android:orientation="vertical"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/space_lg"
+            android:paddingVertical="@dimen/screen_margin">
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <ImageView
+                    android:layout_width="@dimen/logo_size"
+                    android:layout_height="@dimen/logo_size"
+                    android:layout_marginEnd="@dimen/badge_offset"
+                    android:layout_marginBottom="@dimen/badge_offset"
+                    android:background="@drawable/bg_logo"
+                    android:elevation="@dimen/raised_elevation"
+                    android:outlineAmbientShadowColor="?attr/colorPrimary"
+                    android:outlineSpotShadowColor="?attr/colorPrimary"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/logo_padding"
+                    android:src="@drawable/ic_store"
+                    app:tint="?attr/colorOnPrimary" />
+
+                <ImageView
+                    android:layout_width="@dimen/badge_size"
+                    android:layout_height="@dimen/badge_size"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_circle_secondary"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/badge_padding"
+                    android:src="@drawable/ic_verified"
+                    android:elevation="@dimen/raised_elevation"
+                    app:tint="?attr/colorOnSecondaryContainer" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal"
+                android:screenReaderFocusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/brand_first"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="?attr/colorPrimary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xs"
+                android:text="@string/brand_second"
+                android:textColor="?attr/colorOnSurface"
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/tagline_padding"
+                android:text="@string/login_tagline"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/screen_margin">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:padding="@dimen/card_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:text="@string/login_title"
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/login_description"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/screen_margin"
+                    android:labelFor="@+id/input_phone"
+                    android:text="@string/label_phone"
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    app:endIconDrawable="@drawable/ic_phone"
+                    app:endIconMode="custom"
+                    app:endIconTint="@color/hint"
+                    app:expandedHintEnabled="false"
+                    app:prefixText="@string/phone_prefix"
+                    app:prefixTextAppearance="?attr/textAppearanceTitleMedium">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/input_height"
+                        android:paddingTop="@dimen/space_md"
+                        android:paddingBottom="@dimen/space_md"
+                        android:textColorHint="@color/hint"
+                        android:textSize="@dimen/text_input"
+                        android:autofillHints="phoneNational"
+                        android:hint="@string/phone_hint"
+                        android:inputType="phone" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:labelFor="@+id/input_password"
+                    android:text="@string/label_password"
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    app:endIconDrawable="@drawable/ic_password_toggle"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="@color/hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/input_height"
+                        android:paddingTop="@dimen/space_md"
+                        android:paddingBottom="@dimen/space_md"
+                        android:textColorHint="@color/hint"
+                        android:textSize="@dimen/text_input"
+                        android:autofillHints="password"
+                        android:hint="@string/password_hint"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/button_forgot"
+                    style="@style/Widget.MitraUMKM.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@string/forgot_password" />
+
+                <Button
+                    android:id="@+id/button_login"
+                    style="@style/Widget.MitraUMKM.Button.Raised"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_button"
+                    app:icon="@drawable/ic_arrow_forward"
+                    app:iconGravity="textEnd" />
+
+                <include
+                    android:id="@+id/divider"
+                    layout="@layout/view_text_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/space_lg" />
+
+                <Button
+                    android:id="@+id/button_google"
+                    style="@style/Widget.MitraUMKM.Button.Google"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/google_button" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_sm">
+
+            <ImageView
+                android:layout_width="@dimen/trust_icon_size"
+                android:layout_height="@dimen/trust_icon_size"
+                android:background="@drawable/bg_circle_tertiary"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/trust_icon_padding"
+                android:src="@drawable/ic_store_outline"
+                app:tint="?attr/colorOnSurface" />
+            <ImageView
+                android:layout_width="@dimen/trust_icon_size"
+                android:layout_height="@dimen/trust_icon_size"
+                android:layout_marginStart="@dimen/trust_overlap"
+                android:background="@drawable/bg_circle_secondary"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/trust_icon_padding"
+                android:src="@drawable/ic_cup"
+                app:tint="?attr/colorOnSurface" />
+            <ImageView
+                android:layout_width="@dimen/trust_icon_size"
+                android:layout_height="@dimen/trust_icon_size"
+                android:layout_marginStart="@dimen/trust_overlap"
+                android:background="@drawable/bg_circle_tertiary"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/trust_icon_padding"
+                android:src="@drawable/ic_bakery"
+                app:tint="?attr/colorOnSurface" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/trust_badge"
+                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_account"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <Button
+                    android:id="@+id/button_register"
+                    style="@style/Widget.MitraUMKM.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_link" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
