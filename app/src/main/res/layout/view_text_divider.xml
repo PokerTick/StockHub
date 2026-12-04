@@ -8,6 +8,7 @@
     android:orientation="horizontal">
 
     <View
+        android:id="@+id/line_start"
         android:layout_width="0dp"
         android:layout_height="@dimen/divider_height"
         android:layout_weight="1"
@@ -23,6 +24,7 @@
         tools:text="@string/login_divider" />
 
     <View
+        android:id="@+id/line_end"
         android:layout_width="0dp"
         android:layout_height="@dimen/divider_height"
         android:layout_weight="1"

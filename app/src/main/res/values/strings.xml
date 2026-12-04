@@ -27,4 +27,23 @@
     <string name="trust_badge">Dipercaya oleh 120.000+ UMKM di Indonesia</string>
     <string name="no_account">Belum punya akun?</string>
     <string name="register_link">Daftar Gratis</string>
+    <string name="register_subtitle">Sign Up</string>
+    <string name="register_step">LANGKAH 1 DARI 2</string>
+    <string name="register_free">Gratis Selamanya</string>
+    <string name="register_title">Buat Akun</string>
+    <string name="register_description">Mulai perjalanan sukses UMKM Anda bersama ribuan mitra se-Indonesia hari ini.</string>
+    <string name="label_name">NAMA LENGKAP</string>
+    <string name="name_hint">Contoh: Budi Santoso</string>
+    <string name="register_phone_hint">812 xxxx</string>
+    <string name="phone_helper">Digunakan untuk verifikasi OTP WhatsApp atau SMS</string>
+    <string name="register_password_hint">Minimal 8 karakter</string>
+    <string name="terms_full">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi MitraUMKM</string>
+    <string name="terms_link">Syarat &amp; Ketentuan</string>
+    <string name="privacy_link">Kebijakan Privasi</string>
+    <string name="register_button">Daftar Sekarang</string>
+    <string name="register_divider">ATAU DAFTAR DENGAN</string>
+    <string name="business_title">100% Khusus Pelaku Usaha</string>
+    <string name="business_description">Pencatatan kas, inventori, dan QRIS instan tanpa biaya admin.</string>
+    <string name="has_account">Sudah punya akun?</string>
+    <string name="login_link">Masuk</string>
 </resources>

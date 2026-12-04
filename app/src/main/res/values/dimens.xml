@@ -47,4 +47,7 @@
     <dimen name="tagline_padding">24dp</dimen>
     <dimen name="bottom_nav_item_padding">12dp</dimen>
     <dimen name="bottom_nav_label_gap">4dp</dimen>
+    <dimen name="chip_icon">16dp</dimen>
+    <dimen name="info_icon">40dp</dimen>
+    <dimen name="info_icon_padding">10dp</dimen>
 </resources>

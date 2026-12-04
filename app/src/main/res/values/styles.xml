@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="TextAppearance.MitraUMKM.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_headline</item>
@@ -95,5 +96,18 @@
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+    <style name="Widget.MitraUMKM.TextInput.White">
+        <item name="boxBackgroundColor">@color/surface_container_lowest</item>
+        <item name="android:elevation">@dimen/card_elevation</item>
+    </style>
+    <style name="ShapeAppearance.MitraUMKM.InputStart" parent="">
+        <item name="cornerSizeTopRight">@dimen/input_stroke</item>
+        <item name="cornerSizeBottomRight">@dimen/input_stroke</item>
+    </style>
+    <style name="Widget.MitraUMKM.Button.Google.White">
+        <item name="backgroundTint">@color/surface_container_lowest</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">@dimen/card_elevation</item>
     </style>
 </resources>
