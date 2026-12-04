@@ -134,4 +134,31 @@
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textColor">@color/on_surface_variant</item>
     </style>
+    <style name="TextAppearance.MitraUMKM.Section" parent="TextAppearance.MitraUMKM.FieldLabel">
+        <item name="android:textColor">@color/outline</item>
+        <item name="android:textSize">@dimen/text_label</item>
+    </style>
+    <style name="Widget.MitraUMKM.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/surface_container_low</item>
+        <item name="boxStrokeWidth">@dimen/input_stroke</item>
+        <item name="boxStrokeWidthFocused">@dimen/input_stroke_focused</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="hintEnabled">false</item>
+    </style>
+    <style name="Widget.MitraUMKM.Button.Chip" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/primary_container</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="iconTint">@color/primary</item>
+        <item name="iconSize">@dimen/chip_icon</item>
+        <item name="android:paddingLeft">@dimen/space_md</item>
+        <item name="android:paddingRight">@dimen/space_md</item>
+        <item name="android:insetTop">@dimen/space_sm</item>
+        <item name="android:insetBottom">@dimen/space_sm</item>
+        <item name="iconPadding">@dimen/space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.NavLabel</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
 </resources>

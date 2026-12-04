@@ -18,6 +18,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityStockBinding
 import com.example.mimeproductivity.model.Category
+import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
@@ -33,7 +34,7 @@ class StockActivity : AppCompatActivity() {
         binding = ActivityStockBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
-        setUpTabs(binding.nav.bottomNav, R.id.nav_stock)
+        setUpTabs(binding.nav, R.id.nav_stock)
 
         binding.listProducts.adapter = adapter
         showTotalBadge()
@@ -46,6 +47,7 @@ class StockActivity : AppCompatActivity() {
             R.color.error
         )
         binding.buttonBack.setOnClickListener { finish() }
+        binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
         binding.chipsCategory.setOnCheckedStateChangeListener { _, checkedIds ->
             viewModel.select(
@@ -58,7 +60,7 @@ class StockActivity : AppCompatActivity() {
             )
         }
         observeProducts()
-        // TODO: filter, barcode scan, voice search, sort, item menu, add product.
+        // TODO: filter, barcode scan, voice search, sort, item menu.
     }
 
     private fun showTotalBadge() {

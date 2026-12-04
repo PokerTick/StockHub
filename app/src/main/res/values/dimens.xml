@@ -57,4 +57,6 @@
     <dimen name="text_tag">10sp</dimen>
     <dimen name="decoration_size">56dp</dimen>
     <dimen name="decoration_offset">-16dp</dimen>
+    <dimen name="save_button_height">60dp</dimen>
+    <dimen name="text_title_save">18sp</dimen>
 </resources>

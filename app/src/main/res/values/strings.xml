@@ -107,4 +107,48 @@
     <string name="stock_low_number">5</string>
     <string name="stock_low_unit">Perlu Restok</string>
     <string name="stock_chip_all_count">142</string>
+    <string name="add_subtitle">Stok Produk</string>
+    <string name="add_title">Tambah Stok Baru</string>
+    <string name="add_scan">Scan Barcode</string>
+    <string name="add_section_photo">FOTO PRODUK</string>
+    <string name="add_photo_title">Ambil foto atau pilih dari galeri</string>
+    <string name="add_photo_hint">Format JPG, PNG (maks. 5MB)</string>
+    <string name="add_section_data">DATA PRODUK</string>
+    <string name="add_label_name">NAMA PRODUK</string>
+    <string name="add_name_hint">Masukkan nama barang (contoh: Minyak Goreng 1L)</string>
+    <string name="add_label_category">KATEGORI</string>
+    <string name="add_label_unit">SATUAN</string>
+    <string name="unit_pcs">Pcs</string>
+    <string name="add_label_quantity">JUMLAH STOK</string>
+    <string name="action_decrease">Kurangi jumlah stok</string>
+    <string name="action_increase">Tambah jumlah stok</string>
+    <string name="add_label_minimum">STOK MINIMUM</string>
+    <string name="add_minimum_default">5</string>
+    <string name="add_minimum_helper">Peringatan restok otomatis</string>
+    <string name="add_section_price">HARGA &amp; ESTIMASI KEUNTUNGAN</string>
+    <string name="add_label_cost">HARGA MODAL (POKOK)</string>
+    <string name="add_label_price">HARGA JUAL</string>
+    <string name="add_currency">"Rp  "</string>
+    <string name="add_zero">0</string>
+    <string name="add_margin_label">ESTIMASI MARGIN LABA</string>
+    <string name="add_loss_label">ESTIMASI RUGI</string>
+    <string name="add_save">Simpan Data Barang</string>
+    <string name="add_note">Pastikan data yang Anda masukkan sudah sesuai dengan stok fisik di toko/gudang.</string>
+    <string name="add_error_name">Isi nama produk</string>
+    <string name="add_error_cost">Isi harga modal</string>
+    <string name="add_error_price">Isi harga jual</string>
+    <string name="add_saved_dummy">Data lengkap. Penyimpanan belum tersedia.</string>
+    <string name="add_margin_value" formatted="false">%1$s / %2$s (%3$d%%)</string>
+    <string-array name="add_categories">
+        <item>@string/category_grocery</item>
+        <item>@string/category_food</item>
+        <item>@string/category_drink</item>
+    </string-array>
+    <string-array name="add_units">
+        <item>@string/unit_pcs</item>
+        <item>Botol</item>
+        <item>Bks</item>
+        <item>Sak</item>
+        <item>Pouch</item>
+    </string-array>
 </resources>

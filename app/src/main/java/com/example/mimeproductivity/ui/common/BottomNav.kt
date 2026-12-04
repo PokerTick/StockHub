@@ -3,17 +3,24 @@ package com.example.mimeproductivity.ui.common
 import android.app.Activity
 import android.content.Intent
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.databinding.ViewBottomNavBinding
+import com.example.mimeproductivity.ui.addstock.AddStockActivity
 import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.stock.StockActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 // Returns false for other tabs so each screen keeps its own tab highlighted.
-fun Activity.setUpTabs(nav: BottomNavigationView, currentTab: Int) {
+fun Activity.setUpTabs(bar: ViewBottomNavBinding, currentTab: Int) {
+    bar.fabAdd.setOnClickListener { openAddStock() }
+    val nav = bar.bottomNav
     nav.selectedItemId = currentTab
     nav.setOnItemSelectedListener { item ->
         if (item.itemId != currentTab) openTab(item.itemId)
         item.itemId == currentTab
     }
+}
+
+fun Activity.openAddStock() {
+    startActivity(Intent(this, AddStockActivity::class.java))
 }
 
 fun Activity.openTab(tab: Int) {

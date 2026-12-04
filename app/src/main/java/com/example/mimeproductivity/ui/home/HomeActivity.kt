@@ -28,7 +28,7 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
-        setUpTabs(binding.nav.bottomNav, R.id.nav_home)
+        setUpTabs(binding.nav, R.id.nav_home)
         binding.setup.shortcutStock.setOnClickListener { openTab(R.id.nav_stock) }
 
         val (first, second) = viewModel.topProducts

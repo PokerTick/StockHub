@@ -41,4 +41,5 @@
     <color name="tips_background">#FBEFEB</color>
     <color name="low_card_background">#FCEBEC</color>
     <color name="decoration_error">#14BA1A1A</color>
+    <color name="margin_ok_background">#D5F9E8</color>
 </resources>
