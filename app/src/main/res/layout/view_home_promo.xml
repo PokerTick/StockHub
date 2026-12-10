@@ -52,7 +52,7 @@
 
             <Button
                 android:id="@+id/button_catalog"
-                style="@style/Widget.MitraUMKM.Button"
+                style="@style/Widget.StockHub.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_promo_button"

@@ -42,7 +42,7 @@
             android:id="@+id/text_subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+            android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
             android:textColor="?attr/colorOnSurface"
             tools:text="@string/login_subtitle" />
     </LinearLayout>

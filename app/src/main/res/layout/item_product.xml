@@ -47,7 +47,7 @@
                     android:paddingHorizontal="@dimen/space_sm"
                     android:paddingVertical="@dimen/tag_padding"
                     android:text=""
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.Tag"
+                    android:textAppearance="@style/TextAppearance.StockHub.Tag"
                     android:id="@+id/text_unit"
                     android:maxLines="1"
                     android:layout_gravity="bottom|end"
@@ -65,7 +65,7 @@
                     android:paddingHorizontal="@dimen/space_sm"
                     android:paddingVertical="@dimen/tag_padding"
                     android:text="@string/stock_low_tag"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.Tag"
+                    android:textAppearance="@style/TextAppearance.StockHub.Tag"
                     android:textColor="?attr/colorOnError"
                     android:textStyle="bold"
                     android:layout_margin="@dimen/tag_padding" />

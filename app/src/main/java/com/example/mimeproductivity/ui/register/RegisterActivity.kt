@@ -32,7 +32,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun styleDivider() = with(binding.divider) {
-        textDivider.setTextAppearance(R.style.TextAppearance_MitraUMKM_FieldLabel)
+        textDivider.setTextAppearance(R.style.TextAppearance_StockHub_FieldLabel)
         textDivider.setTextColor(getColor(R.color.hint))
         lineStart.setBackgroundColor(getColor(R.color.outline_variant))
         lineEnd.setBackgroundColor(getColor(R.color.outline_variant))

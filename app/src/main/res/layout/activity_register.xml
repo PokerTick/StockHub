@@ -38,7 +38,7 @@
                 android:paddingHorizontal="@dimen/space_md"
                 android:paddingVertical="@dimen/space_xs"
                 android:text="@string/register_step"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                 android:textColor="?attr/colorPrimary" />
             <ImageView
                 android:layout_width="@dimen/chip_icon"
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_xs"
                 android:text="@string/register_free"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                     android:letterSpacing="0"
                 android:textColor="?attr/colorSecondary" />
             </LinearLayout>
@@ -77,10 +77,10 @@
                 android:layout_marginTop="@dimen/space_lg"
                 android:labelFor="@+id/input_name"
                 android:text="@string/label_name"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_name"
-                style="@style/Widget.MitraUMKM.TextInput.White"
+                style="@style/Widget.StockHub.TextInput.White"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
@@ -106,7 +106,7 @@
                 android:layout_marginTop="@dimen/space_lg"
                 android:labelFor="@+id/input_phone"
                 android:text="@string/label_phone"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -127,11 +127,11 @@
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_phone"
-                style="@style/Widget.MitraUMKM.TextInput.White"
+                style="@style/Widget.StockHub.TextInput.White"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.MitraUMKM.InputStart"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.StockHub.InputStart"
                 app:boxCornerRadiusTopStart="@dimen/input_stroke"
                 app:boxCornerRadiusBottomStart="@dimen/input_stroke">
 
@@ -154,7 +154,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
                 android:text="@string/phone_helper"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                 android:textColor="@color/hint"
                 android:letterSpacing="0" />
             <TextView
@@ -163,10 +163,10 @@
                 android:layout_marginTop="@dimen/space_lg"
                 android:labelFor="@+id/input_password"
                 android:text="@string/label_password"
-                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_password"
-                style="@style/Widget.MitraUMKM.TextInput.White"
+                style="@style/Widget.StockHub.TextInput.White"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
@@ -204,7 +204,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/button_register"
-                style="@style/Widget.MitraUMKM.Button.Raised"
+                style="@style/Widget.StockHub.Button.Raised"
                 android:layout_marginTop="@dimen/space_md"
                 android:text="@string/register_button"
                 app:icon="@drawable/ic_arrow_forward"
@@ -219,7 +219,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/button_google"
-                style="@style/Widget.MitraUMKM.Button.Google.White"
+                style="@style/Widget.StockHub.Button.Google.White"
                 android:layout_marginTop="@dimen/space_xl"
                 android:text="@string/google_button" />
             <LinearLayout
@@ -278,7 +278,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/button_login"
-                style="@style/Widget.MitraUMKM.Button.Text"
+                style="@style/Widget.StockHub.Button.Text"
                 android:text="@string/login_link" />
             </LinearLayout>
         </LinearLayout>

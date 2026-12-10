@@ -126,7 +126,7 @@
                     android:layout_marginTop="@dimen/screen_margin"
                     android:labelFor="@+id/input_phone"
                     android:text="@string/label_phone"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+                    android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layout_phone"
@@ -160,7 +160,7 @@
                     android:layout_marginTop="@dimen/space_lg"
                     android:labelFor="@+id/input_password"
                     android:text="@string/label_password"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel" />
+                    android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layout_password"
@@ -187,7 +187,7 @@
 
                 <Button
                     android:id="@+id/button_forgot"
-                    style="@style/Widget.MitraUMKM.Button.Text"
+                    style="@style/Widget.StockHub.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
@@ -195,7 +195,7 @@
 
                 <Button
                     android:id="@+id/button_login"
-                    style="@style/Widget.MitraUMKM.Button.Raised"
+                    style="@style/Widget.StockHub.Button.Raised"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/login_button"
@@ -211,7 +211,7 @@
 
                 <Button
                     android:id="@+id/button_google"
-                    style="@style/Widget.MitraUMKM.Button.Google"
+                    style="@style/Widget.StockHub.Button.Google"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/google_button" />
@@ -260,7 +260,7 @@
                     android:layout_marginStart="@dimen/space_sm"
                     android:layout_weight="1"
                     android:text="@string/trust_badge"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                    android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
@@ -280,7 +280,7 @@
 
                 <Button
                     android:id="@+id/button_register"
-                    style="@style/Widget.MitraUMKM.Button.Text"
+                    style="@style/Widget.StockHub.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/register_link" />

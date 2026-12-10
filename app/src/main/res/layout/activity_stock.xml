@@ -34,7 +34,7 @@
 
                 <ImageButton
                     android:id="@+id/button_back"
-                    style="@style/Widget.MitraUMKM.RoundButton"
+                    style="@style/Widget.StockHub.RoundButton"
                     android:layout_width="@dimen/touch_target"
                     android:layout_height="@dimen/touch_target"
                     android:contentDescription="@string/action_back"
@@ -59,7 +59,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stock_subtitle"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.Subtitle"
+                        android:textAppearance="@style/TextAppearance.StockHub.Subtitle"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
 
@@ -90,7 +90,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_search"
-                style="@style/Widget.MitraUMKM.TextInput.White"
+                style="@style/Widget.StockHub.TextInput.White"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_lg"
@@ -130,7 +130,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_all"
-                        style="@style/Widget.MitraUMKM.Chip"
+                        style="@style/Widget.StockHub.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stock_chip_all"
@@ -138,21 +138,21 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_grocery"
-                        style="@style/Widget.MitraUMKM.Chip"
+                        style="@style/Widget.StockHub.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/category_grocery" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_food"
-                        style="@style/Widget.MitraUMKM.Chip"
+                        style="@style/Widget.StockHub.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/category_food" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_drink"
-                        style="@style/Widget.MitraUMKM.Chip"
+                        style="@style/Widget.StockHub.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/category_drink" />
@@ -202,7 +202,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stock_total_label"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.Tag"
+                                android:textAppearance="@style/TextAppearance.StockHub.Tag"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
 
                             <TextView
@@ -256,7 +256,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/stock_low_label"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.Tag"
+                                android:textAppearance="@style/TextAppearance.StockHub.Tag"
                                 android:textColor="?attr/colorError"
                                 android:drawablePadding="@dimen/space_xs"
                                 app:drawableEndCompat="@drawable/dot_error" />
@@ -291,7 +291,7 @@
 
                 <Button
                     android:id="@+id/button_sort"
-                    style="@style/Widget.MitraUMKM.Button.Text"
+                    style="@style/Widget.StockHub.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stock_sort"
@@ -369,7 +369,7 @@
 
             <Button
                 android:id="@+id/button_add_product"
-                style="@style/Widget.MitraUMKM.Button.Raised"
+                style="@style/Widget.StockHub.Button.Raised"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_lg"

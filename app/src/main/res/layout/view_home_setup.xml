@@ -88,7 +88,7 @@
 
             <Button
                 android:id="@+id/button_continue"
-                style="@style/Widget.MitraUMKM.Button"
+                style="@style/Widget.StockHub.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_continue" />
@@ -128,7 +128,7 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_guide"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textAppearance="@style/TextAppearance.StockHub.NavLabel"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
@@ -159,7 +159,7 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_stock"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textAppearance="@style/TextAppearance.StockHub.NavLabel"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
@@ -190,7 +190,7 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/nav_finance"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textAppearance="@style/TextAppearance.StockHub.NavLabel"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
@@ -221,7 +221,7 @@
                     android:layout_marginTop="@dimen/space_sm"
                     android:text="@string/home_pos"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.MitraUMKM.NavLabel"
+                    android:textAppearance="@style/TextAppearance.StockHub.NavLabel"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface" />
             </LinearLayout>

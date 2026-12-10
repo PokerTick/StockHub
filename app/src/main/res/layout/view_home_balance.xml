@@ -69,7 +69,7 @@
 
             <Button
                 android:id="@+id/button_withdraw"
-                style="@style/Widget.MitraUMKM.Button.Text"
+                style="@style/Widget.StockHub.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/home_withdraw"

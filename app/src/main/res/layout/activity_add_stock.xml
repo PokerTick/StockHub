@@ -43,7 +43,7 @@
 
                 <Button
                     android:id="@+id/button_scan"
-                    style="@style/Widget.MitraUMKM.Button.Chip"
+                    style="@style/Widget.StockHub.Button.Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/add_scan"
@@ -66,7 +66,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_section_photo"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.Section"
+                        android:textAppearance="@style/TextAppearance.StockHub.Section"
                         android:accessibilityHeading="true" />
 
                     <LinearLayout
@@ -125,14 +125,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_section_data"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.Section"
+                        android:textAppearance="@style/TextAppearance.StockHub.Section"
                         android:accessibilityHeading="true" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_label_name"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                        android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                         android:labelFor="@+id/input_name"
                         android:layout_marginTop="@dimen/space_lg" />
 
@@ -173,7 +173,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/add_label_category"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                                 android:labelFor="@+id/input_category"
                                 android:layout_marginTop="@dimen/space_lg"
                                 android:maxLines="1" />
@@ -183,7 +183,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
-                                style="@style/Widget.MitraUMKM.TextInput.Dropdown"
+                                style="@style/Widget.StockHub.TextInput.Dropdown"
                                 app:endIconDrawable="@drawable/ic_chevron_down"
                                 app:endIconTint="@color/hint">
 
@@ -215,7 +215,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/add_label_unit"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                                 android:labelFor="@+id/input_unit"
                                 android:layout_marginTop="@dimen/space_lg"
                                 android:maxLines="1" />
@@ -225,7 +225,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/space_sm"
-                                style="@style/Widget.MitraUMKM.TextInput.Dropdown"
+                                style="@style/Widget.StockHub.TextInput.Dropdown"
                                 app:endIconDrawable="@drawable/ic_chevron_down"
                                 app:endIconTint="@color/hint">
 
@@ -260,7 +260,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/add_label_quantity"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                                 android:layout_marginTop="@dimen/space_lg" />
 
                             <LinearLayout
@@ -319,7 +319,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/add_label_minimum"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                                 android:labelFor="@+id/input_minimum"
                                 android:layout_marginTop="@dimen/space_lg" />
 
@@ -376,14 +376,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_section_price"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.Section"
+                        android:textAppearance="@style/TextAppearance.StockHub.Section"
                         android:accessibilityHeading="true" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_label_cost"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                        android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                         android:labelFor="@+id/input_cost"
                         android:layout_marginTop="@dimen/space_lg" />
 
@@ -417,7 +417,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/add_label_price"
-                        android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                        android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                         android:labelFor="@+id/input_price"
                         android:layout_marginTop="@dimen/space_lg" />
 
@@ -479,7 +479,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/add_margin_label"
-                                android:textAppearance="@style/TextAppearance.MitraUMKM.FieldLabel"
+                                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
                                 android:id="@+id/text_margin_label"
                                 android:textColor="?attr/colorSecondary" />
 
@@ -499,7 +499,7 @@
 
             <Button
                 android:id="@+id/button_save"
-                style="@style/Widget.MitraUMKM.Button.Raised"
+                style="@style/Widget.StockHub.Button.Raised"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xl"

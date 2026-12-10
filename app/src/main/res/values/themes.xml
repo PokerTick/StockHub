@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Light only: the design has no dark variant. -->
-    <style name="Theme.MIMEProductivity" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.StockHub" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_container</item>
@@ -30,17 +30,17 @@
         <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/outline_variant</item>
         <item name="android:colorBackground">@color/background</item>
-        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MitraUMKM.Headline</item>
-        <item name="textAppearanceTitleLarge">@style/TextAppearance.MitraUMKM.TitleLarge</item>
-        <item name="textAppearanceTitleMedium">@style/TextAppearance.MitraUMKM.Title</item>
-        <item name="textAppearanceBodyMedium">@style/TextAppearance.MitraUMKM.Body</item>
-        <item name="textAppearanceLabelMedium">@style/TextAppearance.MitraUMKM.Label</item>
-        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MitraUMKM.Small</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MitraUMKM.Medium</item>
-        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MitraUMKM.Large</item>
-        <item name="materialButtonStyle">@style/Widget.MitraUMKM.Button</item>
-        <item name="materialCardViewStyle">@style/Widget.MitraUMKM.Card</item>
-        <item name="textInputStyle">@style/Widget.MitraUMKM.TextInput</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.StockHub.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.StockHub.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.StockHub.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.StockHub.Body</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.StockHub.Label</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.StockHub.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.StockHub.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.StockHub.Large</item>
+        <item name="materialButtonStyle">@style/Widget.StockHub.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.StockHub.Card</item>
+        <item name="textInputStyle">@style/Widget.StockHub.TextInput</item>
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
     </style>

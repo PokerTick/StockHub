@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="TextAppearance.MitraUMKM.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+    <style name="TextAppearance.StockHub.Headline" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_headline</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+    <style name="TextAppearance.StockHub.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_title_large</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Title" parent="TextAppearance.Material3.TitleMedium">
+    <style name="TextAppearance.StockHub.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_title</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Body" parent="TextAppearance.Material3.BodyMedium">
+    <style name="TextAppearance.StockHub.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_body</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Label" parent="TextAppearance.Material3.LabelMedium">
+    <style name="TextAppearance.StockHub.Label" parent="TextAppearance.Material3.LabelMedium">
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textSize">@dimen/text_label</item>
     </style>
-    <style name="ShapeAppearance.MitraUMKM.Small" parent="ShapeAppearance.Material3.Corner.Small">
+    <style name="ShapeAppearance.StockHub.Small" parent="ShapeAppearance.Material3.Corner.Small">
         <item name="cornerSize">@dimen/radius_sm</item>
     </style>
-    <style name="ShapeAppearance.MitraUMKM.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+    <style name="ShapeAppearance.StockHub.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
         <item name="cornerSize">@dimen/radius_md</item>
     </style>
-    <style name="ShapeAppearance.MitraUMKM.Large" parent="ShapeAppearance.Material3.Corner.Large">
+    <style name="ShapeAppearance.StockHub.Large" parent="ShapeAppearance.Material3.Corner.Large">
         <item name="cornerSize">@dimen/radius_lg</item>
     </style>
-    <style name="Widget.MitraUMKM.Button" parent="Widget.Material3.Button">
+    <style name="Widget.StockHub.Button" parent="Widget.Material3.Button">
         <item name="android:minHeight">@dimen/button_height</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Title</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.MitraUMKM.Medium</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.Title</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.StockHub.Medium</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+    <style name="Widget.StockHub.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
         <item name="android:minHeight">@dimen/button_height</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Title</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.MitraUMKM.Medium</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.Title</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.StockHub.Medium</item>
         <item name="backgroundTint">@color/surface_container_low</item>
         <item name="android:textColor">@color/on_surface</item>
         <item name="iconTint">@color/on_surface</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Text" parent="Widget.Material3.Button.TextButton">
+    <style name="Widget.StockHub.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">@dimen/touch_target</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Title</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.Title</item>
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:textSize">@dimen/text_body</item>
     </style>
-    <style name="Widget.MitraUMKM.Card" parent="Widget.Material3.CardView.Elevated">
+    <style name="Widget.StockHub.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="cardBackgroundColor">@color/surface_container_lowest</item>
         <item name="cardElevation">@dimen/card_elevation</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.MitraUMKM.Large</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.StockHub.Large</item>
     </style>
-    <style name="Widget.MitraUMKM.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <style name="Widget.StockHub.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/surface_container_low</item>
         <item name="boxStrokeWidth">@dimen/input_stroke</item>
         <item name="boxStrokeWidthFocused">@dimen/input_stroke_focused</item>
@@ -73,47 +73,47 @@
         <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
         <item name="hintEnabled">false</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.FieldLabel" parent="TextAppearance.MitraUMKM.Label">
+    <style name="TextAppearance.StockHub.FieldLabel" parent="TextAppearance.StockHub.Label">
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:letterSpacing">0.05</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Google" parent="Widget.MitraUMKM.Button.Tonal">
+    <style name="Widget.StockHub.Button.Google" parent="Widget.StockHub.Button.Tonal">
         <item name="icon">@drawable/ic_google</item>
         <item name="iconTint">@null</item>
         <item name="iconTintMode">multiply</item>
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/space_md</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Raised" parent="Widget.MitraUMKM.Button">
+    <style name="Widget.StockHub.Button.Raised" parent="Widget.StockHub.Button">
         <item name="android:stateListAnimator">@null</item>
         <item name="android:elevation">@dimen/raised_elevation</item>
         <item name="android:outlineSpotShadowColor">?attr/colorPrimary</item>
         <item name="android:outlineAmbientShadowColor">?attr/colorPrimary</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.NavLabel" parent="TextAppearance.MitraUMKM.Label">
+    <style name="TextAppearance.StockHub.NavLabel" parent="TextAppearance.StockHub.Label">
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
     </style>
-    <style name="Widget.MitraUMKM.TextInput.White">
+    <style name="Widget.StockHub.TextInput.White">
         <item name="boxBackgroundColor">@color/surface_container_lowest</item>
         <item name="android:elevation">@dimen/card_elevation</item>
     </style>
-    <style name="ShapeAppearance.MitraUMKM.InputStart" parent="">
+    <style name="ShapeAppearance.StockHub.InputStart" parent="">
         <item name="cornerSizeTopRight">@dimen/input_stroke</item>
         <item name="cornerSizeBottomRight">@dimen/input_stroke</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Google.White">
+    <style name="Widget.StockHub.Button.Google.White">
         <item name="backgroundTint">@color/surface_container_lowest</item>
         <item name="android:stateListAnimator">@null</item>
         <item name="android:elevation">@dimen/card_elevation</item>
     </style>
-    <style name="Widget.MitraUMKM.Chip" parent="Widget.Material3.Chip.Filter">
+    <style name="Widget.StockHub.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Chip</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.Chip</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
         <item name="android:textColor">@color/chip_text</item>
         <item name="chipStrokeWidth">@dimen/input_stroke</item>
@@ -121,24 +121,24 @@
         <item name="chipMinHeight">@dimen/avatar_size</item>
         <item name="chipCornerRadius">@dimen/button_height</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Chip" parent="TextAppearance.MitraUMKM.Label">
+    <style name="TextAppearance.StockHub.Chip" parent="TextAppearance.StockHub.Label">
         <item name="android:textSize">@dimen/text_label</item>
         <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Tag" parent="TextAppearance.MitraUMKM.Label">
+    <style name="TextAppearance.StockHub.Tag" parent="TextAppearance.StockHub.Label">
         <item name="android:textSize">@dimen/text_tag</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Subtitle" parent="TextAppearance.MitraUMKM.Label">
+    <style name="TextAppearance.StockHub.Subtitle" parent="TextAppearance.StockHub.Label">
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textColor">@color/on_surface_variant</item>
     </style>
-    <style name="TextAppearance.MitraUMKM.Section" parent="TextAppearance.MitraUMKM.FieldLabel">
+    <style name="TextAppearance.StockHub.Section" parent="TextAppearance.StockHub.FieldLabel">
         <item name="android:textColor">@color/outline</item>
         <item name="android:textSize">@dimen/text_label</item>
     </style>
-    <style name="Widget.MitraUMKM.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <style name="Widget.StockHub.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxBackgroundColor">@color/surface_container_low</item>
         <item name="boxStrokeWidth">@dimen/input_stroke</item>
         <item name="boxStrokeWidthFocused">@dimen/input_stroke_focused</item>
@@ -148,7 +148,7 @@
         <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
         <item name="hintEnabled">false</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Chip" parent="Widget.Material3.Button.TonalButton">
+    <style name="Widget.StockHub.Button.Chip" parent="Widget.Material3.Button.TonalButton">
         <item name="backgroundTint">@color/primary_container</item>
         <item name="android:textColor">@color/primary</item>
         <item name="iconTint">@color/primary</item>
@@ -158,26 +158,26 @@
         <item name="android:insetTop">@dimen/space_sm</item>
         <item name="android:insetBottom">@dimen/space_sm</item>
         <item name="iconPadding">@dimen/space_xs</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.NavLabel</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.NavLabel</item>
         <item name="android:minHeight">@dimen/touch_target</item>
     </style>
-    <style name="Widget.MitraUMKM.RoundButton" parent="">
+    <style name="Widget.StockHub.RoundButton" parent="">
         <item name="android:background">@drawable/bg_circle_surface</item>
         <item name="android:scaleType">center</item>
     </style>
-    <style name="Widget.MitraUMKM.Button.Period" parent="Widget.Material3.Button.TextButton">
+    <style name="Widget.StockHub.Button.Period" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">@dimen/touch_target</item>
         <item name="android:insetTop">@dimen/input_stroke</item>
         <item name="android:insetBottom">@dimen/input_stroke</item>
         <item name="android:paddingLeft">@dimen/space_xs</item>
         <item name="android:paddingRight">@dimen/space_xs</item>
-        <item name="android:textAppearance">@style/TextAppearance.MitraUMKM.Chip</item>
+        <item name="android:textAppearance">@style/TextAppearance.StockHub.Chip</item>
         <item name="android:textColor">@color/chip_text</item>
         <item name="backgroundTint">@color/period_background</item>
         <item name="android:textStyle">bold</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.MitraUMKM.Pill</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.StockHub.Pill</item>
     </style>
-    <style name="ShapeAppearance.MitraUMKM.Pill" parent="">
+    <style name="ShapeAppearance.StockHub.Pill" parent="">
         <item name="cornerSize">50%</item>
     </style>
 </resources>

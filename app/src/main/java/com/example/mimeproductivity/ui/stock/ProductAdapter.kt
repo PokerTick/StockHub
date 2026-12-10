@@ -39,7 +39,6 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.Holder>(Diff) {
             val amount = context.getString(
                 if (low) R.string.stock_amount_low else R.string.stock_amount, product.stock
             )
-            // Shrinks the leading dot or warning sign.
             textStock.text = SpannableString(amount).apply {
                 setSpan(RelativeSizeSpan(SIGN_SCALE), 0, 1, 0)
             }

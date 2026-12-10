@@ -1,14 +1,14 @@
 <resources>
-    <string name="app_name">MIME Productivity</string>
+    <string name="app_name">StockHub</string>
 
     <string name="nav_home">Beranda</string>
     <string name="nav_guide">Panduan</string>
     <string name="nav_finance">Keuangan</string>
     <string name="nav_stock">Stok</string>
     <string name="nav_add">Tambah data baru</string>
-    <string name="brand_name">MitraUMKM</string>
-    <string name="brand_first">Mitra</string>
-    <string name="brand_second">UMKM</string>
+    <string name="brand_name">StockHub</string>
+    <string name="brand_first">Stock</string>
+    <string name="brand_second">Hub</string>
     <string name="action_back">Kembali</string>
     <string name="action_profile">Profil</string>
     <string name="login_subtitle">Sign In</string>
@@ -37,7 +37,7 @@
     <string name="register_phone_hint">812 xxxx</string>
     <string name="phone_helper">Digunakan untuk verifikasi OTP WhatsApp atau SMS</string>
     <string name="register_password_hint">Minimal 8 karakter</string>
-    <string name="terms_full">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi MitraUMKM</string>
+    <string name="terms_full">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi StockHub</string>
     <string name="terms_link">Syarat &amp; Ketentuan</string>
     <string name="privacy_link">Kebijakan Privasi</string>
     <string name="register_button">Daftar Sekarang</string>
@@ -178,7 +178,7 @@
     <string name="finance_tips" formatted="false">Penjualan Sabtu melonjak 22% karena pesanan katering akhir pekan. Pertahankan stok kemasan!</string>
     <string name="finance_tips_highlight" formatted="false">22%</string>
     <string name="guide_title">Panduan Usaha</string>
-    <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari MitraUMKM.</string>
+    <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari StockHub.</string>
     <string name="guide_progress_title">Progress Belajar</string>
     <string name="guide_progress_count">3 dari 7 modul tuntas</string>
     <string name="guide_level">Level: Siap Maju</string>
