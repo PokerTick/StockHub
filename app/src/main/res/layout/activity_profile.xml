@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.profile.ProfileActivity"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_auth_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_lg"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardElevation="@dimen/divider_height">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:padding="@dimen/card_padding"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/profile_avatar"
+                        android:layout_height="@dimen/profile_avatar"
+                        android:background="@drawable/bg_circle_primary"
+                        android:padding="@dimen/space_lg"
+                        android:src="@drawable/ic_person"
+                        android:contentDescription="@string/profile_avatar"
+                        app:tint="?attr/colorOnPrimary" />
+
+                    <TextView
+                        android:id="@+id/text_owner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:accessibilityHeading="true"
+                        tools:text="Pemilik Contoh" />
+
+                    <TextView
+                        android:id="@+id/text_business"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.StockHub.Body"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:drawablePadding="@dimen/space_xs"
+                        app:drawableStartCompat="@drawable/ic_store_outline"
+                        app:drawableTint="?attr/colorOnSurfaceVariant"
+                        tools:text="Toko Berkah Utama" />
+
+                    <TextView
+                        android:id="@+id/text_role"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:background="@drawable/bg_tag_primary"
+                        android:paddingHorizontal="@dimen/space_sm"
+                        android:paddingVertical="@dimen/tag_padding"
+                        android:textAppearance="@style/TextAppearance.StockHub.Tag"
+                        android:textColor="?attr/colorPrimary"
+                        tools:text="Pemilik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                app:cardElevation="@dimen/divider_height">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/space_lg"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_section_business"
+                        android:textAppearance="@style/TextAppearance.StockHub.Section"
+                        android:accessibilityHeading="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:text="@string/profile_label_business_type"
+                        android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
+
+                    <TextView
+                        android:id="@+id/text_business_type"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textAppearance="@style/TextAppearance.StockHub.Body"
+                        tools:text="Toko Kelontong" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:text="@string/profile_label_phone"
+                        android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
+
+                    <TextView
+                        android:id="@+id/text_phone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textAppearance="@style/TextAppearance.StockHub.Body"
+                        tools:text="+62 812 •••• ••12" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/profile_section_other"
+                android:textAppearance="@style/TextAppearance.StockHub.Section"
+                android:accessibilityHeading="true" />
+
+            <include
+                android:id="@+id/action_privacy"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_logout"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:minHeight="@dimen/button_height"
+                android:text="@string/profile_logout"
+                android:textColor="?attr/colorError"
+                app:icon="@drawable/ic_arrow_forward"
+                app:iconGravity="textStart"
+                app:iconTint="?attr/colorError"
+                app:strokeColor="?attr/colorError"
+                app:shapeAppearance="@style/ShapeAppearance.StockHub.Medium" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

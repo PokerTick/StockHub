@@ -5,11 +5,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.BottomSheetQuickActionBinding
-import com.example.mimeproductivity.databinding.ViewQuickActionBinding
 import com.example.mimeproductivity.ui.addtransaction.AddTransactionActivity
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -58,22 +55,6 @@ class QuickActionSheet : BottomSheetDialogFragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun ViewQuickActionBinding.show(
-        @DrawableRes icon: Int,
-        @DrawableRes background: Int,
-        color: Int,
-        @StringRes title: Int,
-        @StringRes subtitle: Int,
-        onClick: () -> Unit,
-    ) {
-        this.icon.setImageResource(icon)
-        this.icon.setBackgroundResource(background)
-        this.icon.setColorFilter(requireContext().getColor(color))
-        textTitle.setText(title)
-        textSubtitle.setText(subtitle)
-        root.setOnClickListener { onClick() }
     }
 
     companion object {

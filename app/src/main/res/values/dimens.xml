@@ -63,6 +63,7 @@
     <dimen name="transaction_tile_padding">12dp</dimen>
     <dimen name="article_image_height">160dp</dimen>
     <dimen name="article_image_padding">48dp</dimen>
+    <dimen name="profile_avatar">80dp</dimen>
     <dimen name="autosize_min">8sp</dimen>
     <dimen name="autosize_max">11sp</dimen>
     <dimen name="radius_banner">24dp</dimen>

@@ -250,4 +250,20 @@
     <string name="article_done">Sudah Selesai</string>
     <string name="article_empty">Artikel tidak ditemukan. Kembali ke Panduan dan pilih modul lain.</string>
     <string name="article_sample_note">Konten contoh. Materi lengkap akan tersedia saat terhubung ke server.</string>
+    <string name="profile_subtitle">Profil</string>
+    <string name="profile_avatar">Foto profil</string>
+    <string name="profile_role_owner">Pemilik</string>
+    <string name="profile_role_staff">Staf</string>
+    <string name="profile_section_business">DATA USAHA</string>
+    <string name="profile_label_business_type">JENIS USAHA</string>
+    <string name="profile_label_phone">NOMOR HP</string>
+    <string name="profile_section_other">LAINNYA</string>
+    <string name="profile_privacy_subtitle">Cara StockHub menjaga data usahamu</string>
+    <string name="profile_privacy_text">Konten contoh. StockHub hanya memakai data usahamu untuk menjalankan fitur aplikasi, seperti stok dan laporan keuangan. Teks kebijakan privasi resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
+    <string name="profile_privacy_close">Tutup</string>
+    <string name="profile_logout">Keluar dari Akun</string>
+    <string name="profile_logout_title">Keluar dari akun?</string>
+    <string name="profile_logout_message">Kamu perlu masuk lagi untuk membuka data tokomu.</string>
+    <string name="profile_logout_cancel">Batal</string>
+    <string name="profile_logout_confirm">Keluar</string>
 </resources>

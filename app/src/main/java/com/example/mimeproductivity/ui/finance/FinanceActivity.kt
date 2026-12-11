@@ -14,6 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityFinanceBinding
 import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
 
@@ -29,6 +30,7 @@ class FinanceActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
         setUpTabs(binding.nav, R.id.nav_finance)
+        setUpHeader(binding.header)
 
         binding.listTransactions.adapter = adapter
         highlightTips()

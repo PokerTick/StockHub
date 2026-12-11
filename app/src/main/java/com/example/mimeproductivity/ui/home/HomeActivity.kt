@@ -16,6 +16,7 @@ import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,7 @@ class HomeActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
         setUpTabs(binding.nav, R.id.nav_home)
+        setUpHeader(binding.header)
         binding.setup.shortcutStock.setOnClickListener { openTab(R.id.nav_stock) }
         binding.setup.shortcutFinance.setOnClickListener { openTab(R.id.nav_finance) }
         binding.setup.shortcutGuide.setOnClickListener { openTab(R.id.nav_guide) }

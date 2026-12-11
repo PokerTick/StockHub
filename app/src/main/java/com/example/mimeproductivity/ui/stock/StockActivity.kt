@@ -20,6 +20,7 @@ import com.example.mimeproductivity.databinding.ActivityStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
 
@@ -35,6 +36,7 @@ class StockActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
         setUpTabs(binding.nav, R.id.nav_stock)
+        setUpHeader(binding.header)
 
         binding.listProducts.adapter = adapter
         val summary = viewModel.summary

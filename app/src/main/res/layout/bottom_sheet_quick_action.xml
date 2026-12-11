@@ -28,14 +28,14 @@
 
     <include
         android:id="@+id/action_sale"
-        layout="@layout/view_quick_action"
+        layout="@layout/view_action_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_lg" />
 
     <include
         android:id="@+id/action_product"
-        layout="@layout/view_quick_action"
+        layout="@layout/view_action_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_md" />

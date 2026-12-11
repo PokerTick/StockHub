@@ -13,6 +13,7 @@ import com.example.mimeproductivity.databinding.ActivityGuideBinding
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
 import com.example.mimeproductivity.ui.article.ArticleReaderViewModel
 import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import kotlinx.coroutines.launch
 
@@ -40,6 +41,7 @@ class GuideActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
         setUpTabs(binding.nav, R.id.nav_guide)
+        setUpHeader(binding.header)
 
         binding.listModules.adapter = adapter
         binding.buttonBack.setOnClickListener { finish() }
