@@ -61,9 +61,10 @@
     <string name="home_payment_status">Tunai &amp; QRIS aktif</string>
     <string name="home_updated_at">Update: Hari ini 09:41</string>
     <string name="home_setup_title">Persiapan Usaha</string>
-    <string name="home_setup_progress" formatted="false">50% Selesai</string>
+    <string name="home_setup_progress">%1$d%% Selesai</string>
     <string name="home_next_step">LANGKAH SELANJUTNYA</string>
-    <string name="home_next_step_text">Lengkapi Legalitas NIB &amp; Pajak</string>
+    <string name="home_next_step_text">Lanjutkan tahap %1$s</string>
+    <string name="home_next_step_done">Semua tahap selesai. Pertahankan!</string>
     <string name="home_continue">Lanjut</string>
     <string name="home_pos">Catat POS</string>
     <string name="home_status_title">Status Operasional</string>
@@ -137,7 +138,7 @@
     <string name="add_error_name">Isi nama produk</string>
     <string name="add_error_cost">Isi harga modal</string>
     <string name="add_error_price">Isi harga jual</string>
-    <string name="add_saved_dummy">Data lengkap. Penyimpanan belum tersedia.</string>
+    <string name="add_saved">Produk tersimpan.</string>
     <string name="add_margin_value" formatted="false">%1$s / %2$s (%3$d%%)</string>
     <string-array name="add_categories">
         <item>@string/category_grocery</item>
@@ -180,10 +181,14 @@
     <string name="guide_title">Panduan Usaha</string>
     <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari StockHub.</string>
     <string name="guide_progress_title">Progress Belajar</string>
-    <string name="guide_progress_count">3 dari 7 modul tuntas</string>
+    <plurals name="guide_progress_count">
+        <item quantity="other">%1$d dari %2$d tahap tuntas</item>
+    </plurals>
     <string name="guide_level">Level: Siap Maju</string>
-    <string name="guide_progress_done" formatted="false">43% Terlaksana</string>
-    <string name="guide_progress_left">4 Modul Tersisa</string>
+    <string name="guide_progress_done">%1$d%% Terlaksana</string>
+    <plurals name="guide_progress_left">
+        <item quantity="other">%1$d Tahap Tersisa</item>
+    </plurals>
     <string name="guide_categories">Kategori Belajar</string>
     <string name="guide_legal">Legalitas</string>
     <string name="guide_legal_text">NIB, Izin Usaha Mikro, Sertifikat Halal</string>
@@ -235,7 +240,9 @@
     <string name="transaction_save_expense">Simpan Pengeluaran</string>
     <string name="transaction_error_amount">Isi nominal transaksi</string>
     <string name="transaction_error_title">Isi keterangan transaksi</string>
-    <string name="transaction_saved_dummy">Data lengkap. Penyimpanan belum tersedia.</string>
+    <string name="transaction_saved">Transaksi tersimpan.</string>
+    <string name="transaction_time_today">Hari ini, %1$s</string>
+    <string name="transaction_time_yesterday">Kemarin</string>
     <string-array name="transaction_income_categories">
         <item>Penjualan</item>
         <item>Pesanan Katering</item>

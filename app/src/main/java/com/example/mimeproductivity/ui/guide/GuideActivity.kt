@@ -3,7 +3,6 @@ package com.example.mimeproductivity.ui.guide
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -13,8 +12,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityGuideBinding
 import com.example.mimeproductivity.model.GuideCategory
+import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
-import com.example.mimeproductivity.ui.article.ArticleReaderViewModel
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
@@ -25,18 +24,8 @@ class GuideActivity : AppCompatActivity() {
     private lateinit var binding: ActivityGuideBinding
     private val viewModel: GuideViewModel by viewModels()
     private val adapter = GuideModuleAdapter { module ->
-        openArticle.launch(ArticleReaderActivity.intent(
-                this, module.id, module.progress >= ArticleReaderViewModel.COMPLETE
-            ))
+        startActivity(ArticleReaderActivity.intent(this, module.id))
     }
-
-    // Registered before onCreate finishes, as the Activity Result API requires.
-    private val openArticle =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            result.data?.getStringExtra(ArticleReaderActivity.EXTRA_MODULE_ID)
-                ?.takeIf { result.resultCode == RESULT_OK }
-                ?.let(viewModel::markDone)
-        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +49,7 @@ class GuideActivity : AppCompatActivity() {
                         binding.textNoModules.isVisible = it.isEmpty()
                     }
                 }
+                launch { viewModel.progress.collect(::showProgress) }
                 viewModel.category.collect(::showCategories)
             }
         }
@@ -81,6 +71,19 @@ class GuideActivity : AppCompatActivity() {
             binding.categoryOperations to GuideCategory.OPERATIONS,
             binding.categorySupplyChain to GuideCategory.SUPPLY_CHAIN,
             binding.categoryManagement to GuideCategory.MANAGEMENT,
+        )
+    }
+
+    private fun showProgress(progress: GuideProgress) {
+        binding.textProgressCount.text = resources.getQuantityString(
+            R.plurals.guide_progress_count, progress.totalSteps,
+            progress.completeSteps, progress.totalSteps,
+        )
+        binding.progressGuide.progress = progress.percent
+        binding.textProgressDone.text = getString(R.string.guide_progress_done, progress.percent)
+        binding.progressGuide.contentDescription = binding.textProgressDone.text
+        binding.textProgressLeft.text = resources.getQuantityString(
+            R.plurals.guide_progress_left, progress.stepsLeft, progress.stepsLeft
         )
     }
 

@@ -12,4 +12,8 @@ data class GuideModule(
     val note: GuideNote,
     val noteText: String,
     val progress: Int,
-)
+) {
+    companion object {
+        const val COMPLETE = 100
+    }
+}

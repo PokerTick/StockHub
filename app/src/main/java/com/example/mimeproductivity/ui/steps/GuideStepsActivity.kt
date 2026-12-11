@@ -9,7 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
-import com.example.mimeproductivity.data.DummyGuideSteps
+import com.example.mimeproductivity.data.GuideRepository
 import com.example.mimeproductivity.databinding.ActivityGuideStepsBinding
 import com.example.mimeproductivity.databinding.ItemGuideStepBinding
 import com.example.mimeproductivity.databinding.ItemGuideTaskBinding
@@ -32,7 +32,7 @@ class GuideStepsActivity : AppCompatActivity() {
         binding.header.buttonBack.setOnClickListener { finish() }
 
         // The list is short and fixed, so views are built once and only their state changes.
-        DummyGuideSteps.steps.forEachIndexed { index, step ->
+        GuideRepository.steps.forEachIndexed { index, step ->
             val item = ItemGuideStepBinding.inflate(layoutInflater, binding.listSteps, true)
             item.textNumber.text = getString(R.string.steps_number, index + 1)
             item.textTitle.text = step.title

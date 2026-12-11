@@ -14,6 +14,7 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityHomeBinding
 import com.example.mimeproductivity.databinding.ViewProductRowBinding
+import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
@@ -53,9 +54,19 @@ class HomeActivity : AppCompatActivity() {
         // TODO: remaining buttons and navigation to other screens.
     }
 
+    private fun showGuideProgress(progress: GuideProgress) = with(binding.setup) {
+        textSetupPercent.text = getString(R.string.home_setup_progress, progress.percent)
+        progressSetup.progress = progress.percent
+        progressSetup.contentDescription = textSetupPercent.text
+        textNextStep.text = progress.nextStep?.let {
+            getString(R.string.home_next_step_text, it.title)
+        } ?: getString(R.string.home_next_step_done)
+    }
+
     private fun observeBalance() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.guideProgress.collect(::showGuideProgress) }
                 viewModel.balanceVisible.collect(::showBalance)
             }
         }

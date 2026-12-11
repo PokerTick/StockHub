@@ -13,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityAddStockBinding
+import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.google.android.material.textfield.TextInputLayout
@@ -103,8 +104,21 @@ class AddStockActivity : AppCompatActivity() {
             (binding.inputPrice.text.toString().toLongOrNull() ?: 0) > 0
         }
         if (nameOk && costOk && priceOk) {
-            // TODO: send to the API once the backend exists.
-            Toast.makeText(this, R.string.add_saved_dummy, Toast.LENGTH_LONG).show()
+            val categories = resources.getStringArray(R.array.add_categories)
+            val categoryText = binding.inputCategory.text.toString()
+            // The dropdown order matches Category, so its position picks the enum value.
+            val category = Category.entries
+                .getOrElse(categories.indexOf(categoryText).coerceAtLeast(0)) { Category.GROCERY }
+            viewModel.save(
+                name = binding.inputName.text.toString(),
+                label = categoryText.ifBlank { categories.first() },
+                category = category,
+                unit = binding.inputUnit.text.toString().ifBlank { getString(R.string.unit_pcs) },
+                minStock = binding.inputMinimum.text.toString().toIntOrNull(),
+                cost = binding.inputCost.text.toString().toLong(),
+                price = binding.inputPrice.text.toString().toLong(),
+            )
+            Toast.makeText(this, R.string.add_saved, Toast.LENGTH_SHORT).show()
             finish()
         }
     }

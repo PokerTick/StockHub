@@ -56,8 +56,6 @@ class ArticleReaderActivity : AppCompatActivity() {
     }
 
     private fun showDone(done: Boolean) {
-        // Set on every emission: a recreated Activity (rotation) starts without the old result.
-        if (done) setResult(RESULT_OK, Intent().putExtra(EXTRA_MODULE_ID, viewModel.module?.id))
         binding.buttonDone.isEnabled = !done
         binding.buttonDone.setText(if (done) R.string.article_done else R.string.article_mark_done)
         binding.buttonDone.setIconResource(if (done) R.drawable.ic_check_badge else R.drawable.ic_save)
@@ -65,11 +63,8 @@ class ArticleReaderActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_MODULE_ID = "moduleId"
-        const val EXTRA_DONE = "done"
 
-        fun intent(context: Context, moduleId: String, done: Boolean) =
-            Intent(context, ArticleReaderActivity::class.java)
-                .putExtra(EXTRA_MODULE_ID, moduleId)
-                .putExtra(EXTRA_DONE, done)
+        fun intent(context: Context, moduleId: String) =
+            Intent(context, ArticleReaderActivity::class.java).putExtra(EXTRA_MODULE_ID, moduleId)
     }
 }

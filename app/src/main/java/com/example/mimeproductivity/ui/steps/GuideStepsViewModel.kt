@@ -2,7 +2,7 @@ package com.example.mimeproductivity.ui.steps
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mimeproductivity.data.DummyGuideSteps
+import com.example.mimeproductivity.data.GuideRepository
 import com.example.mimeproductivity.model.GuideStep
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,14 +21,11 @@ data class StepsState(val steps: List<StepState>) {
 }
 
 class GuideStepsViewModel(private val state: SavedStateHandle) : ViewModel() {
-    // TODO: send PATCH /guides/progress and cache in Room; progress lives only in this screen.
-    private val doneIds: StateFlow<ArrayList<String>> = state.getStateFlow(KEY_DONE, arrayListOf())
     private val expandedId: StateFlow<String?> =
-        state.getStateFlow(KEY_EXPANDED, DummyGuideSteps.steps.firstOrNull()?.id)
+        state.getStateFlow(KEY_EXPANDED, GuideRepository.steps.firstOrNull()?.id)
 
-    val steps: Flow<StepsState> = combine(doneIds, expandedId) { done, expanded ->
-        val doneSet = done.toSet()
-        StepsState(DummyGuideSteps.steps.map { StepState(it, doneSet, it.id == expanded) })
+    val steps: Flow<StepsState> = combine(GuideRepository.doneTasks, expandedId) { done, expanded ->
+        StepsState(GuideRepository.steps.map { StepState(it, done, it.id == expanded) })
     }
 
     // One open step at a time keeps the list short on small screens.
@@ -36,14 +33,9 @@ class GuideStepsViewModel(private val state: SavedStateHandle) : ViewModel() {
         state[KEY_EXPANDED] = if (expandedId.value == stepId) null else stepId
     }
 
-    fun setTaskDone(taskId: String, done: Boolean) {
-        val current = doneIds.value
-        if (done == taskId in current) return
-        state[KEY_DONE] = ArrayList(if (done) current + taskId else current - taskId)
-    }
+    fun setTaskDone(taskId: String, done: Boolean) = GuideRepository.setTaskDone(taskId, done)
 
     private companion object {
-        const val KEY_DONE = "doneIds"
         const val KEY_EXPANDED = "expandedId"
     }
 }

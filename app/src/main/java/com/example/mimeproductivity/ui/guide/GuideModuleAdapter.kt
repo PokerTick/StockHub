@@ -10,7 +10,6 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ItemGuideModuleBinding
 import com.example.mimeproductivity.model.GuideModule
 import com.example.mimeproductivity.model.GuideNote
-import com.example.mimeproductivity.ui.article.ArticleReaderViewModel
 
 class GuideModuleAdapter(
     private val onOpen: (GuideModule) -> Unit,
@@ -58,7 +57,7 @@ class GuideModuleAdapter(
                 )
             )
 
-            val done = module.progress >= ArticleReaderViewModel.COMPLETE
+            val done = module.progress >= GuideModule.COMPLETE
             buttonOpen.setText(
                 when {
                     done -> R.string.guide_read_again
