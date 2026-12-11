@@ -12,21 +12,29 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ItemProductBinding
-import com.example.mimeproductivity.model.Product
 
-class ProductAdapter : ListAdapter<Product, ProductAdapter.Holder>(Diff) {
+class ProductAdapter(
+    private val onOpen: (StockItem) -> Unit,
+) : ListAdapter<StockItem, ProductAdapter.Holder>(Diff) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
-        ItemProductBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        ItemProductBinding.inflate(LayoutInflater.from(parent.context), parent, false),
+        onOpen,
     )
 
     override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(getItem(position))
 
-    class Holder(private val binding: ItemProductBinding) :
+    class Holder(
+        private val binding: ItemProductBinding,
+        private val onOpen: (StockItem) -> Unit,
+    ) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(product: Product) = with(binding) {
+        fun bind(item: StockItem) = with(binding) {
+            val product = item.product
             val context = root.context
+            root.setOnClickListener { onOpen(item) }
+            textExpiry.showExpiryTag(item.nearestBatch)
             val low = product.isLowStock
             textName.text = product.name
             textCategory.text = product.label
@@ -59,10 +67,11 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.Holder>(Diff) {
         const val SIGN_SCALE = 0.75f
     }
 
-    private object Diff : DiffUtil.ItemCallback<Product>() {
-        override fun areItemsTheSame(oldItem: Product, newItem: Product) =
-            oldItem.id == newItem.id
+    private object Diff : DiffUtil.ItemCallback<StockItem>() {
+        override fun areItemsTheSame(oldItem: StockItem, newItem: StockItem) =
+            oldItem.product.id == newItem.product.id
 
-        override fun areContentsTheSame(oldItem: Product, newItem: Product) = oldItem == newItem
+        override fun areContentsTheSame(oldItem: StockItem, newItem: StockItem) =
+            oldItem == newItem
     }
 }

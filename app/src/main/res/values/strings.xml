@@ -276,4 +276,26 @@
     <string name="filter_status_safe">Aman</string>
     <string name="filter_reset">Atur Ulang</string>
     <string name="filter_apply">Terapkan Filter</string>
+    <string name="expiry_expired">Kedaluwarsa</string>
+    <string name="expiry_today">Exp. hari ini</string>
+    <plurals name="expiry_days">
+        <item quantity="other">Exp. %1$d hari lagi</item>
+    </plurals>
+    <string name="expiry_date">Exp. %1$s</string>
+    <string name="detail_stock">Total stok: %1$s</string>
+    <string name="detail_section_batches">BATCH STOK (FEFO)</string>
+    <string name="detail_no_batch">Belum ada batch. Tambahkan restok di bawah.</string>
+    <string name="detail_expiry_on">Kedaluwarsa %1$s</string>
+    <string name="detail_no_expiry">Tanpa tanggal kedaluwarsa</string>
+    <string name="detail_section_restock">RESTOK</string>
+    <string name="detail_label_quantity">JUMLAH MASUK</string>
+    <string name="detail_label_expiry">TANGGAL KEDALUWARSA (OPSIONAL)</string>
+    <string name="detail_expiry_hint">Pilih tanggal</string>
+    <string name="detail_pick_expiry">Pilih tanggal kedaluwarsa</string>
+    <string name="detail_clear_expiry">Hapus tanggal kedaluwarsa</string>
+    <string name="detail_label_code">KODE BATCH (OPSIONAL)</string>
+    <string name="detail_code_hint">Kosongkan untuk kode otomatis</string>
+    <string name="detail_restock">Simpan Restok</string>
+    <string name="detail_error_quantity">Isi jumlah barang masuk</string>
+    <string name="detail_restocked">Stok bertambah %1$s</string>
 </resources>

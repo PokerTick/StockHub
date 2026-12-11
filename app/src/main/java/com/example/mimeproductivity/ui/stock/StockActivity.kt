@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 class StockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityStockBinding
     private val viewModel: StockViewModel by viewModels()
-    private val adapter = ProductAdapter()
+    private val adapter = ProductAdapter { item -> openDetail(item.product.id) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,16 +40,6 @@ class StockActivity : AppCompatActivity() {
         setUpHeader(binding.header)
 
         binding.listProducts.adapter = adapter
-        val summary = viewModel.summary
-        showTotalBadge(summary.total)
-        showSummary(
-            binding.textTotalValue, summary.total, R.string.stock_total_unit,
-            R.color.on_surface
-        )
-        showSummary(
-            binding.textLowValue, summary.lowStock, R.string.stock_low_unit,
-            R.color.error
-        )
         binding.buttonBack.setOnClickListener { finish() }
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.buttonFilter.setOnClickListener { openFilter() }
@@ -98,6 +88,24 @@ class StockActivity : AppCompatActivity() {
         }
     }
 
+    private fun showSummaries(summary: StockSummary) {
+        showTotalBadge(summary.total)
+        showSummary(
+            binding.textTotalValue, summary.total, R.string.stock_total_unit,
+            R.color.on_surface
+        )
+        showSummary(
+            binding.textLowValue, summary.lowStock, R.string.stock_low_unit,
+            R.color.error
+        )
+    }
+
+    private fun openDetail(productId: String) {
+        if (supportFragmentManager.findFragmentByTag(ProductDetailSheet.TAG) != null) return
+        ProductDetailSheet.newInstance(productId)
+            .show(supportFragmentManager, ProductDetailSheet.TAG)
+    }
+
     private fun openFilter() {
         if (supportFragmentManager.findFragmentByTag(StockFilterSheet.TAG) != null) return
         StockFilterSheet().show(supportFragmentManager, StockFilterSheet.TAG)
@@ -113,10 +121,11 @@ class StockActivity : AppCompatActivity() {
     private fun observeProducts() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.summary.collect(::showSummaries) }
                 viewModel.uiState.collect { state ->
-                    adapter.submitList(state.products)
-                    binding.textEmpty.isVisible = state.products.isEmpty()
-                    showListTitle(state.products.size)
+                    adapter.submitList(state.items)
+                    binding.textEmpty.isVisible = state.items.isEmpty()
+                    showListTitle(state.items.size)
                     showFilterActive(state.filterActive)
                 }
             }

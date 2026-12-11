@@ -107,6 +107,19 @@
                             android:id="@+id/text_category"
                             android:textColor="?attr/colorOnSurfaceVariant"
                             tools:text="Sembako" />
+
+                        <TextView
+                            android:id="@+id/text_expiry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/tag_padding"
+                            android:paddingHorizontal="@dimen/space_sm"
+                            android:paddingVertical="@dimen/tag_padding"
+                            android:textAppearance="@style/TextAppearance.StockHub.Tag"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="Exp. 2 hari lagi"
+                            tools:visibility="visible" />
                     </LinearLayout>
 
                     <ImageButton
