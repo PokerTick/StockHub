@@ -1,4 +1,4 @@
-<!-- Static stand-in for the sales chart. TODO: draw from real data. -->
+<!-- Layout editor preview for SalesChartView; the app draws the chart from transactions. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="474dp"

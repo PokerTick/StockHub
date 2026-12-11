@@ -38,6 +38,11 @@
     <dimen name="screen_margin">20dp</dimen>
     <dimen name="card_padding">20dp</dimen>
     <dimen name="input_height">48dp</dimen>
+    <dimen name="chart_height">160dp</dimen>
+    <dimen name="chart_line">3dp</dimen>
+    <dimen name="chart_dot">6dp</dimen>
+    <dimen name="chart_grid">1dp</dimen>
+    <dimen name="chart_dash">4dp</dimen>
     <dimen name="divider_height">1dp</dimen>
     <dimen name="trust_icon_size">24dp</dimen>
     <dimen name="trust_icon_padding">5dp</dimen>

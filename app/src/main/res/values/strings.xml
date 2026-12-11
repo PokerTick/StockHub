@@ -168,8 +168,9 @@
     <string name="finance_vs_monthly">bln lalu</string>
     <string name="finance_chart_title">Tren Penjualan</string>
     <string name="finance_chart_range">7 Hari Terakhir</string>
-    <string name="finance_chart_peak">Rp 520K</string>
-    <string name="finance_chart_description">Grafik contoh tren penjualan 7 hari, tertinggi Rp 520K pada Sabtu</string>
+    <string name="finance_chart_peak">%1$s • %2$s</string>
+    <string name="finance_chart_description">Grafik penjualan 7 hari terakhir, tertinggi %1$s pada %2$s</string>
+    <string name="finance_chart_empty">Belum ada penjualan dalam 7 hari terakhir.</string>
     <string name="day_mon">Sen</string>
     <string name="day_tue">Sel</string>
     <string name="day_wed">Rab</string>

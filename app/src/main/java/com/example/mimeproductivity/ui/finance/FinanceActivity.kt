@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -15,10 +17,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiahShort
 import com.example.mimeproductivity.databinding.ActivityFinanceBinding
+import com.example.mimeproductivity.model.DailySales
 import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -83,6 +89,38 @@ class FinanceActivity : AppCompatActivity() {
         )
     }
 
+    private fun showChart(days: List<DailySales>) {
+        val values = days.map { it.amount }
+        binding.chartSales.setValues(values)
+        val today = LocalDate.now()
+        binding.rowDays.children.forEachIndexed { index, label ->
+            val day = days.getOrNull(index) ?: return@forEachIndexed
+            (label as TextView).text = day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, INDONESIAN)
+            label.setTextColor(
+                getColor(if (day.date == today) R.color.primary else R.color.on_surface_variant)
+            )
+        }
+        val peak = days.maxByOrNull { it.amount }
+        val hasSales = peak != null && peak.amount > 0
+        binding.textPeak.isVisible = hasSales
+        binding.textChartEmpty.isVisible = !hasSales
+        binding.chartSales.contentDescription = if (peak != null && hasSales) {
+            val amount = formatRupiahShort(peak.amount)
+            binding.textPeak.text = getString(
+                R.string.finance_chart_peak,
+                amount,
+                peak.date.dayOfWeek.getDisplayName(TextStyle.SHORT, INDONESIAN),
+            )
+            getString(
+                R.string.finance_chart_description,
+                amount,
+                peak.date.dayOfWeek.getDisplayName(TextStyle.FULL, INDONESIAN),
+            )
+        } else {
+            getString(R.string.finance_chart_empty)
+        }
+    }
+
     private fun observeState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -98,6 +136,7 @@ class FinanceActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.transactions.collect(adapter::submitList) }
+                launch { viewModel.dailySales.collect(::showChart) }
                 // Totals and the sales trend reveal profit; staff keep only the transaction list.
                 launch {
                     viewModel.isOwner.collect {
@@ -114,3 +153,5 @@ class FinanceActivity : AppCompatActivity() {
         }
     }
 }
+
+private val INDONESIAN: Locale = Locale.forLanguageTag("id")
