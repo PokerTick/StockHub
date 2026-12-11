@@ -21,3 +21,6 @@ StockHub_PRD.md
 *.env
 node_modules/
 .vercel/
+
+# AI Agent Context
+graphify-out/
