@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+StockHub_PRD.md
+
+# Environment & Backend
+.env
+.env.*
+*.env
+node_modules/
+.vercel/
