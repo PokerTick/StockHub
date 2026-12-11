@@ -1,0 +1,63 @@
+package com.example.mimeproductivity.ui.common
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.example.mimeproductivity.R
+import com.example.mimeproductivity.databinding.BottomSheetQuickActionBinding
+import com.example.mimeproductivity.ui.addtransaction.AddTransactionActivity
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+
+class QuickActionSheet : BottomSheetDialogFragment() {
+    private var _binding: BottomSheetQuickActionBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
+        _binding = BottomSheetQuickActionBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding.actionSale.show(
+            R.drawable.ic_cashier, R.drawable.bg_tile_secondary, R.color.secondary,
+            R.string.quick_action_sale, R.string.quick_action_sale_subtitle,
+        ) {
+            startActivity(Intent(requireContext(), AddTransactionActivity::class.java))
+            dismiss()
+        }
+        binding.actionProduct.show(
+            R.drawable.ic_stock, R.drawable.bg_tile_primary, R.color.primary,
+            R.string.quick_action_product, R.string.quick_action_product_subtitle,
+        ) {
+            requireActivity().openAddStock()
+            dismiss()
+        }
+    }
+
+    // On short screens (landscape) the default peek height hides the options; open fully instead.
+    override fun onStart() {
+        super.onStart()
+        (dialog as? BottomSheetDialog)?.behavior?.apply {
+            skipCollapsed = true
+            state = BottomSheetBehavior.STATE_EXPANDED
+        }
+    }
+
+    // A fragment can outlive its view; drop the binding so the old views are not leaked.
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    companion object {
+        const val TAG = "QuickActionSheet"
+    }
+}

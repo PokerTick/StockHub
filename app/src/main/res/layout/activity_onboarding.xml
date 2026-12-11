@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.onboarding.OnboardingActivity"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_auth_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/screen_margin"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_step_pill"
+                android:paddingHorizontal="@dimen/space_md"
+                android:paddingVertical="@dimen/space_xs"
+                android:text="@string/onboarding_step"
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"
+                android:textColor="?attr/colorPrimary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/onboarding_title"
+                android:textAppearance="@style/TextAppearance.StockHub.Headline"
+                android:accessibilityHeading="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/onboarding_description"
+                android:textAppearance="@style/TextAppearance.StockHub.Body"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/onboarding_section_stage"
+                android:textAppearance="@style/TextAppearance.StockHub.Section"
+                android:accessibilityHeading="true" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/group_stage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:padding="@dimen/space_xs"
+                android:background="@drawable/bg_info"
+                app:singleSelection="true"
+                app:innerCornerSize="50%">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/stage_running"
+                    style="@style/Widget.StockHub.Button.Period"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/onboarding_stage_running" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/stage_new"
+                    style="@style/Widget.StockHub.Button.Period"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/onboarding_stage_new" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/onboarding_section_type"
+                android:textAppearance="@style/TextAppearance.StockHub.Section"
+                android:accessibilityHeading="true" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/group_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/type_food"
+                    style="@style/Widget.StockHub.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/onboarding_type_food"
+                    app:chipIconVisible="true"
+                    app:chipIcon="@drawable/ic_restaurant"
+                    app:chipIconSize="@dimen/chip_icon"
+                    app:chipIconTint="@color/chip_text" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/type_grocery"
+                    style="@style/Widget.StockHub.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/onboarding_type_grocery"
+                    app:chipIconVisible="true"
+                    app:chipIcon="@drawable/ic_store_outline"
+                    app:chipIconSize="@dimen/chip_icon"
+                    app:chipIconTint="@color/chip_text" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/type_fashion"
+                    style="@style/Widget.StockHub.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/onboarding_type_fashion"
+                    app:chipIconVisible="true"
+                    app:chipIcon="@drawable/ic_bag"
+                    app:chipIconSize="@dimen/chip_icon"
+                    app:chipIconTint="@color/chip_text" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/type_service"
+                    style="@style/Widget.StockHub.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/onboarding_type_service"
+                    app:chipIconVisible="true"
+                    app:chipIcon="@drawable/ic_operations"
+                    app:chipIconSize="@dimen/chip_icon"
+                    app:chipIconTint="@color/chip_text" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/type_other"
+                    style="@style/Widget.StockHub.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:text="@string/onboarding_type_other"
+                    app:chipIconVisible="true"
+                    app:chipIcon="@drawable/ic_more"
+                    app:chipIconSize="@dimen/chip_icon"
+                    app:chipIconTint="@color/chip_text" />
+            </com.google.android.material.chip.ChipGroup>
+
+
+            <TextView
+                android:id="@+id/text_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/onboarding_error"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/button_finish"
+                style="@style/Widget.StockHub.Button.Raised"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:text="@string/onboarding_finish"
+                app:icon="@drawable/ic_arrow_forward"
+                app:iconGravity="textEnd" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

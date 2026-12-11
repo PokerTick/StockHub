@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/header_height"
+    android:paddingHorizontal="@dimen/space_lg"
+    android:background="?attr/colorSurface"
+    android:elevation="@dimen/header_elevation">
+
+    <ImageView
+        android:layout_width="@dimen/info_icon"
+        android:layout_height="@dimen/info_icon"
+        android:background="@drawable/bg_logo"
+        android:padding="@dimen/info_icon_padding"
+        android:src="@drawable/ic_store"
+        android:importantForAccessibility="no"
+        app:tint="?attr/colorOnPrimary" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/brand_name"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="?attr/colorPrimary"
+        android:layout_marginStart="@dimen/space_md" />
+
+    <ImageButton
+        android:id="@+id/button_notification"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_notification"
+        android:foreground="@drawable/fg_notification_dot"
+        android:scaleType="center"
+        android:contentDescription="@string/action_notification"
+        app:tint="?attr/colorOnSurface" />
+
+    <ImageButton
+        android:id="@+id/button_profile"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:background="@drawable/bg_circle_primary"
+        android:src="@drawable/ic_person"
+        android:scaleType="center"
+        android:contentDescription="@string/action_profile"
+        app:tint="?attr/colorOnPrimary" />
+</LinearLayout>

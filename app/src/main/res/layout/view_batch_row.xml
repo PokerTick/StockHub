@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_sm"
+    android:background="@drawable/bg_square_white"
+    android:gravity="center_vertical"
+    android:padding="@dimen/space_md"
+    android:screenReaderFocusable="true"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.StockHub.Title"
+            android:textSize="@dimen/text_body"
+            tools:text="AQ-01" />
+
+        <TextView
+            android:id="@+id/text_expiry_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Kedaluwarsa 13 Des 2026" />
+
+        <TextView
+            android:id="@+id/text_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:paddingHorizontal="@dimen/space_sm"
+            android:paddingVertical="@dimen/tag_padding"
+            android:textAppearance="@style/TextAppearance.StockHub.Tag"
+            android:textStyle="bold"
+            tools:text="Exp. 2 hari lagi" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/text_quantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.StockHub.Title"
+        tools:text="24 pcs" />
+</LinearLayout>

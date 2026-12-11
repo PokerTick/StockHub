@@ -1,9 +1,47 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MIMEProductivity" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light only: the design has no dark variant. -->
+    <style name="Theme.StockHub" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorTertiary">@color/tertiary</item>
+        <item name="colorOnTertiary">@color/on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_tertiary_container</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="colorOnBackground">@color/on_background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.StockHub.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.StockHub.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.StockHub.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.StockHub.Body</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.StockHub.Label</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.StockHub.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.StockHub.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.StockHub.Large</item>
+        <item name="materialButtonStyle">@style/Widget.StockHub.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.StockHub.Card</item>
+        <item name="textInputStyle">@style/Widget.StockHub.TextInput</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
     </style>
-
-    <style name="Theme.MIMEProductivity" parent="Base.Theme.MIMEProductivity" />
 </resources>

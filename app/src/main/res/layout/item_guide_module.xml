@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_md">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_width="@dimen/product_image" android:layout_height="@dimen/product_image" android:background="@drawable/bg_tile_surface" android:padding="@dimen/space_lg" android:src="@drawable/ic_guide" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/space_md" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <TextView android:id="@+id/text_category" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/tag_padding" android:textAppearance="@style/TextAppearance.StockHub.Tag" tools:text="Legalitas" />
+                    <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+                    <TextView android:id="@+id/text_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/tag_padding" android:textAppearance="@style/TextAppearance.StockHub.Tag" tools:text="25% Selesai" />
+                </LinearLayout>
+                <TextView android:id="@+id/text_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:textAppearance="@style/TextAppearance.StockHub.Title" android:textSize="@dimen/text_body" tools:text="Cara Cepat Urus NIB Gratis via OSS-RBA" />
+                <TextView android:id="@+id/text_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" tools:text="Estimasi baca: 4 menit • Video praktis" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:gravity="center_vertical">
+            <TextView android:id="@+id/text_note" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/space_sm" android:drawablePadding="@dimen/space_xs" android:textAppearance="@style/TextAppearance.StockHub.Tag" android:textColor="?attr/colorOnSurfaceVariant" tools:text="Panduan Resmi" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/button_open" style="@style/Widget.StockHub.Button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="@dimen/text_label" app:iconGravity="textEnd" app:iconSize="@dimen/chip_icon" app:iconPadding="@dimen/space_xs" tools:text="Mulai" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

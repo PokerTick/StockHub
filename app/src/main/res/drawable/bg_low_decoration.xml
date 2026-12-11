@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/decoration_size"
+        android:height="@dimen/decoration_size"
+        android:bottom="@dimen/decoration_offset"
+        android:end="@dimen/decoration_offset"
+        android:gravity="bottom|end">
+        <shape android:shape="oval">
+            <solid android:color="@color/decoration_error" />
+        </shape>
+    </item>
+</layer-list>

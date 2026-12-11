@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MIME Productivity"
+rootProject.name = "StockHub"
 include(":app")
  

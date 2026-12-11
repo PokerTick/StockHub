@@ -1,3 +1,381 @@
 <resources>
-    <string name="app_name">MIME Productivity</string>
+    <string name="app_name">StockHub</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_guide">Panduan</string>
+    <string name="nav_finance">Keuangan</string>
+    <string name="nav_stock">Stok</string>
+    <string name="nav_add">Tambah data baru</string>
+    <string name="brand_name">StockHub</string>
+    <string name="brand_first">Stock</string>
+    <string name="brand_second">Hub</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_profile">Profil</string>
+    <string name="login_subtitle">Sign In</string>
+    <string name="login_tagline">Partner setia untuk pertumbuhan usaha kecil Anda</string>
+    <string name="login_title">Masuk ke Akun</string>
+    <string name="login_description">Kelola transaksi dan stok toko hari ini</string>
+    <string name="label_phone">NOMOR HP</string>
+    <string name="phone_prefix">+62</string>
+    <string name="phone_hint">812 xxxx xxxx</string>
+    <string name="label_password">KATA SANDI</string>
+    <string name="password_hint">Masukkan kata sandi</string>
+    <string name="forgot_password">Lupa kata sandi?</string>
+    <string name="login_button">Masuk Sekarang</string>
+    <string name="login_divider">atau masuk dengan</string>
+    <string name="google_button">Lanjutkan dengan Google</string>
+    <string name="trust_badge">Dipercaya oleh 120.000+ UMKM di Indonesia</string>
+    <string name="no_account">Belum punya akun?</string>
+    <string name="register_link">Daftar Gratis</string>
+    <string name="register_subtitle">Sign Up</string>
+    <string name="register_step">LANGKAH 1 DARI 2</string>
+    <string name="register_free">Gratis Selamanya</string>
+    <string name="register_title">Buat Akun</string>
+    <string name="register_description">Mulai perjalanan sukses UMKM Anda bersama ribuan mitra se-Indonesia hari ini.</string>
+    <string name="label_name">NAMA LENGKAP</string>
+    <string name="name_hint">Contoh: Budi Santoso</string>
+    <string name="register_phone_hint">812 xxxx</string>
+    <string name="phone_helper">Digunakan untuk verifikasi OTP WhatsApp atau SMS</string>
+    <string name="register_password_hint">Minimal 8 karakter</string>
+    <string name="terms_full">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi StockHub</string>
+    <string name="terms_link">Syarat &amp; Ketentuan</string>
+    <string name="privacy_link">Kebijakan Privasi</string>
+    <string name="register_button">Daftar Sekarang</string>
+    <string name="register_divider">ATAU DAFTAR DENGAN</string>
+    <string name="business_title">100% Khusus Pelaku Usaha</string>
+    <string name="business_description">Pencatatan kas, inventori, dan QRIS instan tanpa biaya admin.</string>
+    <string name="has_account">Sudah punya akun?</string>
+    <string name="login_link">Masuk</string>
+    <string name="action_notification">Notifikasi</string>
+    <string name="action_qr">Tampilkan kode QR toko</string>
+    <string name="action_share">Bagikan katalog</string>
+    <string name="action_hide_balance">Sembunyikan saldo</string>
+    <string name="action_show_balance">Tampilkan saldo</string>
+    <string name="home_greeting">Selamat Pagi,</string>
+    <string name="home_store_name">Toko Berkah Utama</string>
+    <string name="home_balance_title">Saldo Penjualan</string>
+    <string name="home_balance_growth">%1$s%2$d%%</string>
+    <string name="home_balance_hidden">Rp ••••••••</string>
+    <string name="home_withdraw">Tarik</string>
+    <string name="home_payment_status">Tunai &amp; QRIS aktif</string>
+    <string name="home_updated_at">Update: Hari ini 09:41</string>
+    <string name="home_setup_title">Persiapan Usaha</string>
+    <string name="home_setup_progress">%1$d%% Selesai</string>
+    <string name="home_next_step">LANGKAH SELANJUTNYA</string>
+    <string name="home_next_step_text">Lanjutkan tahap %1$s</string>
+    <string name="home_next_step_done">Semua tahap selesai. Pertahankan!</string>
+    <string name="home_continue">Lanjut</string>
+    <string name="home_pos">Catat POS</string>
+    <string name="home_status_title">Status Operasional</string>
+    <string name="home_open">Buka</string>
+    <string name="home_closed">Tutup</string>
+    <string name="home_orders_title">2 Pesanan Baru Masuk</string>
+    <string name="home_orders_text">Siap diproses &amp; dikemas</string>
+    <string name="home_check">Cek</string>
+    <string name="home_promo_badge">Fitur Unggulan UMKM</string>
+    <string name="home_promo_title">Tingkatkan Omzet dengan E-Katalog Online</string>
+    <string name="home_promo_text">Bagikan link tokomu ke WhatsApp pelanggan tanpa biaya transaksi tambahan.</string>
+    <string name="home_promo_button">Buat Sekarang</string>
+    <string name="home_products_title">Produk Terlaris</string>
+    <string name="home_product_sold">Terjual %1$d %2$s</string>
+    <string name="home_see_all">Lihat Semua</string>
+    <string name="stock_title">Stok Produk</string>
+    <string name="stock_subtitle">Toko Berkah Utama • Gudang Depan</string>
+    <string name="action_filter">Filter produk</string>
+    <string name="action_filter_active">Filter produk, sedang aktif</string>
+    <string name="action_scan">Pindai barcode</string>
+    <string name="action_voice_search">Cari dengan suara</string>
+    <string name="action_more">Opsi produk</string>
+    <string name="stock_search_hint">Cari nama produk, barcode, SKU...</string>
+    <string name="stock_chip_all">Semua</string>
+    <string name="category_grocery">Sembako</string>
+    <string name="category_food">Makanan</string>
+    <string name="category_drink">Minuman</string>
+    <string name="stock_total_label">TOTAL PRODUK</string>
+    <string name="stock_low_label">STOK MENIPIS</string>
+    <string name="stock_list_title">Daftar Produk (%1$d)</string>
+    <string name="stock_sort">Urutkan: Terlaris</string>
+    <string name="stock_empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</string>
+    <string name="stock_tips_title">Tips Manajemen Stok</string>
+    <string name="stock_tips_text">Aktifkan notifikasi otomatis saat stok mencapai batas minimum agar pelanggan tidak kehabisan barang favorit.</string>
+    <string name="stock_add">Tambah Stok / Produk Baru</string>
+    <string name="stock_cost">Beli: %1$s</string>
+    <string name="stock_amount">● %1$s</string>
+    <string name="stock_amount_low">⚠ %1$s</string>
+    <string name="stock_low_description">Stok menipis, sisa %1$s</string>
+    <string name="stock_low_tag">Low</string>
+    <string name="stock_out_tag">Habis</string>
+    <string name="stock_out_badge">✕ Habis</string>
+    <string name="stock_out_description">Stok habis, perlu restok</string>
+    <string name="stock_quantity">%1$d %2$s</string>
+    <string name="stock_total_unit">Item</string>
+    <string name="stock_low_unit">Perlu Restok</string>
+    <string name="add_subtitle">Stok Produk</string>
+    <string name="add_title">Tambah Stok Baru</string>
+    <string name="add_scan">Scan Barcode</string>
+    <string name="add_section_photo">FOTO PRODUK</string>
+    <string name="add_photo_title">Ambil foto atau pilih dari galeri</string>
+    <string name="add_photo_hint">Format JPG, PNG (maks. 5MB)</string>
+    <string name="add_section_data">DATA PRODUK</string>
+    <string name="add_label_name">NAMA PRODUK</string>
+    <string name="add_name_hint">Masukkan nama barang (contoh: Minyak Goreng 1L)</string>
+    <string name="add_label_category">KATEGORI</string>
+    <string name="add_label_unit">SATUAN</string>
+    <string name="unit_pcs">Pcs</string>
+    <string name="add_label_quantity">JUMLAH STOK</string>
+    <string name="action_decrease">Kurangi jumlah stok</string>
+    <string name="action_increase">Tambah jumlah stok</string>
+    <string name="add_label_minimum">STOK MINIMUM</string>
+    <string name="add_minimum_default">5</string>
+    <string name="add_minimum_helper">Peringatan restok otomatis</string>
+    <string name="add_section_price">HARGA &amp; ESTIMASI KEUNTUNGAN</string>
+    <string name="add_label_cost">HARGA MODAL (POKOK)</string>
+    <string name="add_label_price">HARGA JUAL</string>
+    <string name="add_currency">"Rp  "</string>
+    <string name="add_zero">0</string>
+    <string name="add_margin_label">ESTIMASI MARGIN LABA</string>
+    <string name="add_loss_label">ESTIMASI RUGI</string>
+    <string name="add_save">Simpan Data Barang</string>
+    <string name="add_note">Pastikan data yang Anda masukkan sudah sesuai dengan stok fisik di toko/gudang.</string>
+    <string name="add_error_name">Isi nama produk</string>
+    <string name="add_error_cost">Isi harga modal</string>
+    <string name="add_error_price">Isi harga jual</string>
+    <string name="add_saved">Produk tersimpan.</string>
+    <string name="add_margin_value" formatted="false">%1$s / %2$s (%3$d%%)</string>
+    <string-array name="add_categories">
+        <item>@string/category_grocery</item>
+        <item>@string/category_food</item>
+        <item>@string/category_drink</item>
+    </string-array>
+    <string-array name="add_units">
+        <item>@string/unit_pcs</item>
+        <item>Botol</item>
+        <item>Bks</item>
+        <item>Sak</item>
+        <item>Pouch</item>
+    </string-array>
+    <string name="finance_title">Laporan Keuangan</string>
+    <string name="action_download">Unduh laporan</string>
+    <string name="period_daily">Harian</string>
+    <string name="period_weekly">Mingguan</string>
+    <string name="period_monthly">Bulanan</string>
+    <string name="finance_income">PEMASUKAN</string>
+    <string name="finance_expense">PENGELUARAN</string>
+    <string name="finance_trend">%1$s%2$d%% %3$s</string>
+    <string name="finance_trend_none">Belum ada pembanding</string>
+    <string name="finance_vs_daily">dr kemarin</string>
+    <string name="finance_vs_weekly">mgg lalu</string>
+    <string name="finance_vs_monthly">bln lalu</string>
+    <string name="finance_chart_title">Tren Penjualan</string>
+    <string name="finance_chart_range">7 Hari Terakhir</string>
+    <string name="finance_chart_peak">%1$s • %2$s</string>
+    <string name="finance_chart_description">Grafik penjualan 7 hari terakhir, tertinggi %1$s pada %2$s</string>
+    <string name="finance_chart_empty">Belum ada penjualan dalam 7 hari terakhir.</string>
+    <string name="day_mon">Sen</string>
+    <string name="day_tue">Sel</string>
+    <string name="day_wed">Rab</string>
+    <string name="day_thu">Kam</string>
+    <string name="day_fri">Jum</string>
+    <string name="day_sat">Sab</string>
+    <string name="day_sun">Min</string>
+    <string name="finance_recent">Transaksi Terakhir</string>
+    <string name="finance_all">Semua</string>
+    <string name="finance_tips" formatted="false">Penjualan Sabtu melonjak 22% karena pesanan katering akhir pekan. Pertahankan stok kemasan!</string>
+    <string name="finance_tips_highlight" formatted="false">22%</string>
+    <string name="guide_title">Panduan Usaha</string>
+    <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari StockHub.</string>
+    <string name="guide_progress_title">Progress Belajar</string>
+    <plurals name="guide_progress_count">
+        <item quantity="other">%1$d dari %2$d tahap tuntas</item>
+    </plurals>
+    <string name="guide_level">Level: Siap Maju</string>
+    <string name="guide_progress_done">%1$d%% Terlaksana</string>
+    <plurals name="guide_progress_left">
+        <item quantity="other">%1$d Tahap Tersisa</item>
+    </plurals>
+    <string name="guide_categories">Kategori Belajar</string>
+    <string name="guide_legal">Legalitas</string>
+    <string name="guide_legal_text">NIB, Izin Usaha Mikro, Sertifikat Halal</string>
+    <string name="guide_marketing">Marketing</string>
+    <string name="guide_marketing_text">Branding, Promosi WhatsApp &amp; Medsos</string>
+    <string name="guide_finance">Keuangan</string>
+    <string name="guide_finance_text">Hitung HPP, Pisah Akun Dompet &amp; Kas</string>
+    <string name="guide_operations">Operasional</string>
+    <string name="guide_supply_chain">Supply Chain</string>
+    <string name="guide_supply_chain_text">Pemasok, Belanja Stok, Pengiriman</string>
+    <string name="guide_management">Manajemen</string>
+    <string name="guide_management_text">Karyawan, Jadwal, Evaluasi Usaha</string>
+    <string name="guide_filter_active">Menampilkan modul %1$s. Ketuk kategori lagi untuk melihat semua.</string>
+    <string name="guide_no_modules">Belum ada modul untuk kategori ini.</string>
+    <string name="guide_category_selected">%1$s, dipilih</string>
+    <string name="guide_operations_text">Kelola Stok Aman, Standar Kualitas</string>
+    <string name="guide_popular">Modul Terpopuler</string>
+    <string name="guide_see_all">Lihat Semua</string>
+    <string name="guide_continue">Lanjut</string>
+    <string name="guide_start">Mulai</string>
+    <string name="guide_read_again">Baca Ulang</string>
+    <string name="guide_progress_module">%1$d%% Selesai</string>
+    <string name="guide_not_started">Belum Mulai</string>
+    <string name="guide_tips_title">Tips Hari Ini</string>
+    <string name="guide_tips_text">Pelajari 1 modul kecil setiap pagi untuk mempermudah pencatatan pembukuan sore hari!</string>
+    <string name="quick_action_title">Mau catat apa?</string>
+    <string name="quick_action_subtitle">Pilih aksi cepat untuk usahamu</string>
+    <string name="quick_action_sale">Catat Penjualan / Transaksi</string>
+    <string name="quick_action_sale_subtitle">Pemasukan atau pengeluaran usaha</string>
+    <string name="quick_action_product">Tambah Produk / Restok</string>
+    <string name="quick_action_product_subtitle">Produk baru atau tambah stok barang</string>
+    <string name="transaction_subtitle">Keuangan</string>
+    <string name="transaction_title">Catat Transaksi</string>
+    <string name="transaction_section_type">JENIS TRANSAKSI</string>
+    <string name="transaction_type_income">Pemasukan</string>
+    <string name="transaction_type_expense">Pengeluaran</string>
+    <string name="transaction_section_detail">DETAIL TRANSAKSI</string>
+    <string name="transaction_label_amount">NOMINAL</string>
+    <string name="transaction_label_title">KETERANGAN</string>
+    <string name="transaction_title_hint">Contoh: Penjualan Dimsum</string>
+    <string name="transaction_label_category">KATEGORI</string>
+    <string name="transaction_label_method">METODE PEMBAYARAN</string>
+    <string name="transaction_method_cash">Tunai</string>
+    <string name="transaction_label_date">TANGGAL</string>
+    <string name="transaction_pick_date">Pilih tanggal transaksi</string>
+    <string name="transaction_label_note">CATATAN (OPSIONAL)</string>
+    <string name="transaction_note_hint">Tambahkan catatan bila perlu</string>
+    <string name="transaction_save_income">Simpan Pemasukan</string>
+    <string name="transaction_save_expense">Simpan Pengeluaran</string>
+    <string name="transaction_error_amount">Isi nominal transaksi</string>
+    <string name="transaction_error_title">Isi keterangan transaksi</string>
+    <string name="transaction_saved">Transaksi tersimpan.</string>
+    <string name="transaction_time_today">Hari ini, %1$s</string>
+    <string name="transaction_time_yesterday">Kemarin</string>
+    <string-array name="transaction_income_categories">
+        <item>Penjualan</item>
+        <item>Pesanan Katering</item>
+        <item>Pemasukan Lain</item>
+    </string-array>
+    <string-array name="transaction_expense_categories">
+        <item>Belanja Stok</item>
+        <item>Operasional</item>
+        <item>Gaji Karyawan</item>
+        <item>Pengeluaran Lain</item>
+    </string-array>
+    <string-array name="transaction_methods">
+        <item>@string/transaction_method_cash</item>
+        <item>QRIS StockHub</item>
+        <item>Transfer Bank</item>
+    </string-array>
+    <string name="article_image_placeholder">Ilustrasi modul</string>
+    <string name="article_mark_done">Tandai Selesai</string>
+    <string name="article_done">Sudah Selesai</string>
+    <string name="article_empty">Artikel tidak ditemukan. Kembali ke Panduan dan pilih modul lain.</string>
+    <string name="article_sample_note">Konten contoh. Materi lengkap akan tersedia saat terhubung ke server.</string>
+    <string name="profile_subtitle">Profil</string>
+    <string name="profile_avatar">Foto profil</string>
+    <string name="profile_role_owner">Pemilik</string>
+    <string name="profile_role_staff">Staf</string>
+    <string name="profile_section_business">DATA USAHA</string>
+    <string name="profile_label_business_type">JENIS USAHA</string>
+    <string name="profile_label_phone">NOMOR HP</string>
+    <string name="profile_section_other">LAINNYA</string>
+    <string name="profile_privacy_subtitle">Cara StockHub menjaga data usahamu</string>
+    <string name="profile_privacy_text">Konten contoh. StockHub hanya memakai data usahamu untuk menjalankan fitur aplikasi, seperti stok dan laporan keuangan. Teks kebijakan privasi resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
+    <string name="profile_privacy_close">Tutup</string>
+    <string name="profile_logout">Keluar dari Akun</string>
+    <string name="profile_logout_title">Keluar dari akun?</string>
+    <string name="profile_logout_message">Kamu perlu masuk lagi untuk membuka data tokomu.</string>
+    <string name="profile_logout_cancel">Batal</string>
+    <string name="profile_logout_confirm">Keluar</string>
+    <string name="filter_title">Filter Produk</string>
+    <string name="filter_section_status">STATUS STOK</string>
+    <string name="filter_section_supplier">SUPPLIER</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_status_out">Habis</string>
+    <string name="filter_status_low">Menipis</string>
+    <string name="filter_status_safe">Aman</string>
+    <string name="filter_reset">Atur Ulang</string>
+    <string name="filter_apply">Terapkan Filter</string>
+    <string name="expiry_expired">Kedaluwarsa</string>
+    <string name="expiry_today">Exp. hari ini</string>
+    <plurals name="expiry_days">
+        <item quantity="other">Exp. %1$d hari lagi</item>
+    </plurals>
+    <string name="expiry_date">Exp. %1$s</string>
+    <string name="detail_stock">Total stok: %1$s</string>
+    <string name="detail_section_batches">BATCH STOK (FEFO)</string>
+    <string name="detail_no_batch">Belum ada batch. Tambahkan restok di bawah.</string>
+    <string name="detail_expiry_on">Kedaluwarsa %1$s</string>
+    <string name="detail_no_expiry">Tanpa tanggal kedaluwarsa</string>
+    <string name="detail_section_restock">RESTOK</string>
+    <string name="detail_label_quantity">JUMLAH MASUK</string>
+    <string name="detail_label_expiry">TANGGAL KEDALUWARSA (OPSIONAL)</string>
+    <string name="detail_expiry_hint">Pilih tanggal</string>
+    <string name="detail_pick_expiry">Pilih tanggal kedaluwarsa</string>
+    <string name="detail_clear_expiry">Hapus tanggal kedaluwarsa</string>
+    <string name="detail_label_code">KODE BATCH (OPSIONAL)</string>
+    <string name="detail_code_hint">Kosongkan untuk kode otomatis</string>
+    <string name="detail_restock">Simpan Restok</string>
+    <string name="detail_error_quantity">Isi jumlah barang masuk</string>
+    <string name="detail_restocked">Stok bertambah %1$s</string>
+    <string name="register_terms_error">Centang persetujuan Syarat &amp; Ketentuan dan Kebijakan Privasi untuk melanjutkan.</string>
+    <string name="onboarding_step">LANGKAH 2 DARI 2</string>
+    <string name="onboarding_title">Ceritakan Usahamu</string>
+    <string name="onboarding_description">Jawaban ini dipakai untuk memilih panduan usaha yang paling cocok untukmu.</string>
+    <string name="onboarding_section_stage">KONDISI USAHA</string>
+    <string name="onboarding_stage_running">Sudah Berjalan</string>
+    <string name="onboarding_stage_new">Baru Mau Mulai</string>
+    <string name="onboarding_section_type">JENIS USAHA</string>
+    <string name="onboarding_type_food">Kuliner</string>
+    <string name="onboarding_type_grocery">Toko Kelontong</string>
+    <string name="onboarding_type_fashion">Fashion</string>
+    <string name="onboarding_type_service">Jasa</string>
+    <string name="onboarding_type_other">Lainnya</string>
+    <string name="onboarding_error">Pilih kondisi usaha dan jenis usaha dulu.</string>
+    <string name="onboarding_finish">Mulai Pakai StockHub</string>
+    <plurals name="guide_categories_count">
+        <item quantity="other">%1$d Kategori Utama</item>
+    </plurals>
+    <string name="steps_subtitle">Panduan Usaha</string>
+    <string name="steps_title">Langkah Membangun Usaha</string>
+    <string name="steps_description">Ikuti tahap ini satu per satu. Centang tugas yang sudah kamu kerjakan.</string>
+    <string name="steps_number">%1$d</string>
+    <string name="steps_percent">%1$d%% Selesai</string>
+    <plurals name="steps_count">
+        <item quantity="other">%1$d dari %2$d tahap tuntas</item>
+    </plurals>
+    <plurals name="steps_task_count">
+        <item quantity="other">%1$d/%2$d tugas selesai</item>
+    </plurals>
+    <plurals name="steps_expand">
+        <item quantity="other">%1$s, %2$d dari %3$d tugas selesai. Ketuk untuk membuka.</item>
+    </plurals>
+    <plurals name="steps_collapse">
+        <item quantity="other">%1$s, %2$d dari %3$d tugas selesai. Ketuk untuk menutup.</item>
+    </plurals>
+    <string name="action_open_steps">Buka langkah membangun usaha</string>
+    <string name="paywall_title">Upgrade ke Premium</string>
+    <string name="paywall_reason_default">Catat transaksi tanpa batas dan simpan seluruh riwayat usahamu.</string>
+    <string name="paywall_reason_limit">Batas 150 transaksi harian akun Gratis tercapai. Upgrade ke Premium untuk lanjut mencatat hari ini.</string>
+    <string name="paywall_free">GRATIS</string>
+    <string name="paywall_premium">PREMIUM</string>
+    <string name="paywall_row_transactions">Transaksi harian</string>
+    <string name="paywall_row_history">Riwayat data</string>
+    <string name="paywall_row_forecast">Prediksi penjualan</string>
+    <string name="paywall_free_transactions">150 per hari</string>
+    <string name="paywall_free_history">3–5 bulan</string>
+    <string name="paywall_free_forecast">Standar</string>
+    <string name="paywall_unlimited">Tanpa batas</string>
+    <string name="paywall_full_history">Semua riwayat</string>
+    <string name="paywall_fast_forecast">Lebih cepat</string>
+    <string name="paywall_row_description">%1$s: Gratis %2$s, Premium %3$s</string>
+    <string name="paywall_upgrade">Upgrade ke Premium</string>
+    <string name="paywall_later">Nanti Saja</string>
+    <string name="paywall_unavailable">Pembayaran belum tersedia di versi ini.</string>
+    <string name="profile_premium_subtitle">Transaksi tanpa batas dan semua riwayat</string>
+    <string name="auth_error_name_required">Nama lengkap wajib diisi.</string>
+    <string name="auth_error_name_short">Nama minimal 3 huruf.</string>
+    <string name="auth_error_phone_required">Nomor HP wajib diisi.</string>
+    <string name="auth_error_phone">Nomor HP tidak valid. Contoh: 812 3456 7890.</string>
+    <string name="auth_error_password_required">Kata sandi wajib diisi.</string>
+    <string name="auth_error_password_short">Kata sandi minimal 8 karakter.</string>
+    <string name="profile_staff_preview">Lihat sebagai Staf (demo)</string>
+    <string name="profile_staff_preview_hint">Staf tidak melihat laba, harga beli, dan margin. Hanya untuk demo sampai akun staf tersedia.</string>
 </resources>

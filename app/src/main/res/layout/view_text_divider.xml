@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/line_start"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/divider_height"
+        android:layout_weight="1"
+        android:background="?attr/colorSurfaceContainerHighest" />
+
+    <TextView
+        android:id="@+id/text_divider"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/space_md"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        tools:text="@string/login_divider" />
+
+    <View
+        android:id="@+id/line_end"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/divider_height"
+        android:layout_weight="1"
+        android:background="?attr/colorSurfaceContainerHighest" />
+
+</LinearLayout>

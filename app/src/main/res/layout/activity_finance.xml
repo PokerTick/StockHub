@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.finance.FinanceActivity">
+
+    <include android:id="@+id/header" layout="@layout/view_main_header" />
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg" android:clipToPadding="false" android:clipChildren="false">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageButton android:id="@+id/button_back" style="@style/Widget.StockHub.RoundButton" android:elevation="@dimen/card_elevation" android:layout_width="@dimen/touch_target" android:layout_height="@dimen/touch_target" android:background="@drawable/bg_circle_white" android:contentDescription="@string/action_back" android:src="@drawable/ic_arrow_back" app:tint="?attr/colorOnSurface" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_title" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginHorizontal="@dimen/space_md" android:accessibilityHeading="true" />
+                <ImageButton android:id="@+id/button_download" style="@style/Widget.StockHub.RoundButton" android:elevation="@dimen/card_elevation" android:layout_width="@dimen/touch_target" android:layout_height="@dimen/touch_target" android:background="@drawable/bg_circle_white" android:contentDescription="@string/action_download" android:src="@drawable/ic_download" app:tint="?attr/colorPrimary" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" app:shapeAppearance="@style/ShapeAppearance.StockHub.Pill">
+                <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/group_period" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/space_xs" app:singleSelection="true" app:selectionRequired="true" app:innerCornerSize="50%">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/period_daily" style="@style/Widget.StockHub.Button.Period" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/period_daily" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/period_weekly" style="@style/Widget.StockHub.Button.Period" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/period_weekly" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/period_monthly" style="@style/Widget.StockHub.Button.Period" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/period_monthly" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout android:id="@+id/row_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:baselineAligned="false" android:clipChildren="false">
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" >
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_income" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="@dimen/autosize_min" app:autoSizeMaxTextSize="@dimen/autosize_max" android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"  />
+                <ImageView android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:background="@drawable/bg_circle_positive" android:padding="@dimen/avatar_padding" android:src="@drawable/ic_trending" android:importantForAccessibility="no" app:tint="@color/secondary" />
+            </LinearLayout>
+            <TextView android:id="@+id/text_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
+            <TextView android:id="@+id/text_income_trend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_expense" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="@dimen/autosize_min" app:autoSizeMaxTextSize="@dimen/autosize_max" android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"  />
+                <ImageView android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:background="@drawable/bg_circle_negative" android:padding="@dimen/avatar_padding" android:src="@drawable/ic_trending_down" android:importantForAccessibility="no" app:tint="@color/primary" />
+            </LinearLayout>
+            <TextView android:id="@+id/text_expense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
+            <TextView android:id="@+id/text_expense_trend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView android:id="@+id/card_chart" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/card_padding">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_chart_title" android:textAppearance="?attr/textAppearanceTitleMedium" android:drawablePadding="@dimen/space_sm" app:drawableStartCompat="@drawable/dot_status" app:drawableTint="?attr/colorPrimary" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_chart_range" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorPrimary" android:background="@drawable/bg_pill" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/space_xs" android:drawablePadding="@dimen/space_xs" app:drawableStartCompat="@drawable/ic_calendar" app:drawableTint="?attr/colorPrimary" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/text_peak" tools:text="Rp 520K • Sab" android:textAppearance="@style/TextAppearance.StockHub.Tag" android:textColor="?attr/colorOnPrimary" android:layout_marginTop="@dimen/space_lg" android:layout_marginBottom="@dimen/decoration_offset" android:layout_marginEnd="@dimen/space_sm" android:layout_gravity="end" android:elevation="@dimen/card_elevation" android:background="@drawable/bg_badge_primary" android:paddingHorizontal="@dimen/space_sm" android:paddingVertical="@dimen/tag_padding" android:importantForAccessibility="no" />
+                    <com.example.mimeproductivity.ui.finance.SalesChartView android:id="@+id/chart_sales" android:layout_width="match_parent" android:layout_height="@dimen/chart_height" android:paddingTop="@dimen/space_lg" android:importantForAccessibility="yes" android:focusable="true" />
+                    <TextView android:id="@+id/text_chart_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:gravity="center" android:text="@string/finance_chart_empty" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" android:visibility="gone" />
+                    <LinearLayout android:id="@+id/row_days" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:importantForAccessibility="noHideDescendants">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_mon" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_tue" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_wed" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_thu" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_fri" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_sat" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/day_sun" android:textStyle="bold" android:textAppearance="@style/TextAppearance.StockHub.Chip" android:textColor="?attr/colorOnSurfaceVariant" android:gravity="center" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_recent" android:textAppearance="?attr/textAppearanceTitleMedium" android:accessibilityHeading="true" />
+                <Button android:id="@+id/button_all" style="@style/Widget.StockHub.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_all" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_transactions" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:itemCount="3" tools:listitem="@layout/item_transaction" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:background="@drawable/bg_tips_card" android:padding="@dimen/space_lg" android:gravity="center_vertical">
+                <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_circle_tips" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_lightbulb" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_tips" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" android:id="@+id/text_tips" android:layout_marginStart="@dimen/space_md" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include android:id="@+id/nav" layout="@layout/view_bottom_nav" />
+</LinearLayout>

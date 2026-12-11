@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/fab_overhang"
+        android:background="@color/surface_container_lowest"
+        android:elevation="@dimen/bottom_nav_elevation"
+        android:minHeight="@dimen/bottom_nav_height"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemPaddingBottom="@dimen/bottom_nav_item_padding"
+        app:itemPaddingTop="@dimen/bottom_nav_item_padding"
+        app:activeIndicatorLabelPadding="@dimen/bottom_nav_label_gap"
+        app:itemTextAppearanceActive="@style/TextAppearance.StockHub.NavLabel"
+        app:itemTextAppearanceActiveBoldEnabled="false"
+        app:itemTextAppearanceInactive="@style/TextAppearance.StockHub.NavLabel"
+        app:itemIconSize="@dimen/bottom_nav_icon"
+        app:itemIconTint="@color/bottom_nav_item"
+        app:itemTextColor="@color/bottom_nav_item"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:menu="@menu/menu_bottom_nav" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/nav_add"
+        android:src="@drawable/ic_add"
+        android:outlineAmbientShadowColor="@color/primary"
+        android:outlineSpotShadowColor="@color/primary"
+        app:backgroundTint="@color/primary"
+        app:elevation="@dimen/fab_elevation"
+        app:fabCustomSize="@dimen/fab_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:maxImageSize="@dimen/fab_icon"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
+        app:tint="@color/on_primary" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
