@@ -205,7 +205,43 @@
     <string name="quick_action_subtitle">Pilih aksi cepat untuk usahamu</string>
     <string name="quick_action_sale">Catat Penjualan / Transaksi</string>
     <string name="quick_action_sale_subtitle">Pemasukan atau pengeluaran usaha</string>
-    <string name="quick_action_sale_soon">Catat transaksi segera hadir</string>
     <string name="quick_action_product">Tambah Produk / Restok</string>
     <string name="quick_action_product_subtitle">Produk baru atau tambah stok barang</string>
+    <string name="transaction_subtitle">Keuangan</string>
+    <string name="transaction_title">Catat Transaksi</string>
+    <string name="transaction_section_type">JENIS TRANSAKSI</string>
+    <string name="transaction_type_income">Pemasukan</string>
+    <string name="transaction_type_expense">Pengeluaran</string>
+    <string name="transaction_section_detail">DETAIL TRANSAKSI</string>
+    <string name="transaction_label_amount">NOMINAL</string>
+    <string name="transaction_label_title">KETERANGAN</string>
+    <string name="transaction_title_hint">Contoh: Penjualan Dimsum</string>
+    <string name="transaction_label_category">KATEGORI</string>
+    <string name="transaction_label_method">METODE PEMBAYARAN</string>
+    <string name="transaction_method_cash">Tunai</string>
+    <string name="transaction_label_date">TANGGAL</string>
+    <string name="transaction_pick_date">Pilih tanggal transaksi</string>
+    <string name="transaction_label_note">CATATAN (OPSIONAL)</string>
+    <string name="transaction_note_hint">Tambahkan catatan bila perlu</string>
+    <string name="transaction_save_income">Simpan Pemasukan</string>
+    <string name="transaction_save_expense">Simpan Pengeluaran</string>
+    <string name="transaction_error_amount">Isi nominal transaksi</string>
+    <string name="transaction_error_title">Isi keterangan transaksi</string>
+    <string name="transaction_saved_dummy">Data lengkap. Penyimpanan belum tersedia.</string>
+    <string-array name="transaction_income_categories">
+        <item>Penjualan</item>
+        <item>Pesanan Katering</item>
+        <item>Pemasukan Lain</item>
+    </string-array>
+    <string-array name="transaction_expense_categories">
+        <item>Belanja Stok</item>
+        <item>Operasional</item>
+        <item>Gaji Karyawan</item>
+        <item>Pengeluaran Lain</item>
+    </string-array>
+    <string-array name="transaction_methods">
+        <item>@string/transaction_method_cash</item>
+        <item>QRIS StockHub</item>
+        <item>Transfer Bank</item>
+    </string-array>
 </resources>

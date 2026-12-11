@@ -1,15 +1,16 @@
 package com.example.mimeproductivity.ui.common
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.BottomSheetQuickActionBinding
 import com.example.mimeproductivity.databinding.ViewQuickActionBinding
+import com.example.mimeproductivity.ui.addtransaction.AddTransactionActivity
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -32,9 +33,8 @@ class QuickActionSheet : BottomSheetDialogFragment() {
             R.drawable.ic_cashier, R.drawable.bg_tile_secondary, R.color.secondary,
             R.string.quick_action_sale, R.string.quick_action_sale_subtitle,
         ) {
-            // TODO: open the transaction form once AddTransactionActivity exists.
-            Toast.makeText(requireContext(), R.string.quick_action_sale_soon, Toast.LENGTH_SHORT)
-                .show()
+            startActivity(Intent(requireContext(), AddTransactionActivity::class.java))
+            dismiss()
         }
         binding.actionProduct.show(
             R.drawable.ic_stock, R.drawable.bg_tile_primary, R.color.primary,
