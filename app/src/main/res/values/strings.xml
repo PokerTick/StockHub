@@ -82,6 +82,7 @@
     <string name="stock_title">Stok Produk</string>
     <string name="stock_subtitle">Toko Berkah Utama • Gudang Depan</string>
     <string name="action_filter">Filter produk</string>
+    <string name="action_filter_active">Filter produk, sedang aktif</string>
     <string name="action_scan">Pindai barcode</string>
     <string name="action_voice_search">Cari dengan suara</string>
     <string name="action_more">Opsi produk</string>
@@ -266,4 +267,13 @@
     <string name="profile_logout_message">Kamu perlu masuk lagi untuk membuka data tokomu.</string>
     <string name="profile_logout_cancel">Batal</string>
     <string name="profile_logout_confirm">Keluar</string>
+    <string name="filter_title">Filter Produk</string>
+    <string name="filter_section_status">STATUS STOK</string>
+    <string name="filter_section_supplier">SUPPLIER</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_status_out">Habis</string>
+    <string name="filter_status_low">Menipis</string>
+    <string name="filter_status_safe">Aman</string>
+    <string name="filter_reset">Atur Ulang</string>
+    <string name="filter_apply">Terapkan Filter</string>
 </resources>

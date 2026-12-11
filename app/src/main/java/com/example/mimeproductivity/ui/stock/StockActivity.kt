@@ -10,6 +10,7 @@ import android.text.style.StyleSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
@@ -51,6 +52,7 @@ class StockActivity : AppCompatActivity() {
         )
         binding.buttonBack.setOnClickListener { finish() }
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
+        binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
         binding.chipsCategory.setOnCheckedStateChangeListener { _, checkedIds ->
             viewModel.select(
@@ -63,7 +65,7 @@ class StockActivity : AppCompatActivity() {
             )
         }
         observeProducts()
-        // TODO: filter, barcode scan, voice search, sort, item menu.
+        // TODO: barcode scan, voice search, sort, item menu.
     }
 
     private fun showTotalBadge(total: Int) {
@@ -96,6 +98,18 @@ class StockActivity : AppCompatActivity() {
         }
     }
 
+    private fun openFilter() {
+        if (supportFragmentManager.findFragmentByTag(StockFilterSheet.TAG) != null) return
+        StockFilterSheet().show(supportFragmentManager, StockFilterSheet.TAG)
+    }
+
+    private fun showFilterActive(active: Boolean) {
+        binding.buttonFilter.foreground =
+            if (active) AppCompatResources.getDrawable(this, R.drawable.fg_notification_dot) else null
+        binding.buttonFilter.contentDescription =
+            getString(if (active) R.string.action_filter_active else R.string.action_filter)
+    }
+
     private fun observeProducts() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -103,6 +117,7 @@ class StockActivity : AppCompatActivity() {
                     adapter.submitList(state.products)
                     binding.textEmpty.isVisible = state.products.isEmpty()
                     showListTitle(state.products.size)
+                    showFilterActive(state.filterActive)
                 }
             }
         }
