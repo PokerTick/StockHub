@@ -1,6 +1,6 @@
 package com.example.mimeproductivity.model
 
-enum class GuideCategory { LEGAL, MARKETING, FINANCE }
+enum class GuideCategory { LEGAL, MARKETING, FINANCE, OPERATIONS, SUPPLY_CHAIN, MANAGEMENT }
 
 enum class GuideNote { OFFICIAL, RATING, RECOMMENDED }
 

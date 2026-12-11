@@ -185,7 +185,6 @@
     <string name="guide_progress_done" formatted="false">43% Terlaksana</string>
     <string name="guide_progress_left">4 Modul Tersisa</string>
     <string name="guide_categories">Kategori Belajar</string>
-    <string name="guide_categories_count">4 Kategori Utama</string>
     <string name="guide_legal">Legalitas</string>
     <string name="guide_legal_text">NIB, Izin Usaha Mikro, Sertifikat Halal</string>
     <string name="guide_marketing">Marketing</string>
@@ -193,6 +192,13 @@
     <string name="guide_finance">Keuangan</string>
     <string name="guide_finance_text">Hitung HPP, Pisah Akun Dompet &amp; Kas</string>
     <string name="guide_operations">Operasional</string>
+    <string name="guide_supply_chain">Supply Chain</string>
+    <string name="guide_supply_chain_text">Pemasok, Belanja Stok, Pengiriman</string>
+    <string name="guide_management">Manajemen</string>
+    <string name="guide_management_text">Karyawan, Jadwal, Evaluasi Usaha</string>
+    <string name="guide_filter_active">Menampilkan modul %1$s. Ketuk kategori lagi untuk melihat semua.</string>
+    <string name="guide_no_modules">Belum ada modul untuk kategori ini.</string>
+    <string name="guide_category_selected">%1$s, dipilih</string>
     <string name="guide_operations_text">Kelola Stok Aman, Standar Kualitas</string>
     <string name="guide_popular">Modul Terpopuler</string>
     <string name="guide_see_all">Lihat Semua</string>
@@ -313,4 +319,7 @@
     <string name="onboarding_type_other">Lainnya</string>
     <string name="onboarding_error">Pilih kondisi usaha dan jenis usaha dulu.</string>
     <string name="onboarding_finish">Mulai Pakai StockHub</string>
+    <plurals name="guide_categories_count">
+        <item quantity="other">%1$d Kategori Utama</item>
+    </plurals>
 </resources>

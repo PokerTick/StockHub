@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.core.view.isVisible
+import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityGuideBinding
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
@@ -47,9 +49,42 @@ class GuideActivity : AppCompatActivity() {
         binding.buttonBack.setOnClickListener { finish() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.modules.collect(adapter::submitList)
+                launch {
+                    viewModel.modules.collect {
+                        adapter.submitList(it)
+                        binding.textNoModules.isVisible = it.isEmpty()
+                    }
+                }
+                viewModel.category.collect(::showCategories)
             }
         }
-        // TODO: categories, see all, notifications, profile.
+        binding.textCategoryCount.text =
+            GuideCategory.entries.size.let {
+                resources.getQuantityString(R.plurals.guide_categories_count, it, it)
+            }
+        categoryCards.forEach { (card, category) ->
+            card.root.setOnClickListener { viewModel.toggleCategory(category) }
+        }
+        // TODO: see all, notifications.
+    }
+
+    private val categoryCards by lazy {
+        listOf(
+            binding.categoryLegal to GuideCategory.LEGAL,
+            binding.categoryMarketing to GuideCategory.MARKETING,
+            binding.categoryFinance to GuideCategory.FINANCE,
+            binding.categoryOperations to GuideCategory.OPERATIONS,
+            binding.categorySupplyChain to GuideCategory.SUPPLY_CHAIN,
+            binding.categoryManagement to GuideCategory.MANAGEMENT,
+        )
+    }
+
+    private fun showCategories(selected: GuideCategory?) {
+        categoryCards.forEach { (card, category) -> card.show(category, category == selected) }
+        binding.textFilter.isVisible = selected != null
+        if (selected != null) {
+            binding.textFilter.text =
+                getString(R.string.guide_filter_active, getString(selected.nameRes()))
+        }
     }
 }
