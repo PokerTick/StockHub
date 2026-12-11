@@ -67,6 +67,66 @@ object DummyArticleData {
                 ),
             ),
         ),
+        GuideArticle(
+            "g4",
+            listOf(
+                ArticleSection(
+                    "Apa itu FEFO?",
+                    "FEFO (First Expired, First Out) artinya barang yang paling cepat " +
+                        "kedaluwarsa dijual lebih dulu, walau datangnya belakangan.",
+                ),
+                ArticleSection(
+                    "Susun rak dari depan",
+                    "Taruh barang dengan tanggal kedaluwarsa terdekat di bagian depan rak. " +
+                        "Barang baru diletakkan di belakang saat restok.",
+                ),
+                ArticleSection(
+                    "Cek seminggu sekali",
+                    "Sisihkan waktu tiap minggu untuk melihat tanggal di rak. Pakai tag " +
+                        "kedaluwarsa merah dan kuning di StockHub untuk tahu barang mana yang dicek dulu.",
+                ),
+            ),
+        ),
+        GuideArticle(
+            "g5",
+            listOf(
+                ArticleSection(
+                    "Jangan hanya lihat harga",
+                    "Selain harga per unit, bandingkan ongkos kirim, minimal pembelian, " +
+                        "dan berapa hari barang sampai.",
+                ),
+                ArticleSection(
+                    "Catat dalam satu tabel",
+                    "Tulis 2 sampai 3 pemasok untuk barang yang sama, lalu isi harga, " +
+                        "ongkir, dan waktu kirim. Pilihan termurah biasanya langsung terlihat.",
+                ),
+                ArticleSection(
+                    "Simpan pemasok cadangan",
+                    "Tetap punya satu pemasok cadangan untuk barang penting, supaya toko " +
+                        "tidak kosong saat pemasok utama terlambat.",
+                ),
+            ),
+        ),
+        GuideArticle(
+            "g6",
+            listOf(
+                ArticleSection(
+                    "Mulai dari jam ramai",
+                    "Lihat jam paling ramai di tokomu, lalu pastikan ada cukup orang " +
+                        "yang berjaga pada jam itu.",
+                ),
+                ArticleSection(
+                    "Bagi giliran dengan adil",
+                    "Gilir hari libur dan jam malam supaya tidak selalu orang yang sama. " +
+                        "Tempel jadwal di tempat yang mudah dilihat semua karyawan.",
+                ),
+                ArticleSection(
+                    "Tinjau tiap bulan",
+                    "Tanyakan kendala karyawan sebulan sekali dan ubah jadwal bila perlu. " +
+                        "Jadwal yang jelas mengurangi salah paham.",
+                ),
+            ),
+        ),
     )
 
     fun find(moduleId: String) = articles.find { it.moduleId == moduleId }

@@ -24,5 +24,23 @@ object DummyGuideData {
             "Estimasi baca: 3 menit • Rumus otomatis",
             GuideCategory.FINANCE, GuideNote.RECOMMENDED, "Rekomendasi Minggu Ini", 0
         ),
+        GuideModule(
+            "g4",
+            "Atur Rak Stok dengan Cara FEFO",
+            "Estimasi baca: 4 menit • Checklist rak",
+            GuideCategory.OPERATIONS, GuideNote.RECOMMENDED, "Cocok untuk Toko Kelontong", 0
+        ),
+        GuideModule(
+            "g5",
+            "Cara Membandingkan Pemasok Sebelum Belanja",
+            "Estimasi baca: 5 menit • Tabel pembanding",
+            GuideCategory.SUPPLY_CHAIN, GuideNote.RECOMMENDED, "Hemat Biaya Belanja", 0
+        ),
+        GuideModule(
+            "g6",
+            "Membuat Jadwal Kerja Karyawan yang Adil",
+            "Estimasi baca: 4 menit • Contoh jadwal mingguan",
+            GuideCategory.MANAGEMENT, GuideNote.RECOMMENDED, "Untuk Usaha dengan Karyawan", 0
+        ),
     )
 }
