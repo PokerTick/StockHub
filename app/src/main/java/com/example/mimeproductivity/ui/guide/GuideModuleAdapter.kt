@@ -84,7 +84,7 @@ class GuideModuleAdapter : ListAdapter<GuideModule, GuideModuleAdapter.Holder>(D
 
     private object Diff : DiffUtil.ItemCallback<GuideModule>() {
         override fun areItemsTheSame(oldItem: GuideModule, newItem: GuideModule) =
-            oldItem.title == newItem.title
+            oldItem.id == newItem.id
 
         override fun areContentsTheSame(oldItem: GuideModule, newItem: GuideModule) =
             oldItem == newItem

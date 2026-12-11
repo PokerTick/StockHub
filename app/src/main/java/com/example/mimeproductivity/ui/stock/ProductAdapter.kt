@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ItemProductBinding
 import com.example.mimeproductivity.model.Product
 
@@ -33,17 +34,20 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.Holder>(Diff) {
             // The design swaps the unit tag for a "Low" tag on low-stock items.
             textUnit.isVisible = !low
             textLow.isVisible = low
-            textPrice.text = product.price
-            textCost.text = context.getString(R.string.stock_cost, product.cost)
+            textPrice.text = formatRupiah(product.price)
+            textCost.text = context.getString(R.string.stock_cost, formatRupiah(product.cost))
             stripeLow.isInvisible = !low
+            val quantity = context.getString(
+                R.string.stock_quantity, product.stock, product.stockUnit
+            )
             val amount = context.getString(
-                if (low) R.string.stock_amount_low else R.string.stock_amount, product.stock
+                if (low) R.string.stock_amount_low else R.string.stock_amount, quantity
             )
             textStock.text = SpannableString(amount).apply {
                 setSpan(RelativeSizeSpan(SIGN_SCALE), 0, 1, 0)
             }
             textStock.contentDescription =
-                if (low) context.getString(R.string.stock_low_description, product.stock) else null
+                if (low) context.getString(R.string.stock_low_description, quantity) else null
             textStock.setBackgroundResource(
                 if (low) R.drawable.bg_badge_low else R.drawable.bg_badge_ok
             )
@@ -57,7 +61,7 @@ class ProductAdapter : ListAdapter<Product, ProductAdapter.Holder>(Diff) {
 
     private object Diff : DiffUtil.ItemCallback<Product>() {
         override fun areItemsTheSame(oldItem: Product, newItem: Product) =
-            oldItem.name == newItem.name
+            oldItem.id == newItem.id
 
         override fun areContentsTheSame(oldItem: Product, newItem: Product) = oldItem == newItem
     }

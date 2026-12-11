@@ -37,13 +37,14 @@ class StockActivity : AppCompatActivity() {
         setUpTabs(binding.nav, R.id.nav_stock)
 
         binding.listProducts.adapter = adapter
-        showTotalBadge()
+        val summary = viewModel.summary
+        showTotalBadge(summary.total)
         showSummary(
-            binding.textTotalValue, R.string.stock_total_number, R.string.stock_total_unit,
+            binding.textTotalValue, summary.total, R.string.stock_total_unit,
             R.color.on_surface
         )
         showSummary(
-            binding.textLowValue, R.string.stock_low_number, R.string.stock_low_unit,
+            binding.textLowValue, summary.lowStock, R.string.stock_low_unit,
             R.color.error
         )
         binding.buttonBack.setOnClickListener { finish() }
@@ -63,9 +64,9 @@ class StockActivity : AppCompatActivity() {
         // TODO: filter, barcode scan, voice search, sort, item menu.
     }
 
-    private fun showTotalBadge() {
+    private fun showTotalBadge(total: Int) {
         val label = getString(R.string.stock_chip_all)
-        val count = getString(R.string.stock_chip_all_count)
+        val count = total.toString()
         binding.chipAll.text = SpannableString("$label  $count").apply {
             // Translucent white stays readable on the selected chip; grey on the others.
             val span = PillSpan(getColor(R.color.surface_container), getColor(R.color.on_surface))
@@ -75,7 +76,7 @@ class StockActivity : AppCompatActivity() {
 
     // One TextView so a long unit wraps under the number at large font sizes.
     private fun showSummary(view: TextView, number: Int, unit: Int, numberColor: Int) {
-        val value = getString(number)
+        val value = number.toString()
         view.text = SpannableString("$value ${getString(unit)}").apply {
             setSpan(RelativeSizeSpan(SUMMARY_SCALE), 0, value.length, 0)
             setSpan(StyleSpan(Typeface.BOLD), 0, value.length, 0)
@@ -99,7 +100,7 @@ class StockActivity : AppCompatActivity() {
                 viewModel.uiState.collect { state ->
                     adapter.submitList(state.products)
                     binding.textEmpty.isVisible = state.products.isEmpty()
-                    showListTitle(state.count)
+                    showListTitle(state.products.size)
                 }
             }
         }

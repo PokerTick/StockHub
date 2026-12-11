@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ItemTransactionBinding
 import com.example.mimeproductivity.model.Transaction
 import com.example.mimeproductivity.model.TransactionType
@@ -27,7 +28,7 @@ class TransactionAdapter : ListAdapter<Transaction, TransactionAdapter.Holder>(D
             )
             textTitle.text = transaction.title
             textTime.text = transaction.time
-            textAmount.text = transaction.amount
+            textAmount.text = formatRupiah(transaction.signedAmount, showPlus = true)
             textAmount.setTextColor(color)
             textMethod.text = transaction.method
             iconType.setImageResource(
@@ -46,7 +47,7 @@ class TransactionAdapter : ListAdapter<Transaction, TransactionAdapter.Holder>(D
 
     private object Diff : DiffUtil.ItemCallback<Transaction>() {
         override fun areItemsTheSame(oldItem: Transaction, newItem: Transaction) =
-            oldItem.title == newItem.title && oldItem.time == newItem.time
+            oldItem.id == newItem.id
 
         override fun areContentsTheSame(oldItem: Transaction, newItem: Transaction) =
             oldItem == newItem

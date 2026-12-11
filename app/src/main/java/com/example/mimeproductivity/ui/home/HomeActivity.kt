@@ -10,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityHomeBinding
 import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.TopProduct
@@ -70,8 +71,8 @@ class HomeActivity : AppCompatActivity() {
 
     private fun ViewProductRowBinding.show(product: TopProduct) {
         textName.text = product.name
-        textSold.text = product.sold
-        textTotal.text = product.total
+        textSold.text = getString(R.string.home_product_sold, product.sold, product.soldUnit)
+        textTotal.text = formatRupiah(product.total)
     }
 
     private companion object {

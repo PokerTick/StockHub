@@ -7,13 +7,13 @@ import com.example.mimeproductivity.model.Product
 
 // TODO: replace with API data.
 object DummyStockData {
-    const val TOTAL_PRODUCTS = 142
+    private const val MIN_STOCK = 5
 
     val products = listOf(
-        Product("Aqua Botol 600ml", "Sembako • Minuman", setOf(GROCERY, DRINK), "Botol", "Rp 3.500", "Rp 2.800", "48 pcs"),
-        Product("Indomie Goreng Spesial", "Makanan Instan • Mie", setOf(FOOD), "Bks", "Rp 3.000", "Rp 2.400", "12 pcs"),
-        Product("Beras Ramos Premium 5kg", "Sembako Pokok", setOf(GROCERY), "Sak", "Rp 68.000", "Rp 61.500", "3 sak", isLowStock = true),
-        Product("Kecap Bango Pouch 220ml", "Bumbu Dapur • Saus", setOf(GROCERY), "Pouch", "Rp 11.500", "Rp 9.800", "18 pcs"),
-        Product("Minyak Goreng Filma 2L", "Sembako • Minyak", setOf(GROCERY), "Pouch", "Rp 34.000", "Rp 30.500", "24 pouch"),
+        Product("p1", "Aqua Botol 600ml", "Sembako • Minuman", setOf(GROCERY, DRINK), "Botol", 3_500, 2_800, 48, "pcs", MIN_STOCK),
+        Product("p2", "Indomie Goreng Spesial", "Makanan Instan • Mie", setOf(FOOD), "Bks", 3_000, 2_400, 12, "pcs", MIN_STOCK),
+        Product("p3", "Beras Ramos Premium 5kg", "Sembako Pokok", setOf(GROCERY), "Sak", 68_000, 61_500, 3, "sak", MIN_STOCK),
+        Product("p4", "Kecap Bango Pouch 220ml", "Bumbu Dapur • Saus", setOf(GROCERY), "Pouch", 11_500, 9_800, 18, "pcs", MIN_STOCK),
+        Product("p5", "Minyak Goreng Filma 2L", "Sembako • Minyak", setOf(GROCERY), "Pouch", 34_000, 30_500, 24, "pouch", MIN_STOCK),
     )
 }

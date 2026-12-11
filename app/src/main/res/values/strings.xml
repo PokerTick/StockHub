@@ -77,6 +77,7 @@
     <string name="home_promo_text">Bagikan link tokomu ke WhatsApp pelanggan tanpa biaya transaksi tambahan.</string>
     <string name="home_promo_button">Buat Sekarang</string>
     <string name="home_products_title">Produk Terlaris</string>
+    <string name="home_product_sold">Terjual %1$d %2$s</string>
     <string name="home_see_all">Lihat Semua</string>
     <string name="stock_title">Stok Produk</string>
     <string name="stock_subtitle">Toko Berkah Utama • Gudang Depan</string>
@@ -102,11 +103,9 @@
     <string name="stock_amount_low">⚠ %1$s</string>
     <string name="stock_low_description">Stok menipis, sisa %1$s</string>
     <string name="stock_low_tag">Low</string>
-    <string name="stock_total_number">142</string>
+    <string name="stock_quantity">%1$d %2$s</string>
     <string name="stock_total_unit">Item</string>
-    <string name="stock_low_number">5</string>
     <string name="stock_low_unit">Perlu Restok</string>
-    <string name="stock_chip_all_count">142</string>
     <string name="add_subtitle">Stok Produk</string>
     <string name="add_title">Tambah Stok Baru</string>
     <string name="add_scan">Scan Barcode</string>

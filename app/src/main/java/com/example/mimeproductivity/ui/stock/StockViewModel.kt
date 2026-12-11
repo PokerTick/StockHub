@@ -8,19 +8,24 @@ import com.example.mimeproductivity.model.Product
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
-data class StockState(val products: List<Product>, val count: Int)
+data class StockState(val products: List<Product>)
+
+data class StockSummary(val total: Int, val lowStock: Int)
 
 class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     private val query = state.getStateFlow(KEY_QUERY, "")
     private val category = state.getStateFlow<Category?>(KEY_CATEGORY, null)
+
+    val summary = DummyStockData.products.let { all ->
+        StockSummary(all.size, all.count { it.isLowStock })
+    }
 
     val uiState: Flow<StockState> = combine(query, category) { text, selected ->
         val matches = DummyStockData.products.filter {
             (selected == null || selected in it.categories) &&
                 it.name.contains(text.trim(), ignoreCase = true)
         }
-        val unfiltered = selected == null && text.isBlank()
-        StockState(matches, if (unfiltered) DummyStockData.TOTAL_PRODUCTS else matches.size)
+        StockState(matches)
     }
 
     fun search(text: String) {

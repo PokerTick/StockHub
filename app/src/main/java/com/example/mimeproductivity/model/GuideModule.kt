@@ -5,6 +5,7 @@ enum class GuideCategory { LEGAL, MARKETING, FINANCE }
 enum class GuideNote { OFFICIAL, RATING, RECOMMENDED }
 
 data class GuideModule(
+    val id: String,
     val title: String,
     val info: String,
     val category: GuideCategory,

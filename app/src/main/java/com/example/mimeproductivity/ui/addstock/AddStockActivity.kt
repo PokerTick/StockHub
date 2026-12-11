@@ -11,19 +11,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.google.android.material.textfield.TextInputLayout
-import java.text.NumberFormat
-import java.util.Locale
-import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 class AddStockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddStockBinding
     private val viewModel: AddStockViewModel by viewModels()
-    private val numberFormat = NumberFormat.getIntegerInstance(Locale.forLanguageTag("id-ID"))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,8 +72,7 @@ class AddStockActivity : AppCompatActivity() {
 
     private fun showMargin(margin: Margin) {
         val loss = margin.amount < 0
-        val sign = if (loss) "-" else ""
-        val amount = "${sign}Rp ${numberFormat.format(abs(margin.amount))}"
+        val amount = formatRupiah(margin.amount)
         val unit = binding.inputUnit.text.toString().lowercase()
         binding.textMargin.text =
             getString(R.string.add_margin_value, amount, unit, margin.percent)
