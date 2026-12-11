@@ -340,4 +340,23 @@
         <item quantity="other">%1$s, %2$d dari %3$d tugas selesai. Ketuk untuk menutup.</item>
     </plurals>
     <string name="action_open_steps">Buka langkah membangun usaha</string>
+    <string name="paywall_title">Upgrade ke Premium</string>
+    <string name="paywall_reason_default">Catat transaksi tanpa batas dan simpan seluruh riwayat usahamu.</string>
+    <string name="paywall_reason_limit">Batas 150 transaksi harian akun Gratis tercapai. Upgrade ke Premium untuk lanjut mencatat hari ini.</string>
+    <string name="paywall_free">GRATIS</string>
+    <string name="paywall_premium">PREMIUM</string>
+    <string name="paywall_row_transactions">Transaksi harian</string>
+    <string name="paywall_row_history">Riwayat data</string>
+    <string name="paywall_row_forecast">Prediksi penjualan</string>
+    <string name="paywall_free_transactions">150 per hari</string>
+    <string name="paywall_free_history">3–5 bulan</string>
+    <string name="paywall_free_forecast">Standar</string>
+    <string name="paywall_unlimited">Tanpa batas</string>
+    <string name="paywall_full_history">Semua riwayat</string>
+    <string name="paywall_fast_forecast">Lebih cepat</string>
+    <string name="paywall_row_description">%1$s: Gratis %2$s, Premium %3$s</string>
+    <string name="paywall_upgrade">Upgrade ke Premium</string>
+    <string name="paywall_later">Nanti Saja</string>
+    <string name="paywall_unavailable">Pembayaran belum tersedia di versi ini.</string>
+    <string name="profile_premium_subtitle">Transaksi tanpa batas dan semua riwayat</string>
 </resources>

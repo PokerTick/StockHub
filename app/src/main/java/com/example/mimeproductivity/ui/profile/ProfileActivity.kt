@@ -11,6 +11,7 @@ import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.login.LoginActivity
+import com.example.mimeproductivity.ui.paywall.PaywallSheet
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProfileActivity : AppCompatActivity() {
@@ -35,11 +36,23 @@ class ProfileActivity : AppCompatActivity() {
         binding.textBusinessType.text = profile.businessType
         binding.textPhone.text = profile.phone
 
+        // TODO: hide this row for Premium businesses and for Staff, who cannot change the plan.
+        binding.actionPremium.show(
+            R.drawable.ic_sparkle, R.drawable.bg_tile_primary, R.color.primary,
+            R.string.paywall_title, R.string.profile_premium_subtitle,
+        ) { showPaywall() }
         binding.actionPrivacy.show(
             R.drawable.ic_lock, R.drawable.bg_tile_secondary, R.color.secondary,
             R.string.privacy_link, R.string.profile_privacy_subtitle,
         ) { showPrivacy() }
         binding.buttonLogout.setOnClickListener { confirmLogout() }
+    }
+
+    private fun showPaywall() {
+        if (supportFragmentManager.findFragmentByTag(PaywallSheet.TAG) == null) {
+            PaywallSheet.newInstance(limitReached = false)
+                .show(supportFragmentManager, PaywallSheet.TAG)
+        }
     }
 
     private fun showPrivacy() {
