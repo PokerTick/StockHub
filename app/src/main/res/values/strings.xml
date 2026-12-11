@@ -201,4 +201,11 @@
     <string name="guide_not_started">Belum Mulai</string>
     <string name="guide_tips_title">Tips Hari Ini</string>
     <string name="guide_tips_text">Pelajari 1 modul kecil setiap pagi untuk mempermudah pencatatan pembukuan sore hari!</string>
+    <string name="quick_action_title">Mau catat apa?</string>
+    <string name="quick_action_subtitle">Pilih aksi cepat untuk usahamu</string>
+    <string name="quick_action_sale">Catat Penjualan / Transaksi</string>
+    <string name="quick_action_sale_subtitle">Pemasukan atau pengeluaran usaha</string>
+    <string name="quick_action_sale_soon">Catat transaksi segera hadir</string>
+    <string name="quick_action_product">Tambah Produk / Restok</string>
+    <string name="quick_action_product_subtitle">Produk baru atau tambah stok barang</string>
 </resources>

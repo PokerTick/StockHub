@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.common
 
 import android.app.Activity
 import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ViewBottomNavBinding
 import com.example.mimeproductivity.ui.addstock.AddStockActivity
@@ -11,14 +12,19 @@ import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.stock.StockActivity
 
 // Returns false for other tabs so each screen keeps its own tab highlighted.
-fun Activity.setUpTabs(bar: ViewBottomNavBinding, currentTab: Int) {
-    bar.fabAdd.setOnClickListener { openAddStock() }
+fun AppCompatActivity.setUpTabs(bar: ViewBottomNavBinding, currentTab: Int) {
+    bar.fabAdd.setOnClickListener { openQuickActions() }
     val nav = bar.bottomNav
     nav.selectedItemId = currentTab
     nav.setOnItemSelectedListener { item ->
         if (item.itemId != currentTab) openTab(item.itemId)
         item.itemId == currentTab
     }
+}
+
+fun AppCompatActivity.openQuickActions() {
+    if (supportFragmentManager.findFragmentByTag(QuickActionSheet.TAG) != null) return
+    QuickActionSheet().show(supportFragmentManager, QuickActionSheet.TAG)
 }
 
 fun Activity.openAddStock() {
