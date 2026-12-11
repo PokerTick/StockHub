@@ -117,7 +117,10 @@
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:minHeight="@dimen/input_height"
+                android:paddingVertical="@dimen/space_md"
                 android:background="@drawable/bg_country_code"
                 app:drawableEndCompat="@drawable/ic_chevron_down"
                 app:drawableTint="?attr/colorOnSurfaceVariant"
