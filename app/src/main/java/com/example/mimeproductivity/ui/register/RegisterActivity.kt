@@ -1,5 +1,6 @@
 package com.example.mimeproductivity.ui.register
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableString
@@ -8,9 +9,11 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityRegisterBinding
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.onboarding.OnboardingActivity
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
@@ -28,7 +31,19 @@ class RegisterActivity : AppCompatActivity() {
         highlightTermsLinks()
         binding.header.buttonBack.setOnClickListener { finish() }
         binding.buttonLogin.setOnClickListener { finish() }
-        // TODO: validation, registration, Google sign-in, country picker, terms and privacy pages.
+        binding.checkTerms.setOnCheckedChangeListener { _, _ -> binding.textTermsError.isVisible = false }
+        binding.buttonRegister.setOnClickListener { register() }
+        // TODO: field validation, registration, Google sign-in, country picker, terms and privacy pages.
+    }
+
+    // Consent is required before an account is created (UU PDP), so it is the one check done here.
+    private fun register() {
+        if (!binding.checkTerms.isChecked) {
+            binding.textTermsError.isVisible = true
+            return
+        }
+        // TODO: send POST /auth/register before moving on.
+        startActivity(Intent(this, OnboardingActivity::class.java))
     }
 
     private fun styleDivider() = with(binding.divider) {

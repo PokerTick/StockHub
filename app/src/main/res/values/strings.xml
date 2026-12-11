@@ -298,4 +298,19 @@
     <string name="detail_restock">Simpan Restok</string>
     <string name="detail_error_quantity">Isi jumlah barang masuk</string>
     <string name="detail_restocked">Stok bertambah %1$s</string>
+    <string name="register_terms_error">Centang persetujuan Syarat &amp; Ketentuan dan Kebijakan Privasi untuk melanjutkan.</string>
+    <string name="onboarding_step">LANGKAH 2 DARI 2</string>
+    <string name="onboarding_title">Ceritakan Usahamu</string>
+    <string name="onboarding_description">Jawaban ini dipakai untuk memilih panduan usaha yang paling cocok untukmu.</string>
+    <string name="onboarding_section_stage">KONDISI USAHA</string>
+    <string name="onboarding_stage_running">Sudah Berjalan</string>
+    <string name="onboarding_stage_new">Baru Mau Mulai</string>
+    <string name="onboarding_section_type">JENIS USAHA</string>
+    <string name="onboarding_type_food">Kuliner</string>
+    <string name="onboarding_type_grocery">Toko Kelontong</string>
+    <string name="onboarding_type_fashion">Fashion</string>
+    <string name="onboarding_type_service">Jasa</string>
+    <string name="onboarding_type_other">Lainnya</string>
+    <string name="onboarding_error">Pilih kondisi usaha dan jenis usaha dulu.</string>
+    <string name="onboarding_finish">Mulai Pakai StockHub</string>
 </resources>

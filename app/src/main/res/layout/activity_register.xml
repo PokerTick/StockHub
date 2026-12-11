@@ -200,6 +200,15 @@
                 android:text="@string/terms_full"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
+            <TextView
+                android:id="@+id/text_terms_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/register_terms_error"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorError"
+                android:visibility="gone" />
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -46,6 +46,9 @@
             android:name=".ui.profile.ProfileActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.finance.FinanceActivity"
             android:exported="false" />
         <activity
