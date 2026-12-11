@@ -7,8 +7,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityLoginBinding
+import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.register.RegisterActivity
 
@@ -29,11 +32,24 @@ class LoginActivity : AppCompatActivity() {
         binding.buttonRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
-        // TODO: validate credentials before opening Home.
-        binding.buttonLogin.setOnClickListener {
-            startActivity(Intent(this, HomeActivity::class.java))
-        }
+        binding.layoutPhone.clearErrorWhenTyping()
+        binding.layoutPassword.clearErrorWhenTyping()
+        binding.buttonLogin.setOnClickListener { login() }
         // TODO: login, forgot password, Google sign-in (needs backend).
+    }
+
+    private fun login() {
+        // Run both checks so every wrong field is marked at once, not one per tap.
+        val phoneOk = binding.layoutPhone.showFieldError(
+            AuthValidator.phone(binding.inputPhone.text.toString()), R.string.auth_error_phone_required
+        )
+        val passwordOk = binding.layoutPassword.showFieldError(
+            AuthValidator.password(binding.inputPassword.text.toString()),
+            R.string.auth_error_password_required,
+        )
+        if (!phoneOk || !passwordOk) return
+        // TODO: send POST /auth/login with the normalized phone and show the server's error.
+        startActivity(Intent(this, HomeActivity::class.java))
     }
 
     private fun showPhonePrefix() {

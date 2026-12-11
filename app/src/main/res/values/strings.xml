@@ -366,4 +366,10 @@
     <string name="paywall_later">Nanti Saja</string>
     <string name="paywall_unavailable">Pembayaran belum tersedia di versi ini.</string>
     <string name="profile_premium_subtitle">Transaksi tanpa batas dan semua riwayat</string>
+    <string name="auth_error_name_required">Nama lengkap wajib diisi.</string>
+    <string name="auth_error_name_short">Nama minimal 3 huruf.</string>
+    <string name="auth_error_phone_required">Nomor HP wajib diisi.</string>
+    <string name="auth_error_phone">Nomor HP tidak valid. Contoh: 812 3456 7890.</string>
+    <string name="auth_error_password_required">Kata sandi wajib diisi.</string>
+    <string name="auth_error_password_short">Kata sandi minimal 8 karakter.</string>
 </resources>

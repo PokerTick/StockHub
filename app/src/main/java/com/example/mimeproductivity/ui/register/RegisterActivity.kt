@@ -11,8 +11,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityRegisterBinding
+import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.onboarding.OnboardingActivity
 
 class RegisterActivity : AppCompatActivity() {
@@ -32,16 +35,28 @@ class RegisterActivity : AppCompatActivity() {
         binding.header.buttonBack.setOnClickListener { finish() }
         binding.buttonLogin.setOnClickListener { finish() }
         binding.checkTerms.setOnCheckedChangeListener { _, _ -> binding.textTermsError.isVisible = false }
+        listOf(binding.layoutName, binding.layoutPhone, binding.layoutPassword)
+            .forEach { it.clearErrorWhenTyping() }
         binding.buttonRegister.setOnClickListener { register() }
-        // TODO: field validation, registration, Google sign-in, country picker, terms and privacy pages.
+        // TODO: registration, Google sign-in, country picker, terms and privacy pages.
     }
 
-    // Consent is required before an account is created (UU PDP), so it is the one check done here.
     private fun register() {
-        if (!binding.checkTerms.isChecked) {
-            binding.textTermsError.isVisible = true
-            return
-        }
+        // Run every check so all wrong fields are marked at once, not one per tap.
+        val nameOk = binding.layoutName.showFieldError(
+            AuthValidator.name(binding.inputName.text.toString()), R.string.auth_error_name_required
+        )
+        val phoneOk = binding.layoutPhone.showFieldError(
+            AuthValidator.phone(binding.inputPhone.text.toString()), R.string.auth_error_phone_required
+        )
+        val passwordOk = binding.layoutPassword.showFieldError(
+            AuthValidator.newPassword(binding.inputPassword.text.toString()),
+            R.string.auth_error_password_required,
+        )
+        // Consent is required before an account is created (UU PDP).
+        val consentOk = binding.checkTerms.isChecked
+        binding.textTermsError.isVisible = !consentOk
+        if (!nameOk || !phoneOk || !passwordOk || !consentOk) return
         // TODO: send POST /auth/register before moving on.
         startActivity(Intent(this, OnboardingActivity::class.java))
     }
