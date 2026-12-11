@@ -7,6 +7,7 @@ import android.text.style.RelativeSizeSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -14,6 +15,7 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityHomeBinding
 import com.example.mimeproductivity.databinding.ViewProductRowBinding
+import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.ui.common.openTab
@@ -21,6 +23,8 @@ import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
+import kotlin.math.abs
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class HomeActivity : AppCompatActivity() {
@@ -67,15 +71,22 @@ class HomeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
-                viewModel.balanceVisible.collect(::showBalance)
+                combine(viewModel.balance, viewModel.balanceVisible, ::Pair)
+                    .collect { (balance, visible) -> showBalance(balance, visible) }
             }
         }
     }
 
-    private fun showBalance(visible: Boolean) {
-        val balance = getString(
-            if (visible) R.string.home_balance_amount else R.string.home_balance_hidden
-        )
+    private fun showBalance(summary: FinanceSummary, visible: Boolean) {
+        val balance =
+            if (visible) formatRupiah(summary.net) else getString(R.string.home_balance_hidden)
+        val change = FinanceSummary.change(summary.net, summary.previousNet)
+        binding.balance.textGrowth.isVisible = visible && change != null
+        if (change != null) {
+            binding.balance.textGrowth.text = getString(
+                R.string.home_balance_growth, if (change >= 0) "+" else "-", abs(change)
+            )
+        }
         binding.balance.textBalance.text = SpannableString(balance).apply {
             setSpan(RelativeSizeSpan(CURRENCY_SCALE), 0, balance.indexOf(' '), 0)
         }

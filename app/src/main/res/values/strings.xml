@@ -54,8 +54,7 @@
     <string name="home_greeting">Selamat Pagi,</string>
     <string name="home_store_name">Toko Berkah Utama</string>
     <string name="home_balance_title">Saldo Penjualan</string>
-    <string name="home_balance_growth" formatted="false">+12%</string>
-    <string name="home_balance_amount">Rp 12.500.000</string>
+    <string name="home_balance_growth">%1$s%2$d%%</string>
     <string name="home_balance_hidden">Rp ••••••••</string>
     <string name="home_withdraw">Tarik</string>
     <string name="home_payment_status">Tunai &amp; QRIS aktif</string>
@@ -158,11 +157,12 @@
     <string name="period_weekly">Mingguan</string>
     <string name="period_monthly">Bulanan</string>
     <string name="finance_income">PEMASUKAN</string>
-    <string name="finance_income_value">Rp 2.450K</string>
-    <string name="finance_income_trend" formatted="false">+14% mgg lalu</string>
     <string name="finance_expense">PENGELUARAN</string>
-    <string name="finance_expense_value">Rp 850K</string>
-    <string name="finance_expense_trend" formatted="false">-4% efisien</string>
+    <string name="finance_trend">%1$s%2$d%% %3$s</string>
+    <string name="finance_trend_none">Belum ada pembanding</string>
+    <string name="finance_vs_daily">dr kemarin</string>
+    <string name="finance_vs_weekly">mgg lalu</string>
+    <string name="finance_vs_monthly">bln lalu</string>
     <string name="finance_chart_title">Tren Penjualan</string>
     <string name="finance_chart_range">7 Hari Terakhir</string>
     <string name="finance_chart_peak">Rp 520K</string>

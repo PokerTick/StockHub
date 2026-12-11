@@ -3,16 +3,23 @@ package com.example.mimeproductivity.ui.finance
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.mimeproductivity.data.FinanceRepository
+import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.Transaction
+import java.time.LocalDate
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.StateFlow
 
-enum class Period { DAILY, WEEKLY, MONTHLY }
+enum class Period(val days: Int) { DAILY(1), WEEKLY(7), MONTHLY(30) }
 
 class FinanceViewModel(private val state: SavedStateHandle) : ViewModel() {
-    // TODO: reload the figures when the period changes.
     val period: StateFlow<Period> = state.getStateFlow(KEY_PERIOD, Period.WEEKLY)
 
     val transactions: StateFlow<List<Transaction>> = FinanceRepository.transactions
+
+    val summary: Flow<FinanceSummary> = combine(transactions, period) { all, selected ->
+        FinanceSummary.of(all, selected.days, LocalDate.now())
+    }
 
     fun select(period: Period) {
         state[KEY_PERIOD] = period

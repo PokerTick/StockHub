@@ -12,10 +12,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.formatRupiahShort
 import com.example.mimeproductivity.databinding.ActivityFinanceBinding
+import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class FinanceActivity : AppCompatActivity() {
@@ -61,6 +64,24 @@ class FinanceActivity : AppCompatActivity() {
         }
     }
 
+    private fun showSummary(summary: FinanceSummary, period: Period) {
+        val comparison = getString(
+            when (period) {
+                Period.DAILY -> R.string.finance_vs_daily
+                Period.WEEKLY -> R.string.finance_vs_weekly
+                Period.MONTHLY -> R.string.finance_vs_monthly
+            }
+        )
+        binding.textIncome.text = formatRupiahShort(summary.income)
+        binding.textExpense.text = formatRupiahShort(summary.expense)
+        binding.textIncomeTrend.showTrend(
+            FinanceSummary.change(summary.income, summary.previousIncome), goodWhenUp = true, comparison
+        )
+        binding.textExpenseTrend.showTrend(
+            FinanceSummary.change(summary.expense, summary.previousExpense), goodWhenUp = false, comparison
+        )
+    }
+
     private fun observeState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -76,6 +97,10 @@ class FinanceActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.transactions.collect(adapter::submitList) }
+                launch {
+                    combine(viewModel.summary, viewModel.period, ::Pair)
+                        .collect { (summary, period) -> showSummary(summary, period) }
+                }
             }
         }
     }

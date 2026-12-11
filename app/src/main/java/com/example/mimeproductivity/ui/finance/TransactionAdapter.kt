@@ -27,7 +27,7 @@ class TransactionAdapter : ListAdapter<Transaction, TransactionAdapter.Holder>(D
                 if (transaction.isIncome) R.color.secondary else R.color.primary
             )
             textTitle.text = transaction.title
-            textTime.text = transaction.time
+            textTime.text = formatTransactionTime(root.context, transaction.dateTime)
             textAmount.text = formatRupiah(transaction.signedAmount, showPlus = true)
             textAmount.setTextColor(color)
             textMethod.text = transaction.method

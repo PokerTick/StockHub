@@ -38,7 +38,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/home_balance_growth"
+                android:id="@+id/text_growth"
                 android:textStyle="bold"
                 android:gravity="center_vertical"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
@@ -59,7 +59,6 @@
                 android:id="@+id/text_balance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/home_balance_amount"
                 android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
             <Space

@@ -36,8 +36,8 @@
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_income" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="@dimen/autosize_min" app:autoSizeMaxTextSize="@dimen/autosize_max" android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"  />
                 <ImageView android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:background="@drawable/bg_circle_positive" android:padding="@dimen/avatar_padding" android:src="@drawable/ic_trending" android:importantForAccessibility="no" app:tint="@color/secondary" />
             </LinearLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_income_value" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_income_trend" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="@color/secondary" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" app:drawableStartCompat="@drawable/ic_arrow_up" app:drawableTint="@color/secondary" />
+            <TextView android:id="@+id/text_income" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
+            <TextView android:id="@+id/text_income_trend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
                 <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
@@ -46,8 +46,8 @@
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_expense" android:maxLines="1" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="@dimen/autosize_min" app:autoSizeMaxTextSize="@dimen/autosize_max" android:textAppearance="@style/TextAppearance.StockHub.FieldLabel"  />
                 <ImageView android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:background="@drawable/bg_circle_negative" android:padding="@dimen/avatar_padding" android:src="@drawable/ic_trending_down" android:importantForAccessibility="no" app:tint="@color/primary" />
             </LinearLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_expense_value" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/finance_expense_trend" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="@color/primary" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" app:drawableStartCompat="@drawable/ic_arrow_down" app:drawableTint="@color/primary" />
+            <TextView android:id="@+id/text_expense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleLarge" android:layout_marginTop="@dimen/space_sm" />
+            <TextView android:id="@+id/text_expense_trend" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:drawablePadding="@dimen/space_xs" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

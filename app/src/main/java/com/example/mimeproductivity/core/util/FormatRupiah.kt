@@ -14,3 +14,12 @@ fun formatRupiah(amount: Long, showPlus: Boolean = false): String {
     }
     return "${sign}Rp ${rupiahNumber.format(abs(amount))}"
 }
+
+// Short form for narrow cards, following the design: thousands with a K suffix (Rp 2.450K).
+fun formatRupiahShort(amount: Long): String {
+    if (abs(amount) < THOUSAND) return formatRupiah(amount)
+    val sign = if (amount < 0) "-" else ""
+    return "${sign}Rp ${rupiahNumber.format(abs(amount) / THOUSAND)}K"
+}
+
+private const val THOUSAND = 1_000L

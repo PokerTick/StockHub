@@ -18,11 +18,6 @@ import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textfield.TextInputLayout
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.TimeZone
 import kotlinx.coroutines.launch
@@ -134,25 +129,11 @@ class AddTransactionActivity : AppCompatActivity() {
         if (amountOk && titleOk) {
             viewModel.save(
                 title = binding.inputTitle.text.toString(),
-                time = timeLabel(viewModel.date.value),
                 amount = binding.inputAmount.text.toString().toLong(),
                 method = binding.inputMethod.text.toString(),
             )
             Toast.makeText(this, R.string.transaction_saved, Toast.LENGTH_SHORT).show()
             finish()
-        }
-    }
-
-    // The picker returns UTC midnight; read it in UTC so the day does not shift in Asia/Jakarta.
-    private fun timeLabel(utcMillis: Long): String {
-        val day = Instant.ofEpochMilli(utcMillis).atZone(ZoneOffset.UTC).toLocalDate()
-        val today = LocalDate.now()
-        return when (day) {
-            today -> getString(
-                R.string.transaction_time_today, LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"))
-            )
-            today.minusDays(1) -> getString(R.string.transaction_time_yesterday)
-            else -> day.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("id-ID")))
         }
     }
 
