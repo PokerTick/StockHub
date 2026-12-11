@@ -1,22 +1,24 @@
 package com.example.mimeproductivity.ui.guide
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.core.view.isVisible
-import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityGuideBinding
+import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
 import com.example.mimeproductivity.ui.article.ArticleReaderViewModel
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlinx.coroutines.launch
 
 class GuideActivity : AppCompatActivity() {
@@ -47,6 +49,9 @@ class GuideActivity : AppCompatActivity() {
 
         binding.listModules.adapter = adapter
         binding.buttonBack.setOnClickListener { finish() }
+        binding.cardProgress.setOnClickListener {
+            startActivity(Intent(this, GuideStepsActivity::class.java))
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {

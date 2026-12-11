@@ -1,5 +1,6 @@
 package com.example.mimeproductivity.ui.home
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
@@ -18,6 +19,7 @@ import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlinx.coroutines.launch
 
 class HomeActivity : AppCompatActivity() {
@@ -35,6 +37,9 @@ class HomeActivity : AppCompatActivity() {
         binding.setup.shortcutStock.setOnClickListener { openTab(R.id.nav_stock) }
         binding.setup.shortcutFinance.setOnClickListener { openTab(R.id.nav_finance) }
         binding.setup.shortcutGuide.setOnClickListener { openTab(R.id.nav_guide) }
+        binding.setup.buttonContinue.setOnClickListener {
+            startActivity(Intent(this, GuideStepsActivity::class.java))
+        }
 
         val (first, second) = viewModel.topProducts
         binding.products.productFirst.show(first)

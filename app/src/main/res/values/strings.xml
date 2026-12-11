@@ -322,4 +322,22 @@
     <plurals name="guide_categories_count">
         <item quantity="other">%1$d Kategori Utama</item>
     </plurals>
+    <string name="steps_subtitle">Panduan Usaha</string>
+    <string name="steps_title">Langkah Membangun Usaha</string>
+    <string name="steps_description">Ikuti tahap ini satu per satu. Centang tugas yang sudah kamu kerjakan.</string>
+    <string name="steps_number">%1$d</string>
+    <string name="steps_percent">%1$d%% Selesai</string>
+    <plurals name="steps_count">
+        <item quantity="other">%1$d dari %2$d tahap tuntas</item>
+    </plurals>
+    <plurals name="steps_task_count">
+        <item quantity="other">%1$d/%2$d tugas selesai</item>
+    </plurals>
+    <plurals name="steps_expand">
+        <item quantity="other">%1$s, %2$d dari %3$d tugas selesai. Ketuk untuk membuka.</item>
+    </plurals>
+    <plurals name="steps_collapse">
+        <item quantity="other">%1$s, %2$d dari %3$d tugas selesai. Ketuk untuk menutup.</item>
+    </plurals>
+    <string name="action_open_steps">Buka langkah membangun usaha</string>
 </resources>
