@@ -104,6 +104,9 @@
     <string name="stock_amount_low">⚠ %1$s</string>
     <string name="stock_low_description">Stok menipis, sisa %1$s</string>
     <string name="stock_low_tag">Low</string>
+    <string name="stock_out_tag">Habis</string>
+    <string name="stock_out_badge">✕ Habis</string>
+    <string name="stock_out_description">Stok habis, perlu restok</string>
     <string name="stock_quantity">%1$d %2$s</string>
     <string name="stock_total_unit">Item</string>
     <string name="stock_low_unit">Perlu Restok</string>
