@@ -197,6 +197,7 @@
     <string name="guide_see_all">Lihat Semua</string>
     <string name="guide_continue">Lanjut</string>
     <string name="guide_start">Mulai</string>
+    <string name="guide_read_again">Baca Ulang</string>
     <string name="guide_progress_module">%1$d%% Selesai</string>
     <string name="guide_not_started">Belum Mulai</string>
     <string name="guide_tips_title">Tips Hari Ini</string>
@@ -244,4 +245,9 @@
         <item>QRIS StockHub</item>
         <item>Transfer Bank</item>
     </string-array>
+    <string name="article_image_placeholder">Ilustrasi modul</string>
+    <string name="article_mark_done">Tandai Selesai</string>
+    <string name="article_done">Sudah Selesai</string>
+    <string name="article_empty">Artikel tidak ditemukan. Kembali ke Panduan dan pilih modul lain.</string>
+    <string name="article_sample_note">Konten contoh. Materi lengkap akan tersedia saat terhubung ke server.</string>
 </resources>
