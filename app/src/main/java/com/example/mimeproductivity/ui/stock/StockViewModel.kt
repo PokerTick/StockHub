@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.stock
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.example.mimeproductivity.data.SessionRepository
 import com.example.mimeproductivity.data.StockRepository
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
@@ -13,7 +14,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
-data class StockItem(val product: Product, val nearestBatch: ProductBatch?)
+// showCost lives on each item so the list redraws through DiffUtil when the role changes.
+data class StockItem(
+    val product: Product,
+    val nearestBatch: ProductBatch?,
+    val showCost: Boolean = true,
+)
 
 data class StockState(val items: List<StockItem>, val filterActive: Boolean)
 
@@ -29,7 +35,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     // Total stock is the sum of batch quantities, like cached_total_stock in the PRD.
     private val items: Flow<List<StockItem>> =
-        combine(StockRepository.products, batches) { products, all ->
+        combine(StockRepository.products, batches, SessionRepository.isOwner) { products, all, owner ->
             val today = LocalDate.now()
             products.map { product ->
                 val own = all.filter { it.productId == product.id && it.quantity > 0 }
@@ -37,6 +43,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     product.copy(stock = own.sumOf { it.quantity }),
                     own.filter { it.expiry != null }.minByOrNull { it.expiry!! }
                         ?.takeIf { it.expiryLevel(today) != null },
+                    showCost = owner,
                 )
             }
         }

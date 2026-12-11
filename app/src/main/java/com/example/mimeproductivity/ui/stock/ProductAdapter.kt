@@ -44,6 +44,8 @@ class ProductAdapter(
             textLow.isVisible = low
             textPrice.text = formatRupiah(product.price)
             textCost.text = context.getString(R.string.stock_cost, formatRupiah(product.cost))
+            // Purchase price reveals the margin, which staff accounts must not see.
+            textCost.isVisible = item.showCost
             stripeLow.isInvisible = !low
             val quantity = context.getString(
                 R.string.stock_quantity, product.stock, product.stockUnit

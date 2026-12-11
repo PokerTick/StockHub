@@ -3,6 +3,7 @@ package com.example.mimeproductivity.ui.finance
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.mimeproductivity.data.FinanceRepository
+import com.example.mimeproductivity.data.SessionRepository
 import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.Transaction
 import java.time.LocalDate
@@ -16,6 +17,8 @@ class FinanceViewModel(private val state: SavedStateHandle) : ViewModel() {
     val period: StateFlow<Period> = state.getStateFlow(KEY_PERIOD, Period.WEEKLY)
 
     val transactions: StateFlow<List<Transaction>> = FinanceRepository.transactions
+
+    val isOwner: Flow<Boolean> = SessionRepository.isOwner
 
     val summary: Flow<FinanceSummary> = combine(transactions, period) { all, selected ->
         FinanceSummary.of(all, selected.days, LocalDate.now())

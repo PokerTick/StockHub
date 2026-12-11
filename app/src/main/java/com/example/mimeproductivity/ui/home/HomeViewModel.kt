@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.example.mimeproductivity.data.DummyHomeData
 import com.example.mimeproductivity.data.FinanceRepository
 import com.example.mimeproductivity.data.GuideRepository
+import com.example.mimeproductivity.data.SessionRepository
 import com.example.mimeproductivity.model.FinanceSummary
 import java.time.LocalDate
 import kotlinx.coroutines.flow.map
@@ -13,6 +14,7 @@ class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
     val balanceVisible = state.getStateFlow(KEY_BALANCE_VISIBLE, true)
     val topProducts = DummyHomeData.topProducts
     val guideProgress = GuideRepository.progress
+    val isOwner = SessionRepository.isOwner
 
     // Balance is the last 30 days' net (income minus spending), compared with the 30 days before.
     val balance = FinanceRepository.transactions.map {

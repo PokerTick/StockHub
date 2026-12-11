@@ -5,14 +5,20 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityProfileBinding
 import com.example.mimeproductivity.model.Role
+import com.example.mimeproductivity.model.UserProfile
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.login.LoginActivity
 import com.example.mimeproductivity.ui.paywall.PaywallSheet
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class ProfileActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProfileBinding
@@ -27,16 +33,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.header.textSubtitle.setText(R.string.profile_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
 
-        val profile = viewModel.profile
-        binding.textOwner.text = profile.ownerName
-        binding.textBusiness.text = profile.businessName
-        binding.textRole.setText(
-            if (profile.role == Role.OWNER) R.string.profile_role_owner else R.string.profile_role_staff
-        )
-        binding.textBusinessType.text = profile.businessType
-        binding.textPhone.text = profile.phone
-
-        // TODO: hide this row for Premium businesses and for Staff, who cannot change the plan.
+        // TODO: also hide the upgrade row for Premium businesses once the tier comes from the API.
         binding.actionPremium.show(
             R.drawable.ic_sparkle, R.drawable.bg_tile_primary, R.color.primary,
             R.string.paywall_title, R.string.profile_premium_subtitle,
@@ -46,6 +43,25 @@ class ProfileActivity : AppCompatActivity() {
             R.string.privacy_link, R.string.profile_privacy_subtitle,
         ) { showPrivacy() }
         binding.buttonLogout.setOnClickListener { confirmLogout() }
+        // Listen to taps only: a listener on every check change would also fire when state is restored.
+        binding.switchStaff.setOnClickListener { viewModel.previewAsStaff(binding.switchStaff.isChecked) }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.profile.collect(::showProfile)
+            }
+        }
+    }
+
+    private fun showProfile(profile: UserProfile) {
+        val owner = profile.role == Role.OWNER
+        binding.textOwner.text = profile.ownerName
+        binding.textBusiness.text = profile.businessName
+        binding.textRole.setText(if (owner) R.string.profile_role_owner else R.string.profile_role_staff)
+        binding.textBusinessType.text = profile.businessType
+        binding.textPhone.text = profile.phone
+        binding.switchStaff.isChecked = !owner
+        // Only the owner can change the plan (PRD Feature J).
+        binding.actionPremium.root.isVisible = owner
     }
 
     private fun showPaywall() {

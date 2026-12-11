@@ -8,6 +8,7 @@ import android.text.style.StyleSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -97,6 +98,14 @@ class FinanceActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.transactions.collect(adapter::submitList) }
+                // Totals and the sales trend reveal profit; staff keep only the transaction list.
+                launch {
+                    viewModel.isOwner.collect {
+                        binding.groupPeriod.isVisible = it
+                        binding.rowSummary.isVisible = it
+                        binding.cardChart.isVisible = it
+                    }
+                }
                 launch {
                     combine(viewModel.summary, viewModel.period, ::Pair)
                         .collect { (summary, period) -> showSummary(summary, period) }

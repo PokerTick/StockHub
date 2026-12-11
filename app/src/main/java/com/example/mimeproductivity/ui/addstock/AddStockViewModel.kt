@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.addstock
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.example.mimeproductivity.data.SessionRepository
 import com.example.mimeproductivity.data.StockRepository
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     val quantity = state.getStateFlow(KEY_QUANTITY, DEFAULT_QUANTITY)
+    val isOwner = SessionRepository.isOwner
 
     private val _margin = MutableStateFlow(Margin(0, 0))
     val margin = _margin.asStateFlow()

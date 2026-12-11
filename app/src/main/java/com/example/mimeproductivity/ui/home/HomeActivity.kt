@@ -71,6 +71,13 @@ class HomeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
+                // The balance is profit, which staff accounts must not see (PRD Feature J).
+                launch {
+                    viewModel.isOwner.collect {
+                        binding.balance.root.isVisible = it
+                        binding.buttonToggleBalance.isVisible = it
+                    }
+                }
                 combine(viewModel.balance, viewModel.balanceVisible, ::Pair)
                     .collect { (balance, visible) -> showBalance(balance, visible) }
             }

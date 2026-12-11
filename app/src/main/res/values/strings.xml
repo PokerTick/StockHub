@@ -372,4 +372,6 @@
     <string name="auth_error_phone">Nomor HP tidak valid. Contoh: 812 3456 7890.</string>
     <string name="auth_error_password_required">Kata sandi wajib diisi.</string>
     <string name="auth_error_password_short">Kata sandi minimal 8 karakter.</string>
+    <string name="profile_staff_preview">Lihat sebagai Staf (demo)</string>
+    <string name="profile_staff_preview_hint">Staf tidak melihat laba, harga beli, dan margin. Hanya untuk demo sampai akun staf tersedia.</string>
 </resources>

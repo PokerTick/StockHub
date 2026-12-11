@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -67,6 +68,7 @@ class AddStockActivity : AppCompatActivity() {
                     viewModel.quantity.collect { binding.textQuantity.text = it.toString() }
                 }
                 launch { viewModel.margin.collect(::showMargin) }
+                launch { viewModel.isOwner.collect { binding.boxMargin.isVisible = it } }
             }
         }
     }
