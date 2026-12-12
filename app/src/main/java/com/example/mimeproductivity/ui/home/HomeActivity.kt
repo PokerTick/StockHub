@@ -71,6 +71,7 @@ class HomeActivity : AppCompatActivity() {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 launch { viewModel.topProducts.collect(::showTopProducts) }
+                launch { viewModel.businessName.collect { binding.textStoreName.text = it } }
                 launch {
                     viewModel.updatedAt.collect {
                         binding.balance.textUpdated.isVisible = it != null

@@ -20,6 +20,7 @@ class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
     }
     val guideProgress = Repositories.guide.progress
     val isOwner = Repositories.session.isOwner
+    val businessName = Repositories.session.profile.map { it.businessName }
 
     // Balance is the last 30 days' net (income minus spending), compared with the 30 days before.
     val balance = Repositories.finance.transactions.map {

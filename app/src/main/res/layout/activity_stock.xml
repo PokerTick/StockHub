@@ -58,7 +58,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/stock_subtitle"
+                        android:id="@+id/text_store"
+                        tools:text="Toko Berkah Utama • Gudang Depan"
                         android:textAppearance="@style/TextAppearance.StockHub.Subtitle"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>

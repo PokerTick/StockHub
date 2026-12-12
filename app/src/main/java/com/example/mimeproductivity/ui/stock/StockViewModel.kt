@@ -40,6 +40,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     val deleting = SaveAction(viewModelScope)
 
     val isOwner = Repositories.session.isOwner
+    val businessName = Repositories.session.profile.map { it.businessName }
     val loadState = Repositories.stock.loadState
     val restocking = SaveAction(viewModelScope)
 

@@ -16,6 +16,12 @@ class InMemorySessionRepository : SessionRepository {
 
     override val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
 
+    override suspend fun updateProfile(ownerName: String, businessName: String, businessType: String) {
+        _profile.update {
+            it.copy(ownerName = ownerName, businessName = businessName, businessType = businessType)
+        }
+    }
+
     override fun setRole(role: Role) {
         _profile.update { it.copy(role = role) }
     }

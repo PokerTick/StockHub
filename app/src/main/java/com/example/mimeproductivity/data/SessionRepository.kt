@@ -9,6 +9,9 @@ interface SessionRepository {
     val profile: StateFlow<UserProfile>
     val isOwner: Flow<Boolean>
 
+    // The phone number is the login identity, so it is not editable here.
+    suspend fun updateProfile(ownerName: String, businessName: String, businessType: String)
+
     // Demo only: lets the owner preview what a staff account sees.
     fun setRole(role: Role)
 }

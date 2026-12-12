@@ -189,6 +189,11 @@ class StockActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.summary.collect(::showSummaries) }
+                launch {
+                    viewModel.businessName.collect {
+                        binding.textStore.text = getString(R.string.stock_subtitle, it)
+                    }
+                }
                 launch { viewModel.deleting.state.collect(::showDeleteState) }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.uiState.collect { state ->

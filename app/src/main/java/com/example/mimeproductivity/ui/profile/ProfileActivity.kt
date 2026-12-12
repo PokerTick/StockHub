@@ -34,6 +34,10 @@ class ProfileActivity : AppCompatActivity() {
         binding.header.buttonBack.setOnClickListener { finish() }
 
         // TODO: also hide the upgrade row for Premium businesses once the tier comes from the API.
+        binding.actionEdit.show(
+            R.drawable.ic_person, R.drawable.bg_tile_primary, R.color.primary,
+            R.string.edit_profile_title, R.string.edit_profile_subtitle,
+        ) { startActivity(Intent(this, EditProfileActivity::class.java)) }
         binding.actionPremium.show(
             R.drawable.ic_sparkle, R.drawable.bg_tile_primary, R.color.primary,
             R.string.paywall_title, R.string.profile_premium_subtitle,
