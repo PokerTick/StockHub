@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -45,7 +46,7 @@ class AddStockActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()
 
-        if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackQuantityColumns()
+        if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackFieldColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
         // TODO: barcode scan and product photo.
@@ -105,14 +106,16 @@ class AddStockActivity : AppCompatActivity() {
         picker.show(supportFragmentManager, TAG_DATE)
     }
 
-    // Side by side, narrow screens leave no room for the number between the stepper buttons.
-    private fun stackQuantityColumns() {
-        val row = binding.boxQuantity.parent as LinearLayout
-        row.orientation = LinearLayout.VERTICAL
-        row.children.filter { it !== binding.spaceColumns }.forEach { column ->
-            column.updateLayoutParams<LinearLayout.LayoutParams> {
-                width = LinearLayout.LayoutParams.MATCH_PARENT
-                weight = 0f
+    // Side by side, narrow screens clip the dropdown values and hide the stepper number.
+    private fun stackFieldColumns() {
+        listOf(binding.layoutCategory, binding.layoutMinimum).forEach { field ->
+            val row = field.parent.parent as LinearLayout
+            row.orientation = LinearLayout.VERTICAL
+            row.children.filterIsInstance<ViewGroup>().forEach { column ->
+                column.updateLayoutParams<LinearLayout.LayoutParams> {
+                    width = LinearLayout.LayoutParams.MATCH_PARENT
+                    weight = 0f
+                }
             }
         }
     }

@@ -85,7 +85,7 @@
     <string name="action_scan">Pindai barcode</string>
     <string name="action_voice_search">Cari dengan suara</string>
     <string name="action_more">Opsi produk</string>
-    <string name="stock_search_hint">Cari nama produk, barcode, SKU...</string>
+    <string name="stock_search_hint">Cari produk...</string>
     <string name="stock_chip_all">Semua</string>
     <string name="category_grocery">Sembako</string>
     <string name="category_food">Makanan</string>

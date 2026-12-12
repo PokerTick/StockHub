@@ -49,9 +49,13 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/stock_title"
+                        android:maxLines="1"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="@dimen/autosize_min"
+                        app:autoSizeMaxTextSize="@dimen/text_heading_large"
                         android:textAppearance="?attr/textAppearanceTitleLarge"
                         android:accessibilityHeading="true" />
 
