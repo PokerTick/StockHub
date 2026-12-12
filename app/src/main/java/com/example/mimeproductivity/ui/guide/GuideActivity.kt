@@ -38,6 +38,7 @@ class GuideActivity : AppCompatActivity() {
         setUpHeader(binding.header)
 
         binding.listModules.adapter = adapter
+        binding.buttonSeeAll.setOnClickListener { viewModel.toggleShowAll() }
         binding.buttonBack.setOnClickListener { finish() }
         binding.cardProgress.setOnClickListener {
             startActivity(Intent(this, GuideStepsActivity::class.java))
@@ -51,6 +52,13 @@ class GuideActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.progress.collect(::showProgress) }
+                launch {
+                    viewModel.showingAll.collect {
+                        binding.buttonSeeAll.setText(
+                            if (it) R.string.guide_see_less else R.string.guide_see_all
+                        )
+                    }
+                }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.category.collect(::showCategories)
             }
@@ -62,7 +70,7 @@ class GuideActivity : AppCompatActivity() {
         categoryCards.forEach { (card, category) ->
             card.root.setOnClickListener { viewModel.toggleCategory(category) }
         }
-        // TODO: see all, notifications.
+        // TODO: notifications.
     }
 
     private val categoryCards by lazy {
