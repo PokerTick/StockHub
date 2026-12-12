@@ -21,5 +21,10 @@ interface StockRepository : Loadable {
         price: Long,
     )
 
+    suspend fun updateProduct(product: Product)
+
+    // Removes the batches too, so no stock is left behind without a product.
+    suspend fun deleteProduct(id: String)
+
     suspend fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String)
 }

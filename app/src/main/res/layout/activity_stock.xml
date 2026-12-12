@@ -294,7 +294,7 @@
                     style="@style/Widget.StockHub.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/stock_sort"
+                    tools:text="Urutkan: Terlaris"
                     app:icon="@drawable/ic_sort"
                     android:textSize="@dimen/text_label"
                     app:iconSize="@dimen/chip_icon" />

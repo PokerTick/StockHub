@@ -23,13 +23,23 @@ data class StockItem(
     val showCost: Boolean = true,
 )
 
-data class StockState(val items: List<StockItem>, val filterActive: Boolean)
+enum class StockSort { POPULAR, NAME, STOCK_LOW, PRICE_HIGH }
+
+data class StockState(
+    val items: List<StockItem>,
+    val filterActive: Boolean,
+    val sort: StockSort,
+)
 
 data class StockSummary(val total: Int, val lowStock: Int)
 
 class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     private val query = state.getStateFlow(KEY_QUERY, "")
     private val category = state.getStateFlow<Category?>(KEY_CATEGORY, null)
+    private val sort = state.getStateFlow(KEY_SORT, StockSort.POPULAR)
+    val deleting = SaveAction(viewModelScope)
+
+    val isOwner = Repositories.session.isOwner
     val loadState = Repositories.stock.loadState
     val restocking = SaveAction(viewModelScope)
 
@@ -70,8 +80,16 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     (from == null || product.supplier == from) &&
                     product.name.contains(text.trim(), ignoreCase = true)
             }
-            StockState(matches, wanted != null || from != null)
-        }
+            StockState(matches, wanted != null || from != null, StockSort.POPULAR)
+        }.combine(sort) { shown, by -> shown.copy(items = shown.items.sortedFor(by), sort = by) }
+
+    // POPULAR keeps the repository order until the API can rank by sales.
+    private fun List<StockItem>.sortedFor(by: StockSort) = when (by) {
+        StockSort.POPULAR -> this
+        StockSort.NAME -> sortedBy { it.product.name.lowercase() }
+        StockSort.STOCK_LOW -> sortedBy { it.product.stock }
+        StockSort.PRICE_HIGH -> sortedByDescending { it.product.price }
+    }
 
     fun product(id: String): Flow<StockItem?> = items.map { all -> all.find { it.product.id == id } }
 
@@ -97,11 +115,18 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
         state[KEY_SUPPLIER] = from
     }
 
+    fun sortBy(by: StockSort) {
+        state[KEY_SORT] = by
+    }
+
+    fun delete(productId: String) = deleting.run { Repositories.stock.deleteProduct(productId) }
+
     fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) =
         restocking.run { Repositories.stock.restock(productId, quantity, expiry, code) }
 
     private companion object {
         const val KEY_QUERY = "query"
+        const val KEY_SORT = "sort"
         const val KEY_CATEGORY = "category"
         const val KEY_STATUS = "status"
         const val KEY_SUPPLIER = "supplier"

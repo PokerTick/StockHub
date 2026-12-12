@@ -6,7 +6,10 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import android.view.View
+import android.widget.PopupMenu
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -17,19 +20,27 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityStockBinding
 import com.example.mimeproductivity.model.Category
+import com.example.mimeproductivity.model.Product
+import com.example.mimeproductivity.ui.addstock.AddStockActivity
 import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class StockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityStockBinding
     private val viewModel: StockViewModel by viewModels()
-    private val adapter = ProductAdapter { item -> openDetail(item.product.id) }
+    private val adapter = ProductAdapter(
+        onOpen = { openDetail(it.product.id) },
+        onMore = ::showProductMenu,
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +54,7 @@ class StockActivity : AppCompatActivity() {
         binding.listProducts.adapter = adapter
         binding.buttonBack.setOnClickListener { finish() }
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
+        binding.buttonSort.setOnClickListener(::showSortMenu)
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
         binding.chipsCategory.setOnCheckedStateChangeListener { _, checkedIds ->
@@ -56,7 +68,7 @@ class StockActivity : AppCompatActivity() {
             )
         }
         observeProducts()
-        // TODO: barcode scan, voice search, sort, item menu.
+        // TODO: barcode scan, voice search.
     }
 
     private fun showTotalBadge(total: Int) {
@@ -119,22 +131,81 @@ class StockActivity : AppCompatActivity() {
             getString(if (active) R.string.action_filter_active else R.string.action_filter)
     }
 
+    private val StockSort.label
+        get() = when (this) {
+            StockSort.POPULAR -> R.string.stock_sort_popular
+            StockSort.NAME -> R.string.stock_sort_name
+            StockSort.STOCK_LOW -> R.string.stock_sort_stock
+            StockSort.PRICE_HIGH -> R.string.stock_sort_price
+        }
+
+    private fun showSortMenu(anchor: View) {
+        val menu = PopupMenu(this, anchor)
+        StockSort.entries.forEach { menu.menu.add(0, it.ordinal, it.ordinal, it.label) }
+        menu.setOnMenuItemClickListener {
+            viewModel.sortBy(StockSort.entries[it.itemId])
+            true
+        }
+        menu.show()
+    }
+
+    private fun showProductMenu(anchor: View, item: StockItem) {
+        val menu = PopupMenu(this, anchor)
+        menu.menu.add(0, MENU_EDIT, 0, R.string.stock_menu_edit)
+        menu.menu.add(0, MENU_DELETE, 1, R.string.stock_menu_delete)
+        menu.setOnMenuItemClickListener {
+            if (it.itemId == MENU_EDIT) {
+                startActivity(AddStockActivity.editIntent(this, item.product.id))
+            } else {
+                confirmDelete(item.product)
+            }
+            true
+        }
+        menu.show()
+    }
+
+    private fun confirmDelete(product: Product) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.stock_delete_title, product.name))
+            .setMessage(R.string.stock_delete_message)
+            .setNegativeButton(R.string.stock_delete_cancel, null)
+            .setPositiveButton(R.string.stock_delete_confirm) { _, _ ->
+                viewModel.delete(product.id)
+            }
+            .show()
+    }
+
+    private fun showDeleteState(state: SaveState) {
+        if (state == SaveState.SAVED) {
+            Toast.makeText(this, R.string.stock_deleted, Toast.LENGTH_SHORT).show()
+            viewModel.deleting.reset()
+        } else if (state == SaveState.FAILED) {
+            showSaveFailed()
+            viewModel.deleting.reset()
+        }
+    }
+
     private fun observeProducts() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.summary.collect(::showSummaries) }
+                launch { viewModel.deleting.state.collect(::showDeleteState) }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.uiState.collect { state ->
                     adapter.submitList(state.items)
                     binding.textEmpty.isVisible = state.items.isEmpty()
                     showListTitle(state.items.size)
                     showFilterActive(state.filterActive)
+                    binding.buttonSort.text =
+                        getString(R.string.stock_sort, getString(state.sort.label))
                 }
             }
         }
     }
 
     private companion object {
+        const val MENU_EDIT = 1
+        const val MENU_DELETE = 2
         const val COUNT_SCALE = 0.8f
         const val SUMMARY_SCALE = 1.7f
     }

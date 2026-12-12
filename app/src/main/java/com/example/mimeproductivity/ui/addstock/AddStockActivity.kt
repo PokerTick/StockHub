@@ -1,5 +1,7 @@
 package com.example.mimeproductivity.ui.addstock
 
+import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.Toast
@@ -17,6 +19,7 @@ import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
+import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.textfield.TextInputLayout
@@ -43,7 +46,24 @@ class AddStockActivity : AppCompatActivity() {
         binding.inputName.doAfterTextChanged { binding.layoutName.isErrorEnabled = false }
         binding.buttonSave.setOnClickListener { save() }
         observeState()
+        viewModel.editing?.let { showEditing(it, fill = savedInstanceState == null) }
         // TODO: photo picker and barcode scan (need permission discussion).
+    }
+
+    // Stock is changed through restock batches, so the quantity stepper is hidden here.
+    private fun showEditing(product: Product, fill: Boolean) {
+        binding.textFormTitle.setText(R.string.edit_title)
+        binding.buttonSave.setText(R.string.edit_save)
+        binding.boxQuantity.isVisible = false
+        binding.spaceColumns.isVisible = false
+        if (!fill) return
+        binding.inputName.setText(product.name)
+        val categories = resources.getStringArray(R.array.add_categories)
+        binding.inputCategory.setText(categories[product.categories.first().ordinal], false)
+        binding.inputUnit.setText(product.unit, false)
+        binding.inputMinimum.setText(product.minStock.toString())
+        binding.inputCost.setText(product.cost.toString())
+        binding.inputPrice.setText(product.price.toString())
     }
 
     // The view system restores typed text after onCreate, so recalculate here.
@@ -76,7 +96,10 @@ class AddStockActivity : AppCompatActivity() {
                             SaveState.SAVED -> {
                                 viewModel.saving.reset()
                                 Toast.makeText(
-                                    this@AddStockActivity, R.string.add_saved, Toast.LENGTH_SHORT
+                                    this@AddStockActivity,
+                                    if (viewModel.editing == null) R.string.add_saved
+                                    else R.string.edit_saved,
+                                    Toast.LENGTH_SHORT
                                 ).show()
                                 finish()
                             }
@@ -149,5 +172,12 @@ class AddStockActivity : AppCompatActivity() {
         layout.isErrorEnabled = !ok
         if (!ok) layout.error = getString(message)
         return ok
+    }
+
+    companion object {
+        const val EXTRA_PRODUCT_ID = "productId"
+
+        fun editIntent(context: Context, productId: String) =
+            Intent(context, AddStockActivity::class.java).putExtra(EXTRA_PRODUCT_ID, productId)
     }
 }

@@ -37,9 +37,18 @@ class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() 
         if (quantity > 0) restock(id, quantity, expiry = null, code = "")
     }
 
+    override suspend fun updateProduct(product: Product) {
+        _products.update { all -> all.map { if (it.id == product.id) product else it } }
+    }
+
+    override suspend fun deleteProduct(id: String) {
+        _products.update { all -> all.filterNot { it.id == id } }
+        _batches.update { all -> all.filterNot { it.productId == id } }
+    }
+
     override suspend fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) {
         _batches.update { all ->
-            all + ProductBatch("b${all.size + 1}", productId, code, quantity, expiry)
+            all + ProductBatch("b${System.nanoTime()}", productId, code, quantity, expiry)
         }
     }
 }

@@ -7,12 +7,18 @@ import com.example.mimeproductivity.core.state.SaveAction
 import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
+import com.example.mimeproductivity.model.Product
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     val quantity = state.getStateFlow(KEY_QUANTITY, DEFAULT_QUANTITY)
     val isOwner = Repositories.session.isOwner
+
+    // Set when the form edits an existing product instead of adding one.
+    val editing: Product? = state.get<String>(AddStockActivity.EXTRA_PRODUCT_ID)?.let { id ->
+        Repositories.stock.products.value.find { it.id == id }
+    }
 
     val saving = SaveAction(viewModelScope)
 
@@ -36,10 +42,28 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         cost: Long,
         price: Long,
     ) = saving.run {
-        Repositories.stock.addProduct(
-            name.trim(), label, category, unit, quantity.value,
-            minStock ?: DEFAULT_MIN_STOCK, cost, price,
-        )
+        val old = editing
+        if (old == null) {
+            Repositories.stock.addProduct(
+                name.trim(), label, category, unit, quantity.value,
+                minStock ?: DEFAULT_MIN_STOCK, cost, price,
+            )
+        } else {
+            // Keep the richer label and second category unless the owner picked another one.
+            val sameCategory = category == old.categories.first()
+            Repositories.stock.updateProduct(
+                old.copy(
+                    name = name.trim(),
+                    label = if (sameCategory) old.label else label,
+                    categories = if (sameCategory) old.categories else setOf(category),
+                    unit = unit,
+                    stockUnit = if (unit == old.unit) old.stockUnit else unit.lowercase(),
+                    minStock = minStock ?: old.minStock,
+                    cost = cost,
+                    price = price,
+                )
+            )
+        }
     }
 
     private companion object {
