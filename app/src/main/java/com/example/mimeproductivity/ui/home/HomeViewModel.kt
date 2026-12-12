@@ -31,6 +31,9 @@ class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
         viewModelScope.launch { Repositories.guide.refresh() }
     }
 
+    // The list is newest first, so this is when the balance last changed.
+    val updatedAt = Repositories.finance.transactions.map { it.firstOrNull()?.dateTime }
+
     fun toggleBalance() {
         state[KEY_BALANCE_VISIBLE] = !balanceVisible.value
     }

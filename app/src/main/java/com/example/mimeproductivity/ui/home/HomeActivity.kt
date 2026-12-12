@@ -23,6 +23,7 @@ import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.finance.formatTransactionTime
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlin.math.abs
 import kotlinx.coroutines.flow.combine
@@ -70,6 +71,16 @@ class HomeActivity : AppCompatActivity() {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 launch { viewModel.topProducts.collect(::showTopProducts) }
+                launch {
+                    viewModel.updatedAt.collect {
+                        binding.balance.textUpdated.isVisible = it != null
+                        if (it == null) return@collect
+                        binding.balance.textUpdated.text = getString(
+                            R.string.home_updated_at,
+                            formatTransactionTime(this@HomeActivity, it),
+                        )
+                    }
+                }
                 // The balance is profit, which staff accounts must not see (PRD Feature J).
                 launch {
                     viewModel.isOwner.collect {

@@ -58,7 +58,7 @@
     <string name="home_balance_hidden">Rp ••••••••</string>
     <string name="home_withdraw">Tarik</string>
     <string name="home_payment_status">Tunai &amp; QRIS aktif</string>
-    <string name="home_updated_at">Update: Hari ini 09:41</string>
+    <string name="home_updated_at">Update: %1$s</string>
     <string name="home_setup_title">Persiapan Usaha</string>
     <string name="home_setup_progress">%1$d%% Selesai</string>
     <string name="home_next_step">LANGKAH SELANJUTNYA</string>
@@ -406,4 +406,14 @@
     <string name="add_label_supplier">SUPPLIER (OPSIONAL)</string>
     <string name="add_supplier_hint">Pilih atau ketik nama supplier</string>
     <string name="transaction_time_category">%1$s • %2$s</string>
+    <plurals name="action_notification_count">
+        <item quantity="other">Notifikasi, %1$d peringatan stok</item>
+    </plurals>
+    <string name="notification_empty">Tidak ada peringatan stok.</string>
+    <string name="notification_out">%1$s habis</string>
+    <string name="notification_out_message">Segera restok agar penjualan tidak terhenti.</string>
+    <string name="notification_low">%1$s menipis</string>
+    <string name="notification_low_message">Sisa %1$d %2$s. Waktunya restok.</string>
+    <string name="notification_expiry">Kedaluwarsa: %1$s</string>
+    <string name="notification_expiry_message">%1$s • Batch %2$s, %3$d %4$s</string>
 </resources>

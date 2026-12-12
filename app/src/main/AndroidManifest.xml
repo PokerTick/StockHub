@@ -55,6 +55,9 @@
             android:name=".ui.finance.TransactionsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.notification.NotificationsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.finance.FinanceActivity"
             android:exported="false" />
         <activity
