@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.DailySales
 import com.example.mimeproductivity.model.FinanceSummary
+import com.example.mimeproductivity.model.SalesTip
 import com.example.mimeproductivity.model.Transaction
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
@@ -38,12 +39,27 @@ class FinanceViewModel(private val state: SavedStateHandle) : ViewModel() {
         viewModelScope.launch { Repositories.finance.refresh() }
     }
 
+    private val pickedDay = state.getStateFlow<Long?>(KEY_DAY, null)
+
+    // Falls back to the peak day until one is picked, or once the picked day leaves the chart.
+    val selectedDay: Flow<Int> = combine(dailySales, pickedDay) { days, picked ->
+        val index = days.indexOfFirst { it.date.toEpochDay() == picked }
+        if (index >= 0) index else days.indices.maxByOrNull { days[it].amount } ?: 0
+    }
+
+    val tip: Flow<SalesTip> = dailySales.map(SalesTip::of)
+
+    fun selectDay(date: LocalDate) {
+        state[KEY_DAY] = date.toEpochDay()
+    }
+
     fun select(period: Period) {
         state[KEY_PERIOD] = period
     }
 
     private companion object {
         const val KEY_PERIOD = "period"
+        const val KEY_DAY = "day"
         const val CHART_DAYS = 7
     }
 }

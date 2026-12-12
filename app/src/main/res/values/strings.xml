@@ -169,7 +169,7 @@
     <string name="finance_chart_title">Tren Penjualan</string>
     <string name="finance_chart_range">7 Hari Terakhir</string>
     <string name="finance_chart_peak">%1$s • %2$s</string>
-    <string name="finance_chart_description">Grafik penjualan 7 hari terakhir, tertinggi %1$s pada %2$s</string>
+    <string name="finance_chart_description">Grafik penjualan 7 hari terakhir, %2$s %1$s. Ketuk untuk memilih hari lain.</string>
     <string name="finance_chart_empty">Belum ada penjualan dalam 7 hari terakhir.</string>
     <string name="day_mon">Sen</string>
     <string name="day_tue">Sel</string>
@@ -180,8 +180,9 @@
     <string name="day_sun">Min</string>
     <string name="finance_recent">Transaksi Terakhir</string>
     <string name="finance_all">Semua</string>
-    <string name="finance_tips" formatted="false">Penjualan Sabtu melonjak 22% karena pesanan katering akhir pekan. Pertahankan stok kemasan!</string>
-    <string name="finance_tips_highlight" formatted="false">22%</string>
+    <string name="finance_tips_busy">Penjualan hari %1$s paling tinggi, %2$s di atas rata-rata 7 hari. Siapkan stok lebih untuk hari ramai.</string>
+    <string name="finance_tips_steady">Penjualan stabil selama 7 hari terakhir. Pertahankan jumlah stok.</string>
+    <string name="finance_tips_none">Belum ada penjualan 7 hari terakhir. Catat transaksi untuk melihat tips.</string>
     <string name="guide_title">Panduan Usaha</string>
     <string name="guide_intro">Pilih panduan untuk mengembangkan usahamu dengan panduan terorganisir dari StockHub.</string>
     <string name="guide_progress_title">Progress Belajar</string>

@@ -90,9 +90,9 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:background="@drawable/bg_tips_card" android:padding="@dimen/space_lg" android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/card_tips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:background="@drawable/bg_tips_card" android:padding="@dimen/space_lg" android:gravity="center_vertical">
                 <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_circle_tips" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_lightbulb" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/finance_tips" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" android:id="@+id/text_tips" android:layout_marginStart="@dimen/space_md" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" android:id="@+id/text_tips" android:layout_marginStart="@dimen/space_md" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

@@ -20,6 +20,7 @@ import com.example.mimeproductivity.core.util.formatRupiahShort
 import com.example.mimeproductivity.databinding.ActivityFinanceBinding
 import com.example.mimeproductivity.model.DailySales
 import com.example.mimeproductivity.model.FinanceSummary
+import com.example.mimeproductivity.model.SalesTip
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
@@ -34,6 +35,7 @@ class FinanceActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFinanceBinding
     private val viewModel: FinanceViewModel by viewModels()
     private val adapter = TransactionAdapter()
+    private var shownDays: List<DailySales> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +50,9 @@ class FinanceActivity : AppCompatActivity() {
         binding.buttonAll.setOnClickListener {
             startActivity(Intent(this, TransactionsActivity::class.java))
         }
-        highlightTips()
+        binding.chartSales.onDayPicked = { index ->
+            shownDays.getOrNull(index)?.let { viewModel.selectDay(it.date) }
+        }
         binding.buttonBack.setOnClickListener { finish() }
         binding.groupPeriod.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
@@ -64,13 +68,21 @@ class FinanceActivity : AppCompatActivity() {
         // TODO: download, notifications.
     }
 
-    private fun highlightTips() {
-        val text = getString(R.string.finance_tips)
-        val highlight = getString(R.string.finance_tips_highlight)
-        val start = text.indexOf(highlight)
-        if (start < 0) return
-        val end = start + highlight.length
+    private fun showTip(tip: SalesTip) {
+        val percent = (tip as? SalesTip.BusyDay)?.let { "${it.percentAboveAverage}%" }
+        val text = when (tip) {
+            SalesTip.NoSales -> getString(R.string.finance_tips_none)
+            SalesTip.Steady -> getString(R.string.finance_tips_steady)
+            is SalesTip.BusyDay -> getString(
+                R.string.finance_tips_busy,
+                tip.day.getDisplayName(TextStyle.FULL, INDONESIAN),
+                percent,
+            )
+        }
         binding.textTips.text = SpannableString(text).apply {
+            if (percent == null) return@apply
+            val start = text.indexOf(percent)
+            val end = start + percent.length
             setSpan(ForegroundColorSpan(getColor(R.color.primary)), start, end, 0)
             setSpan(StyleSpan(Typeface.BOLD), start, end, 0)
         }
@@ -94,9 +106,9 @@ class FinanceActivity : AppCompatActivity() {
         )
     }
 
-    private fun showChart(days: List<DailySales>) {
-        val values = days.map { it.amount }
-        binding.chartSales.setValues(values)
+    private fun showChart(days: List<DailySales>, selected: Int) {
+        shownDays = days
+        binding.chartSales.show(days.map { it.amount }, selected)
         val today = LocalDate.now()
         binding.rowDays.children.forEachIndexed { index, label ->
             val day = days.getOrNull(index) ?: return@forEachIndexed
@@ -105,21 +117,21 @@ class FinanceActivity : AppCompatActivity() {
                 getColor(if (day.date == today) R.color.primary else R.color.on_surface_variant)
             )
         }
-        val peak = days.maxByOrNull { it.amount }
-        val hasSales = peak != null && peak.amount > 0
+        val day = days.getOrNull(selected)
+        val hasSales = days.any { it.amount > 0 }
         binding.textPeak.isVisible = hasSales
         binding.textChartEmpty.isVisible = !hasSales
-        binding.chartSales.contentDescription = if (peak != null && hasSales) {
-            val amount = formatRupiahShort(peak.amount)
+        binding.chartSales.contentDescription = if (day != null && hasSales) {
+            val amount = formatRupiahShort(day.amount)
             binding.textPeak.text = getString(
                 R.string.finance_chart_peak,
                 amount,
-                peak.date.dayOfWeek.getDisplayName(TextStyle.SHORT, INDONESIAN),
+                day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, INDONESIAN),
             )
             getString(
                 R.string.finance_chart_description,
                 amount,
-                peak.date.dayOfWeek.getDisplayName(TextStyle.FULL, INDONESIAN),
+                day.date.dayOfWeek.getDisplayName(TextStyle.FULL, INDONESIAN),
             )
         } else {
             getString(R.string.finance_chart_empty)
@@ -147,13 +159,18 @@ class FinanceActivity : AppCompatActivity() {
                         binding.textNoTransactions.isVisible = it.isEmpty()
                     }
                 }
-                launch { viewModel.dailySales.collect(::showChart) }
+                launch {
+                    combine(viewModel.dailySales, viewModel.selectedDay, ::Pair)
+                        .collect { (days, selected) -> showChart(days, selected) }
+                }
+                launch { viewModel.tip.collect(::showTip) }
                 // Totals and the sales trend reveal profit; staff keep only the transaction list.
                 launch {
                     viewModel.isOwner.collect {
                         binding.groupPeriod.isVisible = it
                         binding.rowSummary.isVisible = it
                         binding.cardChart.isVisible = it
+                        binding.cardTips.isVisible = it
                     }
                 }
                 launch {
