@@ -16,6 +16,11 @@ class InMemorySessionRepository : SessionRepository {
 
     override val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
 
+    // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
+    override suspend fun login(phone: String, password: String) = Unit
+
+    override suspend fun register(name: String, phone: String, password: String) = Unit
+
     override suspend fun updateProfile(ownerName: String, businessName: String, businessType: String) {
         _profile.update {
             it.copy(ownerName = ownerName, businessName = businessName, businessType = businessType)
