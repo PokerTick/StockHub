@@ -9,11 +9,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
-import com.example.mimeproductivity.data.GuideRepository
 import com.example.mimeproductivity.databinding.ActivityGuideStepsBinding
 import com.example.mimeproductivity.databinding.ItemGuideStepBinding
 import com.example.mimeproductivity.databinding.ItemGuideTaskBinding
+import com.example.mimeproductivity.model.GuideStep
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import kotlinx.coroutines.launch
 
 class GuideStepsActivity : AppCompatActivity() {
@@ -21,6 +23,8 @@ class GuideStepsActivity : AppCompatActivity() {
     private val viewModel: GuideStepsViewModel by viewModels()
     private val stepViews = mutableMapOf<String, ItemGuideStepBinding>()
     private val taskViews = mutableMapOf<String, ItemGuideTaskBinding>()
+
+    private var lastState: StepsState? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,8 +35,29 @@ class GuideStepsActivity : AppCompatActivity() {
         binding.header.textSubtitle.setText(R.string.steps_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
 
-        // The list is short and fixed, so views are built once and only their state changes.
-        GuideRepository.steps.forEachIndexed { index, step ->
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
+                launch {
+                    viewModel.taskFailed.collect { failed ->
+                        if (!failed) return@collect
+                        showSaveFailed()
+                        // The box already flipped on tap; put it back to the stored state.
+                        lastState?.let(::show)
+                        viewModel.taskFailureShown()
+                    }
+                }
+                viewModel.steps.collect(::show)
+            }
+        }
+    }
+
+    // The list is short, so views are built once and only their state changes.
+    private fun buildSteps(steps: List<GuideStep>) {
+        stepViews.clear()
+        taskViews.clear()
+        binding.listSteps.removeAllViews()
+        steps.forEachIndexed { index, step ->
             val item = ItemGuideStepBinding.inflate(layoutInflater, binding.listSteps, true)
             item.textNumber.text = getString(R.string.steps_number, index + 1)
             item.textTitle.text = step.title
@@ -41,6 +66,8 @@ class GuideStepsActivity : AppCompatActivity() {
             step.tasks.forEach { task ->
                 val row = ItemGuideTaskBinding.inflate(layoutInflater, item.listTasks, true)
                 row.checkTask.text = task.title
+                // Views share ids across steps, so restored view state would mix them up.
+                row.checkTask.isSaveEnabled = false
                 row.checkTask.setOnClickListener {
                     viewModel.setTaskDone(task.id, row.checkTask.isChecked)
                 }
@@ -48,15 +75,12 @@ class GuideStepsActivity : AppCompatActivity() {
             }
             stepViews[step.id] = item
         }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.steps.collect(::show)
-            }
-        }
     }
 
     private fun show(state: StepsState) {
+        lastState = state
+        val steps = state.steps.map { it.step }
+        if (steps.map { it.id } != stepViews.keys.toList()) buildSteps(steps)
         binding.progress.progress = state.percent
         binding.textPercent.text = getString(R.string.steps_percent, state.percent)
         binding.textCount.text = resources.getQuantityString(

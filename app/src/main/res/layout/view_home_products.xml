@@ -51,5 +51,16 @@
         <include
             android:id="@+id/product_second"
             layout="@layout/view_product_row" />
+
+        <TextView
+            android:id="@+id/text_no_products"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="@dimen/space_lg"
+            android:text="@string/home_no_top_products"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

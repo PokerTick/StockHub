@@ -2,18 +2,22 @@ package com.example.mimeproductivity.ui.addtransaction
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mimeproductivity.data.FinanceRepository
+import androidx.lifecycle.viewModelScope
+import com.example.mimeproductivity.core.state.SaveAction
+import com.example.mimeproductivity.data.Repositories
+import com.google.android.material.datepicker.MaterialDatePicker
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneOffset
-import com.google.android.material.datepicker.MaterialDatePicker
 
 class AddTransactionViewModel(private val state: SavedStateHandle) : ViewModel() {
     val isIncome = state.getStateFlow(KEY_INCOME, true)
 
     // UTC midnight, the format MaterialDatePicker reads and returns.
     val date = state.getStateFlow(KEY_DATE, MaterialDatePicker.todayInUtcMilliseconds())
+
+    val saving = SaveAction(viewModelScope)
 
     fun selectType(income: Boolean) {
         state[KEY_INCOME] = income
@@ -23,12 +27,12 @@ class AddTransactionViewModel(private val state: SavedStateHandle) : ViewModel()
         state[KEY_DATE] = utcMillis
     }
 
-    // TODO: send to POST /transactions once the backend contract is final; kept in memory for now.
     // The picker gives a UTC-midnight day; keep that day and stamp it with the current local time.
     fun save(title: String, amount: Long, method: String) {
         val day = Instant.ofEpochMilli(date.value).atZone(ZoneOffset.UTC).toLocalDate()
         val dateTime = LocalDateTime.of(day, LocalTime.now())
-        FinanceRepository.add(title.trim(), dateTime, amount, method, isIncome.value)
+        val income = isIncome.value
+        saving.run { Repositories.finance.add(title.trim(), dateTime, amount, method, income) }
     }
 
     private companion object {

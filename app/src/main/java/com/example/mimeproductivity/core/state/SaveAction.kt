@@ -1,0 +1,34 @@
+package com.example.mimeproductivity.core.state
+
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+enum class SaveState { IDLE, SAVING, SAVED, FAILED }
+
+// One write at a time, so a double tap on a slow network cannot save twice.
+class SaveAction(private val scope: CoroutineScope) {
+    private val _state = MutableStateFlow(SaveState.IDLE)
+    val state = _state.asStateFlow()
+
+    fun run(write: suspend () -> Unit) {
+        if (_state.value == SaveState.SAVING) return
+        _state.value = SaveState.SAVING
+        scope.launch {
+            _state.value = try {
+                write()
+                SaveState.SAVED
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                SaveState.FAILED
+            }
+        }
+    }
+
+    fun reset() {
+        if (_state.value != SaveState.SAVING) _state.value = SaveState.IDLE
+    }
+}

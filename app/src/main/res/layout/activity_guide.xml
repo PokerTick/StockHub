@@ -11,7 +11,7 @@
 
     <include android:id="@+id/header" layout="@layout/view_main_header" />
 
-    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
@@ -79,6 +79,13 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/load"
+        layout="@layout/view_load_state"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
     <include android:id="@+id/nav" layout="@layout/view_bottom_nav" />
 </LinearLayout>

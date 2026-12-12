@@ -3,7 +3,6 @@ package com.example.mimeproductivity.ui.article
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -12,9 +11,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.LoadState
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityArticleReaderBinding
 import com.example.mimeproductivity.databinding.ViewArticleSectionBinding
+import com.example.mimeproductivity.model.GuideModule
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.guide.showCategoryTag
 import kotlinx.coroutines.launch
 
@@ -31,8 +35,30 @@ class ArticleReaderActivity : AppCompatActivity() {
         binding.header.textSubtitle.setText(R.string.guide_title)
         binding.header.buttonBack.setOnClickListener { finish() }
 
-        val module = viewModel.module
-        val article = viewModel.article
+        binding.buttonDone.setOnClickListener { viewModel.markDone() }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.uiState.collect(::show) }
+                viewModel.saving.state.collect { state ->
+                    if (state == SaveState.FAILED) {
+                        showSaveFailed()
+                        viewModel.saving.reset()
+                    }
+                }
+            }
+        }
+    }
+
+    private var sectionsShown = false
+
+    private fun show(state: ArticleState) {
+        binding.load.show(state.load, binding.content, viewModel::retry)
+        if (state.load != LoadState.READY) {
+            binding.textEmpty.isVisible = false
+            return
+        }
+        val module = state.module
+        val article = state.article
         binding.textEmpty.isVisible = module == null || article == null
         binding.content.isVisible = !binding.textEmpty.isVisible
         if (module == null || article == null) return
@@ -40,19 +66,16 @@ class ArticleReaderActivity : AppCompatActivity() {
         binding.textCategory.showCategoryTag(module.category)
         binding.textTitle.text = module.title
         binding.textInfo.text = module.info
-        val inflater = LayoutInflater.from(this)
-        article.sections.forEach { section ->
-            ViewArticleSectionBinding.inflate(inflater, binding.listSections, true).apply {
-                textHeading.text = section.heading
-                textBody.text = section.body
+        if (!sectionsShown) {
+            sectionsShown = true
+            article.sections.forEach { section ->
+                ViewArticleSectionBinding.inflate(layoutInflater, binding.listSections, true).apply {
+                    textHeading.text = section.heading
+                    textBody.text = section.body
+                }
             }
         }
-        binding.buttonDone.setOnClickListener { viewModel.markDone() }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.isDone.collect(::showDone)
-            }
-        }
+        showDone(module.progress == GuideModule.COMPLETE)
     }
 
     private fun showDone(done: Boolean) {

@@ -378,4 +378,10 @@
     <string name="auth_error_password_short">Kata sandi minimal 8 karakter.</string>
     <string name="profile_staff_preview">Lihat sebagai Staf (demo)</string>
     <string name="profile_staff_preview_hint">Staf tidak melihat laba, harga beli, dan margin. Hanya untuk demo sampai akun staf tersedia.</string>
+    <string name="load_loading">Memuat data</string>
+    <string name="load_error">Data gagal dimuat. Periksa koneksi lalu coba lagi.</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="save_failed">Gagal menyimpan. Coba lagi.</string>
+    <string name="finance_no_transactions">Belum ada transaksi.</string>
+    <string name="home_no_top_products">Belum ada penjualan.</string>
 </resources>

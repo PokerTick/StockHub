@@ -2,11 +2,11 @@ package com.example.mimeproductivity.ui.stock
 
 import android.graphics.Typeface
 import android.os.Bundle
-import android.widget.TextView
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +23,7 @@ import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
 import kotlinx.coroutines.launch
 
 class StockActivity : AppCompatActivity() {
@@ -122,6 +123,7 @@ class StockActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.summary.collect(::showSummaries) }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.uiState.collect { state ->
                     adapter.submitList(state.items)
                     binding.textEmpty.isVisible = state.items.isEmpty()

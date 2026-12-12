@@ -17,6 +17,7 @@ import com.example.mimeproductivity.ui.article.ArticleReaderActivity
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlinx.coroutines.launch
 
@@ -50,6 +51,7 @@ class GuideActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.progress.collect(::showProgress) }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.category.collect(::showCategories)
             }
         }

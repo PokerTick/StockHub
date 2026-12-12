@@ -22,6 +22,7 @@ import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlin.math.abs
 import kotlinx.coroutines.flow.combine
@@ -46,10 +47,6 @@ class HomeActivity : AppCompatActivity() {
             startActivity(Intent(this, GuideStepsActivity::class.java))
         }
 
-        val (first, second) = viewModel.topProducts
-        binding.products.productFirst.show(first)
-        binding.products.productSecond.show(second)
-
         binding.status.switchOpen.setOnCheckedChangeListener { button, isOpen ->
             button.setText(if (isOpen) R.string.home_open else R.string.home_closed)
         }
@@ -71,6 +68,8 @@ class HomeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
+                launch { viewModel.topProducts.collect(::showTopProducts) }
                 // The balance is profit, which staff accounts must not see (PRD Feature J).
                 launch {
                     viewModel.isOwner.collect {
@@ -82,6 +81,15 @@ class HomeActivity : AppCompatActivity() {
                     .collect { (balance, visible) -> showBalance(balance, visible) }
             }
         }
+    }
+
+    private fun showTopProducts(products: List<TopProduct>) = with(binding.products) {
+        listOf(productFirst, productSecond).forEachIndexed { index, row ->
+            val product = products.getOrNull(index)
+            row.root.isVisible = product != null
+            if (product != null) row.show(product)
+        }
+        textNoProducts.isVisible = products.isEmpty()
     }
 
     private fun showBalance(summary: FinanceSummary, visible: Boolean) {

@@ -13,9 +13,11 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.BottomSheetProductDetailBinding
 import com.example.mimeproductivity.databinding.ViewBatchRowBinding
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -51,6 +53,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
         expiry = savedInstanceState?.getLong(STATE_EXPIRY, NO_DATE)
             ?.takeIf { it != NO_DATE }?.let(LocalDate::ofEpochDay)
         showExpiry()
+        if (savedInstanceState == null) viewModel.restocking.reset()
         binding.inputExpiry.setOnClickListener { openDatePicker() }
         binding.layoutExpiry.setEndIconOnClickListener {
             if (expiry == null) openDatePicker() else setExpiry(null)
@@ -74,6 +77,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
                     }
                 }
                 launch { viewModel.batchesOf(productId).collect(::showBatches) }
+                launch { viewModel.restocking.state.collect(::showRestockState) }
             }
         }
     }
@@ -160,12 +164,26 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             "R-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
         }
         viewModel.restock(productId, quantity, expiry, code)
-        Toast.makeText(
-            requireContext(),
-            getString(R.string.detail_restocked, getString(R.string.stock_quantity, quantity, stockUnit)),
-            Toast.LENGTH_SHORT,
-        ).show()
-        dismiss()
+    }
+
+    private fun showRestockState(state: SaveState) {
+        binding.buttonRestock.isEnabled = state != SaveState.SAVING
+        when (state) {
+            SaveState.SAVED -> {
+                viewModel.restocking.reset()
+                val quantity = binding.inputQuantity.text.toString().toIntOrNull() ?: 0
+                val added = getString(R.string.stock_quantity, quantity, stockUnit)
+                Toast.makeText(
+                    requireContext(), getString(R.string.detail_restocked, added), Toast.LENGTH_SHORT
+                ).show()
+                dismiss()
+            }
+            SaveState.FAILED -> {
+                viewModel.restocking.reset()
+                requireContext().showSaveFailed()
+            }
+            else -> Unit
+        }
     }
 
     companion object {

@@ -2,23 +2,33 @@ package com.example.mimeproductivity.ui.home
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mimeproductivity.data.DummyHomeData
-import com.example.mimeproductivity.data.FinanceRepository
-import com.example.mimeproductivity.data.GuideRepository
-import com.example.mimeproductivity.data.SessionRepository
+import androidx.lifecycle.viewModelScope
+import com.example.mimeproductivity.core.state.LoadState
+import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.FinanceSummary
 import java.time.LocalDate
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
     val balanceVisible = state.getStateFlow(KEY_BALANCE_VISIBLE, true)
-    val topProducts = DummyHomeData.topProducts
-    val guideProgress = GuideRepository.progress
-    val isOwner = SessionRepository.isOwner
+    val topProducts = Repositories.finance.topProducts
+
+    val loadState = combine(Repositories.finance.loadState, Repositories.guide.loadState) { a, b ->
+        listOf(a, b).minBy { if (it == LoadState.ERROR) 0 else if (it == LoadState.LOADING) 1 else 2 }
+    }
+    val guideProgress = Repositories.guide.progress
+    val isOwner = Repositories.session.isOwner
 
     // Balance is the last 30 days' net (income minus spending), compared with the 30 days before.
-    val balance = FinanceRepository.transactions.map {
+    val balance = Repositories.finance.transactions.map {
         FinanceSummary.of(it, BALANCE_DAYS, LocalDate.now())
+    }
+
+    fun retry() {
+        viewModelScope.launch { Repositories.finance.refresh() }
+        viewModelScope.launch { Repositories.guide.refresh() }
     }
 
     fun toggleBalance() {

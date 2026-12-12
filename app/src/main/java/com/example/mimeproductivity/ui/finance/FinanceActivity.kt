@@ -22,6 +22,7 @@ import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -135,7 +136,13 @@ class FinanceActivity : AppCompatActivity() {
                         )
                     }
                 }
-                launch { viewModel.transactions.collect(adapter::submitList) }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
+                launch {
+                    viewModel.transactions.collect {
+                        adapter.submitList(it)
+                        binding.textNoTransactions.isVisible = it.isEmpty()
+                    }
+                }
                 launch { viewModel.dailySales.collect(::showChart) }
                 // Totals and the sales trend reveal profit; staff keep only the transaction list.
                 launch {

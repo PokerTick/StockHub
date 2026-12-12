@@ -10,8 +10,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityAddTransactionBinding
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -82,6 +84,25 @@ class AddTransactionActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
+                    viewModel.saving.state.collect { state ->
+                        binding.buttonSave.isEnabled = state != SaveState.SAVING
+                        when (state) {
+                            SaveState.SAVED -> {
+                                viewModel.saving.reset()
+                                Toast.makeText(
+                                    this@AddTransactionActivity, R.string.transaction_saved, Toast.LENGTH_SHORT
+                                ).show()
+                                finish()
+                            }
+                            SaveState.FAILED -> {
+                                viewModel.saving.reset()
+                                showSaveFailed()
+                            }
+                            else -> Unit
+                        }
+                    }
+                }
+                launch {
                     viewModel.date.collect {
                         binding.inputDate.setText(dateFormat.format(Date(it)))
                     }
@@ -132,8 +153,6 @@ class AddTransactionActivity : AppCompatActivity() {
                 amount = binding.inputAmount.text.toString().toLong(),
                 method = binding.inputMethod.text.toString(),
             )
-            Toast.makeText(this, R.string.transaction_saved, Toast.LENGTH_SHORT).show()
-            finish()
         }
     }
 

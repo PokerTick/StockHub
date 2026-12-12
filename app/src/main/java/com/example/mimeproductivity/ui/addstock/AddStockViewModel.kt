@@ -2,8 +2,9 @@ package com.example.mimeproductivity.ui.addstock
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mimeproductivity.data.SessionRepository
-import com.example.mimeproductivity.data.StockRepository
+import androidx.lifecycle.viewModelScope
+import com.example.mimeproductivity.core.state.SaveAction
+import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,7 +12,9 @@ import kotlinx.coroutines.flow.asStateFlow
 
 class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     val quantity = state.getStateFlow(KEY_QUANTITY, DEFAULT_QUANTITY)
-    val isOwner = SessionRepository.isOwner
+    val isOwner = Repositories.session.isOwner
+
+    val saving = SaveAction(viewModelScope)
 
     private val _margin = MutableStateFlow(Margin(0, 0))
     val margin = _margin.asStateFlow()
@@ -24,7 +27,6 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         _margin.value = Margin.of(cost.toLongOrNull() ?: 0, price.toLongOrNull() ?: 0)
     }
 
-    // TODO: send to the inventory API once the backend exists; kept in memory for now.
     fun save(
         name: String,
         label: String,
@@ -33,10 +35,12 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         minStock: Int?,
         cost: Long,
         price: Long,
-    ) = StockRepository.addProduct(
-        name.trim(), label, category, unit, quantity.value,
-        minStock ?: DEFAULT_MIN_STOCK, cost, price,
-    )
+    ) = saving.run {
+        Repositories.stock.addProduct(
+            name.trim(), label, category, unit, quantity.value,
+            minStock ?: DEFAULT_MIN_STOCK, cost, price,
+        )
+    }
 
     private companion object {
         const val DEFAULT_MIN_STOCK = 5

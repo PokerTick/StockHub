@@ -2,8 +2,9 @@ package com.example.mimeproductivity.ui.stock
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.mimeproductivity.data.SessionRepository
-import com.example.mimeproductivity.data.StockRepository
+import androidx.lifecycle.viewModelScope
+import com.example.mimeproductivity.core.state.SaveAction
+import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 // showCost lives on each item so the list redraws through DiffUtil when the role changes.
 data class StockItem(
@@ -28,14 +30,17 @@ data class StockSummary(val total: Int, val lowStock: Int)
 class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     private val query = state.getStateFlow(KEY_QUERY, "")
     private val category = state.getStateFlow<Category?>(KEY_CATEGORY, null)
+    val loadState = Repositories.stock.loadState
+    val restocking = SaveAction(viewModelScope)
+
     val status = state.getStateFlow<StockStatus?>(KEY_STATUS, null)
     val supplier = state.getStateFlow<String?>(KEY_SUPPLIER, null)
 
-    private val batches: StateFlow<List<ProductBatch>> = StockRepository.batches
+    private val batches: StateFlow<List<ProductBatch>> = Repositories.stock.batches
 
     // Total stock is the sum of batch quantities, like cached_total_stock in the PRD.
     private val items: Flow<List<StockItem>> =
-        combine(StockRepository.products, batches, SessionRepository.isOwner) { products, all, owner ->
+        combine(Repositories.stock.products, batches, Repositories.session.isOwner) { products, all, owner ->
             val today = LocalDate.now()
             products.map { product ->
                 val own = all.filter { it.productId == product.id && it.quantity > 0 }
@@ -50,7 +55,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     // Read once: the filter sheet builds its chips from this list when it opens.
     val suppliers: List<String>
-        get() = StockRepository.products.value.map { it.supplier }
+        get() = Repositories.stock.products.value.map { it.supplier }
             .filter { it.isNotBlank() }.distinct().sorted()
 
     val summary: Flow<StockSummary> = items.map { all ->
@@ -75,6 +80,10 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
             .sortedWith(compareBy(nullsLast<LocalDate>()) { it.expiry })
     }
 
+    fun retry() {
+        viewModelScope.launch { Repositories.stock.refresh() }
+    }
+
     fun search(text: String) {
         state[KEY_QUERY] = text
     }
@@ -89,7 +98,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     }
 
     fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) =
-        StockRepository.restock(productId, quantity, expiry, code)
+        restocking.run { Repositories.stock.restock(productId, quantity, expiry, code) }
 
     private companion object {
         const val KEY_QUERY = "query"

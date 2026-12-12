@@ -12,11 +12,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 
@@ -66,6 +68,25 @@ class AddStockActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.quantity.collect { binding.textQuantity.text = it.toString() }
+                }
+                launch {
+                    viewModel.saving.state.collect { state ->
+                        binding.buttonSave.isEnabled = state != SaveState.SAVING
+                        when (state) {
+                            SaveState.SAVED -> {
+                                viewModel.saving.reset()
+                                Toast.makeText(
+                                    this@AddStockActivity, R.string.add_saved, Toast.LENGTH_SHORT
+                                ).show()
+                                finish()
+                            }
+                            SaveState.FAILED -> {
+                                viewModel.saving.reset()
+                                showSaveFailed()
+                            }
+                            else -> Unit
+                        }
+                    }
                 }
                 launch { viewModel.margin.collect(::showMargin) }
                 launch { viewModel.isOwner.collect { binding.boxMargin.isVisible = it } }
@@ -120,8 +141,6 @@ class AddStockActivity : AppCompatActivity() {
                 cost = binding.inputCost.text.toString().toLong(),
                 price = binding.inputPrice.text.toString().toLong(),
             )
-            Toast.makeText(this, R.string.add_saved, Toast.LENGTH_SHORT).show()
-            finish()
         }
     }
 

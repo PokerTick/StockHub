@@ -11,7 +11,7 @@
 
     <include android:id="@+id/header" layout="@layout/view_main_header" />
 
-    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg" android:clipToPadding="false" android:clipChildren="false">
 
@@ -79,6 +79,16 @@
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_transactions" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:itemCount="3" tools:listitem="@layout/item_transaction" />
+            <TextView
+                android:id="@+id/text_no_transactions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_lg"
+                android:text="@string/finance_no_transactions"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone" />
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:background="@drawable/bg_tips_card" android:padding="@dimen/space_lg" android:gravity="center_vertical">
                 <ImageView android:layout_width="@dimen/info_icon" android:layout_height="@dimen/info_icon" android:background="@drawable/bg_circle_tips" android:padding="@dimen/info_icon_padding" android:src="@drawable/ic_lightbulb" android:importantForAccessibility="no" app:tint="?attr/colorPrimary" />
@@ -86,6 +96,13 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/load"
+        layout="@layout/view_load_state"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
     <include android:id="@+id/nav" layout="@layout/view_bottom_nav" />
 </LinearLayout>
