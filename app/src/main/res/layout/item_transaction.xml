@@ -9,13 +9,31 @@
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="@dimen/space_lg">
         <ImageView android:id="@+id/icon_type" android:layout_width="@dimen/transaction_tile" android:layout_height="@dimen/transaction_tile" android:padding="@dimen/transaction_tile_padding" android:importantForAccessibility="no" tools:src="@drawable/ic_bag" />
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="@dimen/space_md" android:orientation="vertical">
-            <TextView android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Title" android:textSize="@dimen/text_body" tools:text="Penjualan Dimsum" />
-            <TextView android:id="@+id/text_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" tools:text="Hari ini, 14:20" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
-            <TextView android:id="@+id/text_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Title" tools:text="+Rp 45.000" />
-            <TextView android:id="@+id/text_method" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Tag" android:textColor="?attr/colorOnSurfaceVariant" tools:text="QRIS StockHub" />
-        </LinearLayout>
+        <!-- Flow moves the amount under the title when both no longer fit side by side. -->
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="column_info,column_amount"
+                app:flow_wrapMode="chain"
+                app:flow_horizontalStyle="spread_inside"
+                app:flow_horizontalBias="0"
+                app:flow_horizontalGap="@dimen/space_md"
+                app:flow_verticalGap="@dimen/space_xs"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout android:id="@+id/column_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/text_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Title" android:textSize="@dimen/text_body" tools:text="Penjualan Dimsum" />
+                <TextView android:id="@+id/text_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" tools:text="Hari ini, 14:20" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/column_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+                <TextView android:id="@+id/text_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Title" tools:text="+Rp 45.000" />
+                <TextView android:id="@+id/text_method" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Tag" android:textColor="?attr/colorOnSurfaceVariant" tools:text="QRIS StockHub" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
