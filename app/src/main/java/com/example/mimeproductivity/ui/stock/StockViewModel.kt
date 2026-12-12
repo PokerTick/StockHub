@@ -29,6 +29,7 @@ data class StockState(
     val items: List<StockItem>,
     val filterActive: Boolean,
     val sort: StockSort,
+    val hasProducts: Boolean = true,
 )
 
 data class StockSummary(val total: Int, val lowStock: Int)
@@ -81,7 +82,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     (from == null || product.supplier == from) &&
                     product.name.contains(text.trim(), ignoreCase = true)
             }
-            StockState(matches, wanted != null || from != null, StockSort.POPULAR)
+            StockState(matches, wanted != null || from != null, StockSort.POPULAR, all.isNotEmpty())
         }.combine(sort) { shown, by -> shown.copy(items = shown.items.sortedFor(by), sort = by) }
 
     // POPULAR keeps the repository order until the API can rank by sales.

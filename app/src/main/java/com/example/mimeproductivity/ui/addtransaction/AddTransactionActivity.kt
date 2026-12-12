@@ -2,7 +2,6 @@ package com.example.mimeproductivity.ui.addtransaction
 
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
@@ -12,6 +11,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityAddTransactionBinding
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.datepicker.CalendarConstraints
@@ -34,7 +34,7 @@ class AddTransactionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityAddTransactionBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

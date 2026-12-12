@@ -2,7 +2,6 @@ package com.example.mimeproductivity.ui.guide
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -14,6 +13,7 @@ import com.example.mimeproductivity.databinding.ActivityGuideBinding
 import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
@@ -30,7 +30,7 @@ class GuideActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityGuideBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)

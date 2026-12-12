@@ -10,7 +10,6 @@ import android.view.View
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
@@ -25,6 +24,7 @@ import com.example.mimeproductivity.databinding.ActivityStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.addstock.AddStockActivity
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
@@ -44,7 +44,7 @@ class StockActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityStockBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
@@ -199,6 +199,9 @@ class StockActivity : AppCompatActivity() {
                 viewModel.uiState.collect { state ->
                     adapter.submitList(state.items)
                     binding.textEmpty.isVisible = state.items.isEmpty()
+                    binding.textEmpty.setText(
+                        if (state.hasProducts) R.string.stock_empty else R.string.stock_none
+                    )
                     showListTitle(state.items.size)
                     showFilterActive(state.filterActive)
                     binding.buttonSort.text =

@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -18,6 +17,7 @@ import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
@@ -35,7 +35,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)

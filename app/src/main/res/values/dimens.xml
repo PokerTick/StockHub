@@ -75,4 +75,8 @@
     <dimen name="banner_overlap_space">48dp</dimen>
     <dimen name="banner_overlap">-36dp</dimen>
     <dimen name="progress_height">8dp</dimen>
+    <dimen name="text_heading_large">22sp</dimen>
+    <dimen name="text_heading_medium">16sp</dimen>
+    <!-- Narrow screens; values-w320dp restores the normal size. -->
+    <dimen name="text_nav_label">9sp</dimen>
 </resources>

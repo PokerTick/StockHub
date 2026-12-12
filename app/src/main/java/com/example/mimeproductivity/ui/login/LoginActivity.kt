@@ -2,7 +2,6 @@ package com.example.mimeproductivity.ui.login
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
@@ -10,6 +9,7 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityLoginBinding
 import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.home.HomeActivity
@@ -20,7 +20,7 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

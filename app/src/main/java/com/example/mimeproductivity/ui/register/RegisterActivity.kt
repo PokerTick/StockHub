@@ -7,13 +7,13 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityRegisterBinding
 import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.onboarding.OnboardingActivity
@@ -23,7 +23,7 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

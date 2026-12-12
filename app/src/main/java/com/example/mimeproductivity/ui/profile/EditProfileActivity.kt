@@ -2,14 +2,12 @@ package com.example.mimeproductivity.ui.profile
 
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.launch
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.core.util.AuthValidator
@@ -17,9 +15,11 @@ import com.example.mimeproductivity.core.util.FieldError
 import com.example.mimeproductivity.databinding.ActivityEditProfileBinding
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import kotlinx.coroutines.launch
 
 class EditProfileActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditProfileBinding
@@ -27,7 +27,7 @@ class EditProfileActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityEditProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

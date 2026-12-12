@@ -108,6 +108,7 @@
     <string name="edit_title">Ubah Produk</string>
     <string name="edit_save">Simpan Perubahan</string>
     <string name="edit_saved">Perubahan tersimpan.</string>
+    <string name="stock_none">Belum ada produk. Tambahkan produk pertamamu.</string>
     <string name="stock_empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</string>
     <string name="stock_tips_title">Tips Manajemen Stok</string>
     <string name="stock_tips_text">Aktifkan notifikasi otomatis saat stok mencapai batas minimum agar pelanggan tidak kehabisan barang favorit.</string>
@@ -131,7 +132,7 @@
     <string name="add_photo_hint">Format JPG, PNG (maks. 5MB)</string>
     <string name="add_section_data">DATA PRODUK</string>
     <string name="add_label_name">NAMA PRODUK</string>
-    <string name="add_name_hint">Masukkan nama barang (contoh: Minyak Goreng 1L)</string>
+    <string name="add_name_hint">Contoh: Minyak Goreng 1L</string>
     <string name="add_label_category">KATEGORI</string>
     <string name="add_label_unit">SATUAN</string>
     <string name="unit_pcs">Pcs</string>
@@ -326,7 +327,7 @@
     <string name="detail_pick_expiry">Pilih tanggal kedaluwarsa</string>
     <string name="detail_clear_expiry">Hapus tanggal kedaluwarsa</string>
     <string name="detail_label_code">KODE BATCH (OPSIONAL)</string>
-    <string name="detail_code_hint">Kosongkan untuk kode otomatis</string>
+    <string name="detail_code_hint">Otomatis jika kosong</string>
     <string name="detail_restock">Simpan Restok</string>
     <string name="detail_error_quantity">Isi jumlah barang masuk</string>
     <string name="detail_restocked">Stok bertambah %1$s</string>
@@ -403,7 +404,7 @@
     <string name="transactions_income">Pemasukan</string>
     <string name="transactions_expense">Pengeluaran</string>
     <string name="add_label_supplier">SUPPLIER (OPSIONAL)</string>
-    <string name="add_supplier_hint">Pilih atau ketik nama supplier</string>
+    <string name="add_supplier_hint">Nama supplier</string>
     <string name="transaction_time_category">%1$s • %2$s</string>
     <plurals name="action_notification_count">
         <item quantity="other">Notifikasi, %1$d peringatan stok</item>

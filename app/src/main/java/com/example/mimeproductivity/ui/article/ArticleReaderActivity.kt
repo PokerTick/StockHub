@@ -3,7 +3,6 @@ package com.example.mimeproductivity.ui.article
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -16,6 +15,7 @@ import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityArticleReaderBinding
 import com.example.mimeproductivity.databinding.ViewArticleSectionBinding
 import com.example.mimeproductivity.model.GuideModule
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.common.showSaveFailed
@@ -28,7 +28,7 @@ class ArticleReaderActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityArticleReaderBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

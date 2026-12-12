@@ -2,7 +2,6 @@ package com.example.mimeproductivity.ui.profile
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -13,6 +12,7 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityProfileBinding
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.UserProfile
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.login.LoginActivity
@@ -26,7 +26,7 @@ class ProfileActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()

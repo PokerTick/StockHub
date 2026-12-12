@@ -93,7 +93,7 @@
         <item name="android:outlineAmbientShadowColor">?attr/colorPrimary</item>
     </style>
     <style name="TextAppearance.StockHub.NavLabel" parent="TextAppearance.StockHub.Label">
-        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textSize">@dimen/text_nav_label</item>
         <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
         <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
     </style>

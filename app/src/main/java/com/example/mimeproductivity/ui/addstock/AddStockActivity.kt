@@ -4,11 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.widget.LinearLayout
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.children
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -20,6 +22,7 @@ import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.expiryPicker
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
@@ -36,11 +39,12 @@ class AddStockActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityAddStockBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBarsAndKeyboard()
 
+        if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackQuantityColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
         binding.buttonMinus.setOnClickListener { viewModel.changeQuantity(-1) }
@@ -95,6 +99,18 @@ class AddStockActivity : AppCompatActivity() {
         val picker = expiryPicker(viewModel.expiry.value?.let(LocalDate::ofEpochDay))
         picker.onDatePicked(viewModel::selectExpiry)
         picker.show(supportFragmentManager, TAG_DATE)
+    }
+
+    // Side by side, narrow screens leave no room for the number between the stepper buttons.
+    private fun stackQuantityColumns() {
+        val row = binding.boxQuantity.parent as LinearLayout
+        row.orientation = LinearLayout.VERTICAL
+        row.children.filter { it !== binding.spaceColumns }.forEach { column ->
+            column.updateLayoutParams<LinearLayout.LayoutParams> {
+                width = LinearLayout.LayoutParams.MATCH_PARENT
+                weight = 0f
+            }
+        }
     }
 
     private fun updatePrices() {
@@ -214,6 +230,7 @@ class AddStockActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PRODUCT_ID = "productId"
         private const val TAG_DATE = "expiryPicker"
+        private const val MIN_TWO_COLUMN_WIDTH = 320
 
         fun editIntent(context: Context, productId: String) =
             Intent(context, AddStockActivity::class.java).putExtra(EXTRA_PRODUCT_ID, productId)
