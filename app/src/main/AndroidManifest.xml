@@ -52,6 +52,9 @@
             android:name=".ui.steps.GuideStepsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.finance.TransactionsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.finance.FinanceActivity"
             android:exported="false" />
         <activity

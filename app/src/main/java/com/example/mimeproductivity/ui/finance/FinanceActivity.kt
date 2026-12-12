@@ -1,5 +1,6 @@
 package com.example.mimeproductivity.ui.finance
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableString
@@ -44,6 +45,9 @@ class FinanceActivity : AppCompatActivity() {
         setUpHeader(binding.header)
 
         binding.listTransactions.adapter = adapter
+        binding.buttonAll.setOnClickListener {
+            startActivity(Intent(this, TransactionsActivity::class.java))
+        }
         highlightTips()
         binding.buttonBack.setOnClickListener { finish() }
         binding.groupPeriod.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -57,7 +61,7 @@ class FinanceActivity : AppCompatActivity() {
             )
         }
         observeState()
-        // TODO: download, all transactions, notifications, profile.
+        // TODO: download, notifications.
     }
 
     private fun highlightTips() {

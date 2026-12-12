@@ -385,4 +385,7 @@
     <string name="save_failed">Gagal menyimpan. Coba lagi.</string>
     <string name="finance_no_transactions">Belum ada transaksi.</string>
     <string name="home_no_top_products">Belum ada penjualan.</string>
+    <string name="transactions_title">Semua Transaksi</string>
+    <string name="transactions_income">Pemasukan</string>
+    <string name="transactions_expense">Pengeluaran</string>
 </resources>
