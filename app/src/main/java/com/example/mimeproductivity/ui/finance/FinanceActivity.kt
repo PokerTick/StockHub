@@ -2,11 +2,14 @@ package com.example.mimeproductivity.ui.finance
 
 import android.content.Intent
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.children
@@ -15,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.util.TransactionCsv
 import com.example.mimeproductivity.core.util.formatRupiahShort
 import com.example.mimeproductivity.databinding.ActivityFinanceBinding
 import com.example.mimeproductivity.model.DailySales
@@ -25,17 +29,26 @@ import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
+import java.io.IOException
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class FinanceActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFinanceBinding
     private val viewModel: FinanceViewModel by viewModels()
     private val adapter = TransactionAdapter()
     private var shownDays: List<DailySales> = emptyList()
+
+    // The system file picker lets the user choose where to save, so no storage permission is needed.
+    private val saveReport =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+            if (uri != null) writeReport(uri)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,7 +78,24 @@ class FinanceActivity : AppCompatActivity() {
             )
         }
         observeState()
-        // TODO: download, notifications.
+        binding.buttonDownload.setOnClickListener {
+            saveReport.launch(getString(R.string.finance_report_name, LocalDate.now().toString()))
+        }
+    }
+
+    private fun writeReport(uri: Uri) {
+        val csv = TransactionCsv.build(viewModel.transactions.value)
+        lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                try {
+                    contentResolver.openOutputStream(uri, "wt")?.use { it.write(csv.toByteArray()) } != null
+                } catch (e: IOException) {
+                    false
+                }
+            }
+            val message = if (saved) R.string.finance_report_saved else R.string.finance_report_failed
+            Toast.makeText(this@FinanceActivity, message, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun showTip(tip: SalesTip) {
@@ -171,6 +201,7 @@ class FinanceActivity : AppCompatActivity() {
                         binding.rowSummary.isVisible = it
                         binding.cardChart.isVisible = it
                         binding.cardTips.isVisible = it
+                        binding.buttonDownload.isVisible = it
                     }
                 }
                 launch {

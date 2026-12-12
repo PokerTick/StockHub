@@ -15,6 +15,7 @@ import com.example.mimeproductivity.model.UserProfile
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.common.showLegalDialog
 import com.example.mimeproductivity.ui.login.LoginActivity
 import com.example.mimeproductivity.ui.paywall.PaywallSheet
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -45,7 +46,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.actionPrivacy.show(
             R.drawable.ic_lock, R.drawable.bg_tile_secondary, R.color.secondary,
             R.string.privacy_link, R.string.profile_privacy_subtitle,
-        ) { showPrivacy() }
+        ) { showLegalDialog(R.string.privacy_link, R.string.profile_privacy_text) }
         binding.buttonLogout.setOnClickListener { confirmLogout() }
         // Listen to taps only: a listener on every check change would also fire when state is restored.
         binding.switchStaff.setOnClickListener { viewModel.previewAsStaff(binding.switchStaff.isChecked) }
@@ -73,14 +74,6 @@ class ProfileActivity : AppCompatActivity() {
             PaywallSheet.newInstance(limitReached = false)
                 .show(supportFragmentManager, PaywallSheet.TAG)
         }
-    }
-
-    private fun showPrivacy() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.privacy_link)
-            .setMessage(R.string.profile_privacy_text)
-            .setPositiveButton(R.string.profile_privacy_close, null)
-            .show()
     }
 
     private fun confirmLogout() {

@@ -28,12 +28,12 @@ class AddTransactionViewModel(private val state: SavedStateHandle) : ViewModel()
     }
 
     // The picker gives a UTC-midnight day; keep that day and stamp it with the current local time.
-    fun save(title: String, amount: Long, method: String, category: String) {
+    fun save(title: String, amount: Long, method: String, category: String, note: String) {
         val day = Instant.ofEpochMilli(date.value).atZone(ZoneOffset.UTC).toLocalDate()
         val dateTime = LocalDateTime.of(day, LocalTime.now())
         val income = isIncome.value
         saving.run {
-            Repositories.finance.add(title.trim(), dateTime, amount, method, income, category)
+            Repositories.finance.add(title.trim(), dateTime, amount, method, income, category, note.trim())
         }
     }
 

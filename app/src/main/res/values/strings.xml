@@ -427,4 +427,11 @@
         <item>@string/onboarding_type_service</item>
         <item>@string/onboarding_type_other</item>
     </string-array>
+    <string name="feature_unavailable">Fitur ini belum tersedia.</string>
+    <string name="register_read_terms">Baca Syarat &amp; Ketentuan</string>
+    <string name="register_read_privacy">Baca Kebijakan Privasi</string>
+    <string name="terms_text">Konten contoh. Kamu bertanggung jawab atas data usaha yang kamu masukkan dan menjaga kerahasiaan kata sandimu. Teks Syarat &amp; Ketentuan resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
+    <string name="finance_report_name">laporan-keuangan-%1$s.csv</string>
+    <string name="finance_report_saved">Laporan tersimpan.</string>
+    <string name="finance_report_failed">Gagal menyimpan laporan. Coba lagi.</string>
 </resources>

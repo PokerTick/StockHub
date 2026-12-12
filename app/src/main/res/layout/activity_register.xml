@@ -203,6 +203,22 @@
                 android:text="@string/terms_full"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_read_terms"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/register_read_terms" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_read_privacy"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/register_read_privacy" />
+
             <TextView
                 android:id="@+id/text_terms_error"
                 android:layout_width="match_parent"

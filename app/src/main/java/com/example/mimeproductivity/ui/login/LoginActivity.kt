@@ -10,6 +10,7 @@ import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityLoginBinding
 import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.home.HomeActivity
@@ -36,6 +37,8 @@ class LoginActivity : AppCompatActivity() {
         binding.layoutPassword.clearErrorWhenTyping()
         binding.buttonLogin.setOnClickListener { login() }
         // TODO: login, forgot password, Google sign-in (needs backend).
+        binding.buttonForgot.markUnavailable()
+        binding.buttonGoogle.markUnavailable()
     }
 
     private fun login() {

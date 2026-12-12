@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.finance
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -36,6 +37,8 @@ class TransactionAdapter : ListAdapter<Transaction, TransactionAdapter.Holder>(D
             textAmount.text = formatRupiah(transaction.signedAmount, showPlus = true)
             textAmount.setTextColor(color)
             textMethod.text = transaction.method
+            textNote.text = transaction.note
+            textNote.isVisible = transaction.note.isNotEmpty()
             iconType.setImageResource(
                 when (transaction.type) {
                     TransactionType.SALE -> R.drawable.ic_bag

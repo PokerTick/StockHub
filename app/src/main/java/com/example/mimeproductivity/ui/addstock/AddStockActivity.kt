@@ -24,6 +24,7 @@ import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.expiryPicker
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showExpiry
@@ -47,6 +48,9 @@ class AddStockActivity : AppCompatActivity() {
         if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackQuantityColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
+        // TODO: barcode scan and product photo.
+        binding.buttonScan.markUnavailable()
+        binding.areaPhoto.markUnavailable()
         binding.buttonMinus.setOnClickListener { viewModel.changeQuantity(-1) }
         binding.buttonPlus.setOnClickListener { viewModel.changeQuantity(1) }
         binding.inputCost.doAfterTextChanged { updatePrices() }

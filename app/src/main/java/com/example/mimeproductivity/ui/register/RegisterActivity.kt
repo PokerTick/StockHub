@@ -14,8 +14,10 @@ import com.example.mimeproductivity.core.util.AuthValidator
 import com.example.mimeproductivity.databinding.ActivityRegisterBinding
 import com.example.mimeproductivity.ui.common.clearErrorWhenTyping
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
+import com.example.mimeproductivity.ui.common.showLegalDialog
 import com.example.mimeproductivity.ui.onboarding.OnboardingActivity
 
 class RegisterActivity : AppCompatActivity() {
@@ -38,7 +40,14 @@ class RegisterActivity : AppCompatActivity() {
         listOf(binding.layoutName, binding.layoutPhone, binding.layoutPassword)
             .forEach { it.clearErrorWhenTyping() }
         binding.buttonRegister.setOnClickListener { register() }
-        // TODO: registration, Google sign-in, country picker, terms and privacy pages.
+        binding.buttonReadTerms.setOnClickListener {
+            showLegalDialog(R.string.terms_link, R.string.terms_text)
+        }
+        binding.buttonReadPrivacy.setOnClickListener {
+            showLegalDialog(R.string.privacy_link, R.string.profile_privacy_text)
+        }
+        binding.buttonGoogle.markUnavailable()
+        // TODO: registration, Google sign-in, country picker, official terms and privacy text.
     }
 
     private fun register() {

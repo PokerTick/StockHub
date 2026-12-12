@@ -25,12 +25,14 @@ import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.addstock.AddStockActivity
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showUnavailable
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
@@ -55,6 +57,8 @@ class StockActivity : AppCompatActivity() {
         binding.buttonBack.setOnClickListener { finish() }
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.buttonSort.setOnClickListener(::showSortMenu)
+        binding.buttonScan.markUnavailable()
+        binding.layoutSearch.setEndIconOnClickListener { it.showUnavailable() }
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
         binding.chipsCategory.setOnCheckedStateChangeListener { _, checkedIds ->

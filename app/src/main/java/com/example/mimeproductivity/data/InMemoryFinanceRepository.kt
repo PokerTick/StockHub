@@ -23,9 +23,10 @@ class InMemoryFinanceRepository : FinanceRepository, Loadable by InMemoryLoadabl
         method: String,
         income: Boolean,
         category: String,
+        note: String,
     ) {
         val type = if (income) TransactionType.SALE else TransactionType.PURCHASE
-        val item = Transaction("t${System.currentTimeMillis()}", title, dateTime, amount, method, type, category)
+        val item = Transaction("t${System.currentTimeMillis()}", title, dateTime, amount, method, type, category, note)
         _transactions.update { all -> (all + item).sortedByDescending { it.dateTime } }
     }
 }

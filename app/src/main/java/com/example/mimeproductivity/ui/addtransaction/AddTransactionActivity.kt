@@ -153,6 +153,7 @@ class AddTransactionActivity : AppCompatActivity() {
                 amount = binding.inputAmount.text.toString().toLong(),
                 method = binding.inputMethod.text.toString(),
                 category = binding.inputCategory.text.toString(),
+                note = binding.inputNote.text.toString(),
             )
         }
     }

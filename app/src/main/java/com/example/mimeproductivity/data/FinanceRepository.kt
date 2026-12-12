@@ -16,5 +16,6 @@ interface FinanceRepository : Loadable {
         method: String,
         income: Boolean,
         category: String,
+        note: String,
     )
 }

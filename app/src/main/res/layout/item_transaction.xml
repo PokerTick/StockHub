@@ -13,6 +13,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/space_md">
 
             <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow_columns"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:constraint_referenced_ids="column_info,column_amount"
@@ -34,6 +35,8 @@
                 <TextView android:id="@+id/text_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Title" tools:text="+Rp 45.000" />
                 <TextView android:id="@+id/text_method" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.StockHub.Tag" android:textColor="?attr/colorOnSurfaceVariant" tools:text="QRIS StockHub" />
             </LinearLayout>
+
+            <TextView android:id="@+id/text_note" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:maxLines="2" android:ellipsize="end" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/flow_columns" tools:text="Pesanan untuk acara" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

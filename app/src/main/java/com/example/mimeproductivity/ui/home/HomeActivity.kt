@@ -17,7 +17,9 @@ import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.ui.addtransaction.AddTransactionActivity
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
@@ -53,7 +55,14 @@ class HomeActivity : AppCompatActivity() {
         }
         binding.buttonToggleBalance.setOnClickListener { viewModel.toggleBalance() }
         observeBalance()
-        // TODO: remaining buttons and navigation to other screens.
+        binding.setup.shortcutPos.setOnClickListener {
+            startActivity(Intent(this, AddTransactionActivity::class.java))
+        }
+        // TODO: withdraw, order check, catalog, QR, share and the full product ranking.
+        listOf(
+            binding.balance.buttonWithdraw, binding.status.buttonCheck, binding.promo.buttonCatalog,
+            binding.promo.buttonQr, binding.promo.buttonShare, binding.products.buttonSeeAll,
+        ).forEach { it.markUnavailable() }
     }
 
     private fun showGuideProgress(progress: GuideProgress) = with(binding.setup) {
