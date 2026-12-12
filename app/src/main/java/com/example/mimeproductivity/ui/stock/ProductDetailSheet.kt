@@ -17,17 +17,15 @@ import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.BottomSheetProductDetailBinding
 import com.example.mimeproductivity.databinding.ViewBatchRowBinding
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.ui.common.expiryPicker
+import com.example.mimeproductivity.ui.common.onDatePicked
+import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import com.google.android.material.datepicker.CalendarConstraints
-import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
 class ProductDetailSheet : BottomSheetDialogFragment() {
@@ -61,7 +59,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
         binding.inputQuantity.doAfterTextChanged { binding.layoutQuantity.isErrorEnabled = false }
         binding.buttonRestock.setOnClickListener { save() }
         (childFragmentManager.findFragmentByTag(TAG_DATE) as? MaterialDatePicker<*>)
-            ?.let(::listenToPicker)
+            ?.onDatePicked(::setExpiry)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -117,25 +115,9 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
 
     private fun openDatePicker() {
         if (childFragmentManager.findFragmentByTag(TAG_DATE) != null) return
-        val picker = MaterialDatePicker.Builder.datePicker()
-            .setTitleText(R.string.detail_label_expiry)
-            .setSelection(
-                (expiry ?: LocalDate.now()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-            )
-            .setCalendarConstraints(
-                CalendarConstraints.Builder().setValidator(DateValidatorPointForward.now()).build()
-            )
-            .build()
-        listenToPicker(picker)
+        val picker = expiryPicker(expiry)
+        picker.onDatePicked(::setExpiry)
         picker.show(childFragmentManager, TAG_DATE)
-    }
-
-    private fun listenToPicker(picker: MaterialDatePicker<*>) {
-        picker.addOnPositiveButtonClickListener { selection ->
-            (selection as? Long)?.let {
-                setExpiry(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
-            }
-        }
     }
 
     private fun setExpiry(date: LocalDate?) {
@@ -143,16 +125,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
         showExpiry()
     }
 
-    private fun showExpiry() {
-        val date = expiry
-        binding.inputExpiry.setText(date?.let(::formatExpiryDate).orEmpty())
-        binding.layoutExpiry.setEndIconDrawable(
-            if (date == null) R.drawable.ic_calendar else R.drawable.ic_remove
-        )
-        binding.layoutExpiry.endIconContentDescription = getString(
-            if (date == null) R.string.detail_pick_expiry else R.string.detail_clear_expiry
-        )
-    }
+    private fun showExpiry() = binding.layoutExpiry.showExpiry(binding.inputExpiry, expiry)
 
     private fun save() {
         val quantity = binding.inputQuantity.text.toString().toIntOrNull() ?: 0
@@ -160,9 +133,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             binding.layoutQuantity.error = getString(R.string.detail_error_quantity)
             return
         }
-        val code = binding.inputCode.text.toString().trim().ifEmpty {
-            "R-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
-        }
+        val code = binding.inputCode.text.toString()
         viewModel.restock(productId, quantity, expiry, code)
     }
 

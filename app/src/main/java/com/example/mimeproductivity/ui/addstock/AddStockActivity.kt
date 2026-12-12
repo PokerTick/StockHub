@@ -20,9 +20,14 @@ import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
+import com.example.mimeproductivity.ui.common.expiryPicker
+import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textfield.TextInputLayout
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 
 class AddStockActivity : AppCompatActivity() {
@@ -45,6 +50,13 @@ class AddStockActivity : AppCompatActivity() {
         binding.inputUnit.doAfterTextChanged { showMargin(viewModel.margin.value) }
         binding.inputName.doAfterTextChanged { binding.layoutName.isErrorEnabled = false }
         binding.buttonSave.setOnClickListener { save() }
+        binding.inputExpiry.setOnClickListener { openDatePicker() }
+        binding.layoutExpiry.setEndIconOnClickListener {
+            if (viewModel.expiry.value == null) openDatePicker() else viewModel.selectExpiry(null)
+        }
+        // A picker left open survives rotation without its listener; attach it again.
+        (supportFragmentManager.findFragmentByTag(TAG_DATE) as? MaterialDatePicker<*>)
+            ?.onDatePicked(viewModel::selectExpiry)
         observeState()
         viewModel.editing?.let { showEditing(it, fill = savedInstanceState == null) }
         // TODO: photo picker and barcode scan (need permission discussion).
@@ -55,6 +67,7 @@ class AddStockActivity : AppCompatActivity() {
         binding.textFormTitle.setText(R.string.edit_title)
         binding.buttonSave.setText(R.string.edit_save)
         binding.boxQuantity.isVisible = false
+        binding.boxBatch.isVisible = false
         binding.spaceColumns.isVisible = false
         if (!fill) return
         binding.inputName.setText(product.name)
@@ -64,6 +77,7 @@ class AddStockActivity : AppCompatActivity() {
         binding.inputMinimum.setText(product.minStock.toString())
         binding.inputCost.setText(product.cost.toString())
         binding.inputPrice.setText(product.price.toString())
+        binding.inputSupplier.setText(product.supplier, false)
     }
 
     // The view system restores typed text after onCreate, so recalculate here.
@@ -72,7 +86,15 @@ class AddStockActivity : AppCompatActivity() {
         // Restoring the selected text also filters the list; rebuild it with every option.
         binding.inputCategory.setSimpleItems(R.array.add_categories)
         binding.inputUnit.setSimpleItems(R.array.add_units)
+        binding.inputSupplier.setSimpleItems(viewModel.suppliers.toTypedArray())
         updatePrices()
+    }
+
+    private fun openDatePicker() {
+        if (supportFragmentManager.findFragmentByTag(TAG_DATE) != null) return
+        val picker = expiryPicker(viewModel.expiry.value?.let(LocalDate::ofEpochDay))
+        picker.onDatePicked(viewModel::selectExpiry)
+        picker.show(supportFragmentManager, TAG_DATE)
     }
 
     private fun updatePrices() {
@@ -112,6 +134,19 @@ class AddStockActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.margin.collect(::showMargin) }
+                launch {
+                    viewModel.expiry.collect {
+                        binding.layoutExpiry.showExpiry(
+                            binding.inputExpiry, it?.let(LocalDate::ofEpochDay)
+                        )
+                    }
+                }
+                // Without incoming stock there is no batch to date or label.
+                launch {
+                    viewModel.quantity.collect {
+                        binding.boxBatch.isVisible = viewModel.editing == null && it > 0
+                    }
+                }
                 launch { viewModel.isOwner.collect { binding.boxMargin.isVisible = it } }
             }
         }
@@ -163,6 +198,8 @@ class AddStockActivity : AppCompatActivity() {
                 minStock = binding.inputMinimum.text.toString().toIntOrNull(),
                 cost = binding.inputCost.text.toString().toLong(),
                 price = binding.inputPrice.text.toString().toLong(),
+                supplier = binding.inputSupplier.text.toString(),
+                code = binding.inputCode.text.toString(),
             )
         }
     }
@@ -176,6 +213,7 @@ class AddStockActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_PRODUCT_ID = "productId"
+        private const val TAG_DATE = "expiryPicker"
 
         fun editIntent(context: Context, productId: String) =
             Intent(context, AddStockActivity::class.java).putExtra(EXTRA_PRODUCT_ID, productId)

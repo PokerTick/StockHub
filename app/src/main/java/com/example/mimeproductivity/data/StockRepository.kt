@@ -19,6 +19,9 @@ interface StockRepository : Loadable {
         minStock: Int,
         cost: Long,
         price: Long,
+        supplier: String,
+        expiry: LocalDate?,
+        code: String,
     )
 
     suspend fun updateProduct(product: Product)

@@ -11,6 +11,7 @@ data class Transaction(
     val amount: Long,
     val method: String,
     val type: TransactionType,
+    val category: String = "",
 ) {
     val isIncome get() = type != TransactionType.PURCHASE
     val signedAmount get() = if (isIncome) amount else -amount

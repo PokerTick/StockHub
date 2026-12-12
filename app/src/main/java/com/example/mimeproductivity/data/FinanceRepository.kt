@@ -9,5 +9,12 @@ interface FinanceRepository : Loadable {
     val transactions: StateFlow<List<Transaction>>
     val topProducts: StateFlow<List<TopProduct>>
 
-    suspend fun add(title: String, dateTime: LocalDateTime, amount: Long, method: String, income: Boolean)
+    suspend fun add(
+        title: String,
+        dateTime: LocalDateTime,
+        amount: Long,
+        method: String,
+        income: Boolean,
+        category: String,
+    )
 }

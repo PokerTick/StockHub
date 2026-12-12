@@ -8,6 +8,7 @@ import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
+import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -18,6 +19,17 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     // Set when the form edits an existing product instead of adding one.
     val editing: Product? = state.get<String>(AddStockActivity.EXTRA_PRODUCT_ID)?.let { id ->
         Repositories.stock.products.value.find { it.id == id }
+    }
+
+    // Kept here so a chosen date survives rotation.
+    val expiry = state.getStateFlow<Long?>(KEY_EXPIRY, null)
+
+    val suppliers: List<String>
+        get() = Repositories.stock.products.value.map { it.supplier }
+            .filter { it.isNotBlank() }.distinct().sorted()
+
+    fun selectExpiry(date: LocalDate?) {
+        state[KEY_EXPIRY] = date?.toEpochDay()
     }
 
     val saving = SaveAction(viewModelScope)
@@ -41,12 +53,15 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         minStock: Int?,
         cost: Long,
         price: Long,
+        supplier: String,
+        code: String,
     ) = saving.run {
         val old = editing
         if (old == null) {
             Repositories.stock.addProduct(
                 name.trim(), label, category, unit, quantity.value,
-                minStock ?: DEFAULT_MIN_STOCK, cost, price,
+                minStock ?: DEFAULT_MIN_STOCK, cost, price, supplier.trim(),
+                expiry.value?.let(LocalDate::ofEpochDay), code,
             )
         } else {
             // Keep the richer label and second category unless the owner picked another one.
@@ -61,6 +76,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     minStock = minStock ?: old.minStock,
                     cost = cost,
                     price = price,
+                    supplier = supplier.trim(),
                 )
             )
         }
@@ -69,6 +85,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     private companion object {
         const val DEFAULT_MIN_STOCK = 5
         const val KEY_QUANTITY = "quantity"
+        const val KEY_EXPIRY = "expiry"
         const val DEFAULT_QUANTITY = 10
         const val MAX_QUANTITY = 999_999
     }

@@ -403,4 +403,7 @@
     <string name="transactions_title">Semua Transaksi</string>
     <string name="transactions_income">Pemasukan</string>
     <string name="transactions_expense">Pengeluaran</string>
+    <string name="add_label_supplier">SUPPLIER (OPSIONAL)</string>
+    <string name="add_supplier_hint">Pilih atau ketik nama supplier</string>
+    <string name="transaction_time_category">%1$s • %2$s</string>
 </resources>

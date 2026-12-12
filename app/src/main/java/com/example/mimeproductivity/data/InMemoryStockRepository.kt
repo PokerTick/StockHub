@@ -4,6 +4,7 @@ import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,15 +27,18 @@ class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() 
         minStock: Int,
         cost: Long,
         price: Long,
+        supplier: String,
+        expiry: LocalDate?,
+        code: String,
     ) {
         val id = "p${System.currentTimeMillis()}"
         _products.update {
             it + Product(
                 id, name, label, setOf(category), unit, price, cost,
-                stock = 0, stockUnit = unit.lowercase(), minStock = minStock, supplier = "",
+                stock = 0, stockUnit = unit.lowercase(), minStock = minStock, supplier = supplier,
             )
         }
-        if (quantity > 0) restock(id, quantity, expiry = null, code = "")
+        if (quantity > 0) restock(id, quantity, expiry, code)
     }
 
     override suspend fun updateProduct(product: Product) {
@@ -48,7 +52,10 @@ class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() 
 
     override suspend fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) {
         _batches.update { all ->
-            all + ProductBatch("b${System.nanoTime()}", productId, code, quantity, expiry)
+            val batchCode = code.trim().ifEmpty {
+                "R-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE)
+            }
+            all + ProductBatch("b${System.nanoTime()}", productId, batchCode, quantity, expiry)
         }
     }
 }
