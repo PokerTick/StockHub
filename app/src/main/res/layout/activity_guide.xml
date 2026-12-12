@@ -66,6 +66,8 @@
                     <Button android:id="@+id/button_see_all" style="@style/Widget.StockHub.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guide_see_all" app:icon="@drawable/ic_chevron_next" app:iconGravity="textEnd" app:iconPadding="@dimen/space_xs" />
                 </LinearLayout>
 
+                <TextView android:id="@+id/text_recommended" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnSurfaceVariant" android:visibility="gone" />
+
                 <androidx.recyclerview.widget.RecyclerView android:id="@+id/list_modules" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:clipChildren="false" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" tools:itemCount="3" tools:listitem="@layout/item_guide_module" />
                 <TextView android:id="@+id/text_no_modules" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_info" android:padding="@dimen/space_lg" android:gravity="center" android:text="@string/guide_no_modules" android:textAppearance="@style/TextAppearance.StockHub.Body" android:textColor="?attr/colorOnSurfaceVariant" android:visibility="gone" />
 

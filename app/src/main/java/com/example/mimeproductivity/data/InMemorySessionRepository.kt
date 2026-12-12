@@ -21,10 +21,25 @@ class InMemorySessionRepository : SessionRepository {
 
     override suspend fun register(name: String, phone: String, password: String) = Unit
 
-    override suspend fun updateProfile(ownerName: String, businessName: String, businessType: String) {
+    override suspend fun updateProfile(
+        ownerName: String,
+        businessName: String,
+        businessType: String,
+        hasBusiness: Boolean?,
+    ) {
         _profile.update {
-            it.copy(ownerName = ownerName, businessName = businessName, businessType = businessType)
+            it.copy(
+                ownerName = ownerName,
+                businessName = businessName,
+                businessType = businessType,
+                hasBusiness = hasBusiness,
+            )
         }
+    }
+
+    // TODO: send PATCH /profile/onboarding and keep the answers in DataStore.
+    override suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String) {
+        _profile.update { it.copy(hasBusiness = hasBusiness, businessType = businessType) }
     }
 
     override fun setRole(role: Role) {

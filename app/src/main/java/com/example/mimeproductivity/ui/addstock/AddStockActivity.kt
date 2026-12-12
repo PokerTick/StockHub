@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.children
@@ -29,6 +31,7 @@ import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showExpiry
+import com.example.mimeproductivity.ui.common.showPhoto
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textfield.TextInputLayout
@@ -38,6 +41,11 @@ import kotlinx.coroutines.launch
 class AddStockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddStockBinding
     private val viewModel: AddStockViewModel by viewModels()
+
+    // The system photo picker shares only the chosen picture, so no storage permission is needed.
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) {
+        if (it != null) viewModel.selectPhoto(it.toString())
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,9 +57,11 @@ class AddStockActivity : AppCompatActivity() {
         if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackFieldColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
-        // TODO: barcode scan and product photo.
+        // TODO: barcode scan and camera capture.
         binding.buttonScan.markUnavailable()
-        binding.areaPhoto.markUnavailable()
+        binding.areaPhoto.setOnClickListener {
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
         binding.buttonMinus.setOnClickListener { viewModel.changeQuantity(-1) }
         binding.buttonPlus.setOnClickListener { viewModel.changeQuantity(1) }
         binding.inputCost.doAfterTextChanged { updatePrices() }
@@ -67,8 +77,12 @@ class AddStockActivity : AppCompatActivity() {
         (supportFragmentManager.findFragmentByTag(TAG_DATE) as? MaterialDatePicker<*>)
             ?.onDatePicked(viewModel::selectExpiry)
         observeState()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.photo.collect { binding.imagePreview.showPhoto(it) }
+            }
+        }
         viewModel.editing?.let { showEditing(it, fill = savedInstanceState == null) }
-        // TODO: photo picker and barcode scan (need permission discussion).
     }
 
     // Stock is changed through restock batches, so the quantity stepper is hidden here.

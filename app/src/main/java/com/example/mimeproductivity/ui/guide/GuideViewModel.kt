@@ -7,9 +7,11 @@ import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.model.GuideModule
 import com.example.mimeproductivity.model.GuideProgress
+import com.example.mimeproductivity.model.recommendedFor
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class GuideViewModel(private val state: SavedStateHandle) : ViewModel() {
@@ -18,8 +20,12 @@ class GuideViewModel(private val state: SavedStateHandle) : ViewModel() {
     private val expanded = state.getStateFlow(KEY_EXPANDED, false)
 
     // A category filter always shows every match; the popular limit applies to the full list only.
+    val stage: Flow<Boolean?> = Repositories.session.profile.map { it.hasBusiness }
+    private val ordered = combine(Repositories.guide.modules, stage) { all, running ->
+        all.recommendedFor(running)
+    }
     val modules: Flow<List<GuideModule>> =
-        combine(Repositories.guide.modules, category, expanded) { all, selected, showAll ->
+        combine(ordered, category, expanded) { all, selected, showAll ->
             when {
                 selected != null -> all.filter { it.category == selected }
                 showAll -> all

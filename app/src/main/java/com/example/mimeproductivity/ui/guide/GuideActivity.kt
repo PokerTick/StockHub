@@ -59,6 +59,16 @@ class GuideActivity : AppCompatActivity() {
                         )
                     }
                 }
+                launch {
+                    viewModel.stage.collect { running ->
+                        binding.textRecommended.isVisible = running != null
+                        if (running != null) {
+                            binding.textRecommended.setText(
+                                if (running) R.string.guide_order_running else R.string.guide_order_new
+                            )
+                        }
+                    }
+                }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.category.collect(::showCategories)
             }

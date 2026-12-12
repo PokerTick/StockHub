@@ -21,6 +21,13 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         Repositories.stock.products.value.find { it.id == id }
     }
 
+    // Starts with the saved photo when editing; a new pick replaces it.
+    val photo = state.getStateFlow<String?>(KEY_PHOTO, editing?.photoUri)
+
+    fun selectPhoto(uri: String) {
+        state[KEY_PHOTO] = uri
+    }
+
     // Kept here so a chosen date survives rotation.
     val expiry = state.getStateFlow<Long?>(KEY_EXPIRY, null)
 
@@ -61,7 +68,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
             Repositories.stock.addProduct(
                 name.trim(), label, category, unit, quantity.value,
                 minStock ?: DEFAULT_MIN_STOCK, cost, price, supplier.trim(),
-                expiry.value?.let(LocalDate::ofEpochDay), code,
+                expiry.value?.let(LocalDate::ofEpochDay), code, photo.value,
             )
         } else {
             // Keep the richer label and second category unless the owner picked another one.
@@ -77,6 +84,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     cost = cost,
                     price = price,
                     supplier = supplier.trim(),
+                    photoUri = photo.value,
                 )
             )
         }
@@ -86,6 +94,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         const val DEFAULT_MIN_STOCK = 5
         const val KEY_QUANTITY = "quantity"
         const val KEY_EXPIRY = "expiry"
+        const val KEY_PHOTO = "photo"
         const val DEFAULT_QUANTITY = 10
         const val MAX_QUANTITY = 999_999
     }

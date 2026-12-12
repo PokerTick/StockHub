@@ -30,12 +30,14 @@ class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() 
         supplier: String,
         expiry: LocalDate?,
         code: String,
+        photoUri: String?,
     ) {
         val id = "p${System.currentTimeMillis()}"
         _products.update {
             it + Product(
                 id, name, label, setOf(category), unit, price, cost,
                 stock = 0, stockUnit = unit.lowercase(), minStock = minStock, supplier = supplier,
+                photoUri = photoUri,
             )
         }
         if (quantity > 0) restock(id, quantity, expiry, code)

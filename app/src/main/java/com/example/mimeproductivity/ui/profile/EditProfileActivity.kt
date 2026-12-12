@@ -41,6 +41,8 @@ class EditProfileActivity : AppCompatActivity() {
             binding.inputName.setText(profile.ownerName)
             binding.inputBusiness.setText(profile.businessName)
             binding.inputType.setText(profile.businessType, false)
+            val stages = resources.getStringArray(R.array.business_stages)
+            profile.hasBusiness?.let { binding.inputStage.setText(stages[if (it) 0 else 1], false) }
         }
         binding.layoutName.clearErrorWhenTyping()
         binding.layoutBusiness.clearErrorWhenTyping()
@@ -57,6 +59,7 @@ class EditProfileActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         binding.inputType.setSimpleItems(R.array.business_types)
+        binding.inputStage.setSimpleItems(R.array.business_stages)
     }
 
     private fun save() {
@@ -69,8 +72,19 @@ class EditProfileActivity : AppCompatActivity() {
         )
         if (!nameOk || !businessOk) return
         viewModel.save(
-            binding.inputName.text.toString(), business, binding.inputType.text.toString()
+            binding.inputName.text.toString(), business, binding.inputType.text.toString(),
+            selectedStage(),
         )
+    }
+
+    // The stages are listed as running first, then new.
+    private fun selectedStage(): Boolean? {
+        val stages = resources.getStringArray(R.array.business_stages)
+        return when (stages.indexOf(binding.inputStage.text.toString())) {
+            0 -> true
+            1 -> false
+            else -> null
+        }
     }
 
     private fun showSaveState(state: SaveState) {

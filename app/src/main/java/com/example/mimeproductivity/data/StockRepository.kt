@@ -22,6 +22,7 @@ interface StockRepository : Loadable {
         supplier: String,
         expiry: LocalDate?,
         code: String,
+        photoUri: String?,
     )
 
     suspend fun updateProduct(product: Product)

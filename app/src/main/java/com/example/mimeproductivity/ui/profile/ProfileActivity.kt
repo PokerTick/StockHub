@@ -34,7 +34,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.header.textSubtitle.setText(R.string.profile_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
 
-        // TODO: also hide the upgrade row for Premium businesses once the tier comes from the API.
+        // TODO: fill isPremium from the API once the plan is known.
         binding.actionEdit.show(
             R.drawable.ic_person, R.drawable.bg_tile_primary, R.color.primary,
             R.string.edit_profile_title, R.string.edit_profile_subtitle,
@@ -66,7 +66,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.textPhone.text = profile.phone
         binding.switchStaff.isChecked = !owner
         // Only the owner can change the plan (PRD Feature J).
-        binding.actionPremium.root.isVisible = owner
+        binding.actionPremium.root.isVisible = owner && !profile.isPremium
     }
 
     private fun showPaywall() {

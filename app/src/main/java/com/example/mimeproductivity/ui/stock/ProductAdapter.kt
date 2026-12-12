@@ -14,6 +14,8 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ItemProductBinding
 import com.example.mimeproductivity.model.StockStatus
+import com.example.mimeproductivity.ui.common.showPhoto
+import com.example.mimeproductivity.ui.common.showPhotoPlaceholder
 
 class ProductAdapter(
     private val onOpen: (StockItem) -> Unit,
@@ -53,6 +55,9 @@ class ProductAdapter(
             textLow.isVisible = low
             textLow.setText(if (out) R.string.stock_out_tag else R.string.stock_low_tag)
             // Fading the picture marks an empty shelf without lowering the text contrast.
+            if (!imageProduct.showPhoto(product.photoUri)) {
+                imageProduct.showPhotoPlaceholder(R.drawable.ic_stock)
+            }
             imageProduct.alpha = if (out) OUT_IMAGE_ALPHA else 1f
             textPrice.text = formatRupiah(product.price)
             textCost.text = context.getString(R.string.stock_cost, formatRupiah(product.cost))

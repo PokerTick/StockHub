@@ -10,7 +10,7 @@ class EditProfileViewModel : ViewModel() {
     val current: UserProfile = Repositories.session.profile.value
     val saving = SaveAction(viewModelScope)
 
-    fun save(ownerName: String, businessName: String, businessType: String) = saving.run {
-        Repositories.session.updateProfile(ownerName.trim(), businessName.trim(), businessType)
+    fun save(ownerName: String, businessName: String, businessType: String, hasBusiness: Boolean?) = saving.run {
+        Repositories.session.updateProfile(ownerName.trim(), businessName.trim(), businessType, hasBusiness)
     }
 }

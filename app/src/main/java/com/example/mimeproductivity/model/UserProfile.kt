@@ -9,4 +9,7 @@ data class UserProfile(
     val businessType: String,
     val phone: String,
     val role: Role,
+    // Null until the owner answers, in onboarding or in the profile form.
+    val hasBusiness: Boolean? = null,
+    val isPremium: Boolean = false,
 )

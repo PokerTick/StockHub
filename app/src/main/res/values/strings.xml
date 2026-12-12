@@ -128,8 +128,8 @@
     <string name="add_title">Tambah Stok Baru</string>
     <string name="add_scan">Scan Barcode</string>
     <string name="add_section_photo">FOTO PRODUK</string>
-    <string name="add_photo_title">Ambil foto atau pilih dari galeri</string>
-    <string name="add_photo_hint">Format JPG, PNG (maks. 5MB)</string>
+    <string name="add_photo_title">Pilih foto dari galeri</string>
+    <string name="add_photo_hint">Format JPG atau PNG</string>
     <string name="add_section_data">DATA PRODUK</string>
     <string name="add_label_name">NAMA PRODUK</string>
     <string name="add_name_hint">Contoh: Minyak Goreng 1L</string>
@@ -434,4 +434,11 @@
     <string name="finance_report_name">laporan-keuangan-%1$s.csv</string>
     <string name="finance_report_saved">Laporan tersimpan.</string>
     <string name="finance_report_failed">Gagal menyimpan laporan. Coba lagi.</string>
+    <string name="stock_voice_prompt">Sebutkan nama produk</string>
+    <string name="guide_order_running">Diurutkan untuk usaha yang sudah berjalan.</string>
+    <string name="guide_order_new">Diurutkan untuk usaha yang baru mau mulai.</string>
+    <string-array name="business_stages">
+        <item>@string/onboarding_stage_running</item>
+        <item>@string/onboarding_stage_new</item>
+    </string-array>
 </resources>

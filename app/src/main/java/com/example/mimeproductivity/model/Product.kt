@@ -16,6 +16,7 @@ data class Product(
     val stockUnit: String,
     val minStock: Int,
     val supplier: String,
+    val photoUri: String? = null,
 ) {
     val isLowStock get() = stock <= minStock
 

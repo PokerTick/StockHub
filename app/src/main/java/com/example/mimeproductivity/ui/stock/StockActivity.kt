@@ -1,7 +1,10 @@
 package com.example.mimeproductivity.ui.stock
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
@@ -10,6 +13,7 @@ import android.view.View
 import android.widget.PopupMenu
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
@@ -44,6 +48,25 @@ class StockActivity : AppCompatActivity() {
         onMore = ::showProductMenu,
     )
 
+    // The phone's speech app records and returns text, so no microphone permission is needed.
+    private val voiceSearch =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            spoken?.firstOrNull()?.let { binding.inputSearch.setText(it) }
+        }
+
+    private fun startVoiceSearch() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "id-ID")
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.stock_voice_prompt))
+        try {
+            voiceSearch.launch(intent)
+        } catch (e: ActivityNotFoundException) {
+            binding.inputSearch.showUnavailable()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightEdgeToEdge()
@@ -58,7 +81,7 @@ class StockActivity : AppCompatActivity() {
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.buttonSort.setOnClickListener(::showSortMenu)
         binding.buttonScan.markUnavailable()
-        binding.layoutSearch.setEndIconOnClickListener { it.showUnavailable() }
+        binding.layoutSearch.setEndIconOnClickListener { startVoiceSearch() }
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
         binding.chipsCategory.setOnCheckedStateChangeListener { _, checkedIds ->

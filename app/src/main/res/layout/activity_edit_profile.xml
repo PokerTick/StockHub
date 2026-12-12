@@ -117,6 +117,36 @@
                     android:maxLines="1"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:labelFor="@+id/input_stage"
+                android:text="@string/onboarding_section_stage"
+                android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layout_stage"
+                style="@style/Widget.StockHub.TextInput.Dropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                app:endIconDrawable="@drawable/ic_chevron_down"
+                app:endIconTint="@color/hint">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/input_stage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/input_height"
+                    android:paddingTop="@dimen/space_md"
+                    android:paddingBottom="@dimen/space_md"
+                    android:textSize="@dimen/text_input"
+                    android:importantForAutofill="no"
+                    android:maxLength="50"
+                    android:maxLines="1"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton

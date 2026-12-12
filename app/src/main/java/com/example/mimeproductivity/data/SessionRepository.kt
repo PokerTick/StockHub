@@ -14,7 +14,14 @@ interface SessionRepository {
     suspend fun register(name: String, phone: String, password: String)
 
     // The phone number is the login identity, so it is not editable here.
-    suspend fun updateProfile(ownerName: String, businessName: String, businessType: String)
+    suspend fun updateProfile(
+        ownerName: String,
+        businessName: String,
+        businessType: String,
+        hasBusiness: Boolean?,
+    )
+
+    suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String)
 
     // Demo only: lets the owner preview what a staff account sees.
     fun setRole(role: Role)
