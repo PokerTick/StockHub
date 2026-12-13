@@ -464,4 +464,9 @@
     <string name="forecast_not_enough">Catat penjualan minimal 4 minggu agar perkiraan stok muncul.</string>
     <string name="forecast_no_sales">Belum ada penjualan 8 minggu terakhir, jadi belum bisa diperkirakan.</string>
     <string name="forecast_sold_out">Stok sudah habis.</string>
+    <string name="delete_account_title">Hapus Akun &amp; Data</string>
+    <string name="delete_account_subtitle">Ajukan penghapusan sesuai UU PDP</string>
+    <string name="delete_account_message">Akun, produk, dan catatan keuangan usahamu akan diajukan untuk dihapus. Kamu akan keluar dari aplikasi.</string>
+    <string name="delete_account_confirm">Ajukan Penghapusan</string>
+    <string name="delete_account_sent">Permintaan dicatat (demo). Belum ada server yang menghapus data.</string>
 </resources>

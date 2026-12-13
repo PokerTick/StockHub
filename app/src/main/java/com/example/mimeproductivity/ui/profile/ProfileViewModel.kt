@@ -1,6 +1,8 @@
 package com.example.mimeproductivity.ui.profile
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.mimeproductivity.core.state.SaveAction
 import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
@@ -10,12 +12,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 
 class ProfileViewModel : ViewModel() {
+    val deleting = SaveAction(viewModelScope)
     val profile: StateFlow<UserProfile> = Repositories.session.profile
 
     // Null on Premium, which has no limit to show.
     val usage = combine(Repositories.finance.transactions, profile) { all, user ->
         if (user.isPremium) null else DailyUsage.of(all, user.dailyLimit, LocalDate.now())
     }
+
+    fun requestDeletion() = deleting.run { Repositories.session.requestDeletion() }
 
     fun limitForDemo(enabled: Boolean) = Repositories.session.setDemoLimit(enabled)
 

@@ -189,6 +189,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm" />
 
+            <include
+                android:id="@+id/action_delete"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm" />
+
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_staff"
                 android:layout_width="match_parent"

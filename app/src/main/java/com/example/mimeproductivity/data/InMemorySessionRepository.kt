@@ -43,6 +43,9 @@ class InMemorySessionRepository : SessionRepository {
         _profile.update { it.copy(hasBusiness = hasBusiness, businessType = businessType) }
     }
 
+    // TODO: call the account deletion endpoint; nothing is stored on a server yet.
+    override suspend fun requestDeletion() = Unit
+
     override fun setRole(role: Role) {
         _profile.update { it.copy(role = role) }
     }

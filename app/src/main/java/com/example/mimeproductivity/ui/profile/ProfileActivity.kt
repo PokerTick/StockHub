@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.profile
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -9,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.ActivityProfileBinding
 import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
@@ -17,6 +19,7 @@ import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.common.showLegalDialog
+import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.login.LoginActivity
 import com.example.mimeproductivity.ui.paywall.PaywallSheet
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -48,6 +51,10 @@ class ProfileActivity : AppCompatActivity() {
             R.drawable.ic_lock, R.drawable.bg_tile_secondary, R.color.secondary,
             R.string.privacy_link, R.string.profile_privacy_subtitle,
         ) { showLegalDialog(R.string.privacy_link, R.string.profile_privacy_text) }
+        binding.actionDelete.show(
+            R.drawable.ic_warning, R.drawable.bg_tile_primary, R.color.primary,
+            R.string.delete_account_title, R.string.delete_account_subtitle,
+        ) { confirmDeletion() }
         binding.buttonLogout.setOnClickListener { confirmLogout() }
         // Listen to taps only: a listener on every check change would also fire when state is restored.
         binding.switchStaff.setOnClickListener { viewModel.previewAsStaff(binding.switchStaff.isChecked) }
@@ -57,6 +64,7 @@ class ProfileActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.usage.collect(::showUsage) }
+                launch { viewModel.deleting.state.collect(::showDeletion) }
                 viewModel.profile.collect(::showProfile)
             }
         }
@@ -73,6 +81,8 @@ class ProfileActivity : AppCompatActivity() {
         binding.switchDemoLimit.isChecked = profile.dailyLimit < DailyUsage.FREE_LIMIT
         // Only the owner can change the plan (PRD Feature J).
         binding.actionPremium.root.isVisible = owner && !profile.isPremium
+        // The business data belongs to the owner, so staff cannot ask to erase it.
+        binding.actionDelete.root.isVisible = owner
     }
 
     private fun showUsage(usage: DailyUsage?) {
@@ -88,6 +98,26 @@ class ProfileActivity : AppCompatActivity() {
         if (supportFragmentManager.findFragmentByTag(PaywallSheet.TAG) == null) {
             PaywallSheet.newInstance(limitReached = false)
                 .show(supportFragmentManager, PaywallSheet.TAG)
+        }
+    }
+
+    private fun confirmDeletion() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_account_title)
+            .setMessage(R.string.delete_account_message)
+            .setNegativeButton(R.string.profile_logout_cancel, null)
+            .setPositiveButton(R.string.delete_account_confirm) { _, _ -> viewModel.requestDeletion() }
+            .show()
+    }
+
+    private fun showDeletion(state: SaveState) {
+        if (state == SaveState.SAVED) {
+            viewModel.deleting.reset()
+            Toast.makeText(this, R.string.delete_account_sent, Toast.LENGTH_LONG).show()
+            logout()
+        } else if (state == SaveState.FAILED) {
+            viewModel.deleting.reset()
+            binding.root.showSaveFailed { viewModel.requestDeletion() }
         }
     }
 

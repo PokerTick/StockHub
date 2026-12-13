@@ -23,6 +23,9 @@ interface SessionRepository {
 
     suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String)
 
+    // Right to erasure under UU PDP; the server does the deleting.
+    suspend fun requestDeletion()
+
     // Demo only: lets the owner preview what a staff account sees.
     fun setRole(role: Role)
 
