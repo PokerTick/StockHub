@@ -22,6 +22,7 @@ import com.example.mimeproductivity.ui.common.showLegalDialog
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.login.LoginActivity
 import com.example.mimeproductivity.ui.paywall.PaywallSheet
+import com.example.mimeproductivity.ui.staff.StaffActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
@@ -51,6 +52,10 @@ class ProfileActivity : AppCompatActivity() {
             R.drawable.ic_lock, R.drawable.bg_tile_secondary, R.color.secondary,
             R.string.privacy_link, R.string.profile_privacy_subtitle,
         ) { showLegalDialog(R.string.privacy_link, R.string.profile_privacy_text) }
+        binding.actionStaff.show(
+            R.drawable.ic_person, R.drawable.bg_tile_secondary, R.color.secondary,
+            R.string.staff_title, R.string.staff_subtitle,
+        ) { startActivity(Intent(this, StaffActivity::class.java)) }
         binding.actionDelete.show(
             R.drawable.ic_warning, R.drawable.bg_tile_primary, R.color.primary,
             R.string.delete_account_title, R.string.delete_account_subtitle,
@@ -83,6 +88,7 @@ class ProfileActivity : AppCompatActivity() {
         binding.actionPremium.root.isVisible = owner && !profile.isPremium
         // The business data belongs to the owner, so staff cannot ask to erase it.
         binding.actionDelete.root.isVisible = owner
+        binding.actionStaff.root.isVisible = owner
     }
 
     private fun showUsage(usage: DailyUsage?) {

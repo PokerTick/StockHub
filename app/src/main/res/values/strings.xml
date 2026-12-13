@@ -469,4 +469,14 @@
     <string name="delete_account_message">Akun, produk, dan catatan keuangan usahamu akan diajukan untuk dihapus. Kamu akan keluar dari aplikasi.</string>
     <string name="delete_account_confirm">Ajukan Penghapusan</string>
     <string name="delete_account_sent">Permintaan dicatat (demo). Belum ada server yang menghapus data.</string>
+    <string name="staff_title">Kelola Staf</string>
+    <string name="staff_subtitle">Akun untuk kasir atau petugas gudang</string>
+    <string name="staff_section_list">STAF TERDAFTAR</string>
+    <string name="staff_section_add">TAMBAH STAF</string>
+    <string name="staff_empty">Belum ada staf. Tambahkan di bawah.</string>
+    <string name="staff_phone_prefix">"+62 "</string>
+    <string name="staff_phone">+62 %1$s</string>
+    <string name="staff_add">Tambah Staf</string>
+    <string name="staff_added">Staf ditambahkan.</string>
+    <string name="staff_error_phone_taken">Nomor ini sudah terdaftar</string>
 </resources>

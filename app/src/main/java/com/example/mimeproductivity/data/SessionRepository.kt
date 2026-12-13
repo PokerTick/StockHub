@@ -3,11 +3,13 @@ package com.example.mimeproductivity.data
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import com.example.mimeproductivity.model.Role
+import com.example.mimeproductivity.model.StaffMember
 import com.example.mimeproductivity.model.UserProfile
 
 interface SessionRepository {
     val profile: StateFlow<UserProfile>
     val isOwner: Flow<Boolean>
+    val staff: StateFlow<List<StaffMember>>
 
     suspend fun login(phone: String, password: String)
 
@@ -22,6 +24,8 @@ interface SessionRepository {
     )
 
     suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String)
+
+    suspend fun addStaff(name: String, phone: String, password: String)
 
     // Right to erasure under UU PDP; the server does the deleting.
     suspend fun requestDeletion()

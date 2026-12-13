@@ -49,6 +49,10 @@
             android:name=".ui.profile.ProfileActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.staff.StaffActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:exported="false" />
         <activity

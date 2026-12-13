@@ -183,6 +183,13 @@
                 android:layout_marginTop="@dimen/space_sm" />
 
             <include
+                android:id="@+id/action_staff"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm" />
+
+            <include
                 android:id="@+id/action_privacy"
                 layout="@layout/view_action_row"
                 android:layout_width="match_parent"

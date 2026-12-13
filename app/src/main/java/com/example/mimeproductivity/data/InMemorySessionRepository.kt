@@ -2,6 +2,7 @@ package com.example.mimeproductivity.data
 
 import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
+import com.example.mimeproductivity.model.StaffMember
 import com.example.mimeproductivity.model.UserProfile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +17,14 @@ class InMemorySessionRepository : SessionRepository {
     override val profile: StateFlow<UserProfile> = _profile.asStateFlow()
 
     override val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
+
+    private val _staff = MutableStateFlow(emptyList<StaffMember>())
+    override val staff: StateFlow<List<StaffMember>> = _staff.asStateFlow()
+
+    // TODO: call POST /business/staff. The password goes to the server and is never kept here.
+    override suspend fun addStaff(name: String, phone: String, password: String) {
+        _staff.update { it + StaffMember(name, phone) }
+    }
 
     // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
     override suspend fun login(phone: String, password: String) = Unit
