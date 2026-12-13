@@ -187,7 +187,7 @@
                         android:padding="@dimen/space_sm">
 
                         <ImageView
-                            android:layout_width="@dimen/info_icon"
+                            android:layout_width="@dimen/stat_icon_stock"
                             android:layout_height="@dimen/info_icon"
                             android:background="@drawable/bg_info"
                             android:importantForAccessibility="no"
@@ -241,7 +241,7 @@
                         android:padding="@dimen/space_sm">
 
                         <ImageView
-                            android:layout_width="@dimen/info_icon"
+                            android:layout_width="@dimen/stat_icon_stock"
                             android:layout_height="@dimen/info_icon"
                             android:background="@drawable/bg_badge_low"
                             android:importantForAccessibility="no"

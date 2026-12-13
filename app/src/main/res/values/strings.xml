@@ -482,4 +482,5 @@
     <string name="catalog_message">Katalog %1$s\n\n%2$s</string>
     <string name="catalog_line">• %1$s: %2$s</string>
     <string name="catalog_empty">Belum ada produk yang tersedia untuk dibagikan.</string>
+    <string name="stock_search_hint_short">Cari produk...</string>
 </resources>

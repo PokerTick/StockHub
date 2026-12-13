@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="text_nav_label">@dimen/text_caption</dimen>
+    <dimen name="stat_icon_finance">@dimen/avatar_size</dimen>
+    <dimen name="stat_icon_stock">@dimen/info_icon</dimen>
 </resources>

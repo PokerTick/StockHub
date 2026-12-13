@@ -80,4 +80,7 @@
     <dimen name="text_heading_medium">16sp</dimen>
     <!-- Narrow screens; values-w320dp restores the normal size. -->
     <dimen name="text_nav_label">9sp</dimen>
+    <!-- Narrow screens drop the decorative card icons so the labels fit on one line. -->
+    <dimen name="stat_icon_finance">0dp</dimen>
+    <dimen name="stat_icon_stock">0dp</dimen>
 </resources>

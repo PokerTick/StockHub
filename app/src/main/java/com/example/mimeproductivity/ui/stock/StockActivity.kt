@@ -99,6 +99,8 @@ class StockActivity : AppCompatActivity() {
         binding.buttonExport.setOnClickListener {
             saveExport.launch(getString(R.string.stock_export_name, LocalDate.now().toString()))
         }
+        // The long hint is cut off once the system font is enlarged.
+        if (resources.configuration.fontScale > 1f) binding.inputSearch.setHint(R.string.stock_search_hint_short)
         binding.layoutSearch.setEndIconOnClickListener { startVoiceSearch() }
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
