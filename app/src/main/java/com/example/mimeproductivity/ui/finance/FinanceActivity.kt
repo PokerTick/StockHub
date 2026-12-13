@@ -27,16 +27,14 @@ import com.example.mimeproductivity.model.SalesTip
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
+import com.example.mimeproductivity.ui.common.writeCsv
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
-import java.io.IOException
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class FinanceActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFinanceBinding
@@ -86,13 +84,7 @@ class FinanceActivity : AppCompatActivity() {
     private fun writeReport(uri: Uri) {
         val csv = TransactionCsv.build(viewModel.transactions.value)
         lifecycleScope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                try {
-                    contentResolver.openOutputStream(uri, "wt")?.use { it.write(csv.toByteArray()) } != null
-                } catch (e: IOException) {
-                    false
-                }
-            }
+            val saved = writeCsv(uri, csv)
             val message = if (saved) R.string.finance_report_saved else R.string.finance_report_failed
             Toast.makeText(this@FinanceActivity, message, Toast.LENGTH_SHORT).show()
         }

@@ -24,6 +24,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.state.SaveState
+import com.example.mimeproductivity.core.util.StockCsv
 import com.example.mimeproductivity.databinding.ActivityStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
@@ -37,7 +38,9 @@ import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.common.showUnavailable
+import com.example.mimeproductivity.ui.common.writeCsv
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 
 class StockActivity : AppCompatActivity() {
@@ -67,6 +70,18 @@ class StockActivity : AppCompatActivity() {
         }
     }
 
+    // The system file picker lets the user choose where to save, so no storage permission is needed.
+    private val saveExport =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+            if (uri == null) return@registerForActivityResult
+            val csv = StockCsv.build(viewModel.exportProducts())
+            lifecycleScope.launch {
+                val message = if (writeCsv(uri, csv)) R.string.stock_exported
+                else R.string.finance_report_failed
+                Toast.makeText(this@StockActivity, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightEdgeToEdge()
@@ -81,6 +96,9 @@ class StockActivity : AppCompatActivity() {
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.buttonSort.setOnClickListener(::showSortMenu)
         binding.buttonScan.markUnavailable()
+        binding.buttonExport.setOnClickListener {
+            saveExport.launch(getString(R.string.stock_export_name, LocalDate.now().toString()))
+        }
         binding.layoutSearch.setEndIconOnClickListener { startVoiceSearch() }
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
@@ -222,6 +240,7 @@ class StockActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.deleting.state.collect(::showDeleteState) }
+                launch { viewModel.isOwner.collect { binding.buttonExport.isVisible = it } }
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.uiState.collect { state ->
                     adapter.submitList(state.items)

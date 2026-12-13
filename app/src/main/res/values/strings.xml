@@ -455,4 +455,7 @@
     <string name="profile_usage">%1$d dari %2$d transaksi</string>
     <string name="profile_demo_limit">Batas 5 transaksi per hari (demo)</string>
     <string name="limit_reached_staff">Batas transaksi harian tercapai. Minta pemilik untuk upgrade.</string>
+    <string name="stock_export">Ekspor CSV</string>
+    <string name="stock_export_name">stok-produk-%1$s.csv</string>
+    <string name="stock_exported">Daftar stok tersimpan.</string>
 </resources>

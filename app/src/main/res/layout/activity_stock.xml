@@ -315,6 +315,15 @@
                 tools:itemCount="3"
                 tools:listitem="@layout/item_product" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_export"
+                style="@style/Widget.StockHub.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/stock_export" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
