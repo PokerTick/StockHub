@@ -131,8 +131,8 @@
     <string name="add_title">Tambah Stok Baru</string>
     <string name="add_scan">Scan Barcode</string>
     <string name="add_section_photo">FOTO PRODUK</string>
-    <string name="add_photo_title">Pilih foto dari galeri</string>
-    <string name="add_photo_hint">Format JPG atau PNG</string>
+    <string name="add_photo_title">Tambah foto produk</string>
+    <string name="add_photo_hint">Dari kamera atau galeri</string>
     <string name="add_section_data">DATA PRODUK</string>
     <string name="add_label_name">NAMA PRODUK</string>
     <string name="add_name_hint">Contoh: Minyak Goreng 1L</string>
@@ -497,4 +497,7 @@
     <string name="scan_unknown_title">Barcode belum terdaftar</string>
     <string name="scan_unknown_message">Tidak ada produk dengan barcode %1$s.</string>
     <string name="scan_unknown_add">Tambah Produk</string>
+    <string name="add_photo_camera">Ambil foto</string>
+    <string name="add_photo_gallery">Pilih dari galeri</string>
+    <string name="add_photo_no_camera">Tidak ada aplikasi kamera di HP ini.</string>
 </resources>

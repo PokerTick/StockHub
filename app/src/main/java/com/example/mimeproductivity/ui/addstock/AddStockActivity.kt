@@ -1,5 +1,6 @@
 package com.example.mimeproductivity.ui.addstock
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -25,8 +26,10 @@ import com.example.mimeproductivity.databinding.ActivityAddStockBinding
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
+import com.example.mimeproductivity.ui.common.TakePhoto
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.expiryPicker
+import com.example.mimeproductivity.ui.common.newPhotoUri
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.scanBarcode
@@ -35,6 +38,7 @@ import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showPhoto
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import java.time.LocalDate
 import kotlinx.coroutines.flow.filterNotNull
@@ -49,6 +53,11 @@ class AddStockActivity : AppCompatActivity() {
         if (it != null) viewModel.selectPhoto(it.toString())
     }
 
+    // The camera app takes the picture and writes it for us, so no camera permission is needed.
+    private val takePhoto = registerForActivityResult(TakePhoto()) {
+        viewModel.finishCapture(it)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLightEdgeToEdge()
@@ -59,7 +68,6 @@ class AddStockActivity : AppCompatActivity() {
         if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackFieldColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
-        // TODO: camera capture.
         binding.buttonScan.setOnClickListener {
             val model = viewModel
             scanBarcode(model::onScanned) { binding.root.showScanFailed() }
@@ -69,9 +77,7 @@ class AddStockActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             binding.inputBarcode.setText(intent.getStringExtra(EXTRA_BARCODE))
         }
-        binding.areaPhoto.setOnClickListener {
-            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }
+        binding.areaPhoto.setOnClickListener { choosePhotoSource() }
         binding.buttonMinus.setOnClickListener { viewModel.changeQuantity(-1) }
         binding.buttonPlus.setOnClickListener { viewModel.changeQuantity(1) }
         binding.inputCost.doAfterTextChanged { updatePrices() }
@@ -140,6 +146,27 @@ class AddStockActivity : AppCompatActivity() {
         val picker = expiryPicker(viewModel.expiry.value?.let(LocalDate::ofEpochDay))
         picker.onDatePicked(viewModel::selectExpiry)
         picker.show(supportFragmentManager, TAG_DATE)
+    }
+
+    private fun choosePhotoSource() {
+        val sources = arrayOf(getString(R.string.add_photo_camera), getString(R.string.add_photo_gallery))
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.add_photo_title)
+            .setItems(sources) { _, which ->
+                if (which == 0) openCamera()
+                else pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+            .show()
+    }
+
+    private fun openCamera() {
+        val uri = newPhotoUri()
+        viewModel.startCapture(uri.toString())
+        try {
+            takePhoto.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.add_photo_no_camera, Toast.LENGTH_SHORT).show()
+        }
     }
 
     // Side by side, narrow screens clip the dropdown values and hide the stepper number.

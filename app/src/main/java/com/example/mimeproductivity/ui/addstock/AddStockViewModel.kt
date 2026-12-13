@@ -39,6 +39,22 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
     fun barcodeOwner(code: String): Product? = Repositories.stock.products.value
         .find { code.isNotBlank() && it.barcode == code.trim() && it.id != editing?.id }
 
+    // Saved state, because Android may kill the app while the camera is open.
+    private var pendingPhoto: String?
+        get() = state[KEY_PENDING_PHOTO]
+        set(value) {
+            state[KEY_PENDING_PHOTO] = value
+        }
+
+    fun startCapture(uri: String) {
+        pendingPhoto = uri
+    }
+
+    fun finishCapture(saved: Boolean) {
+        if (saved) pendingPhoto?.let(::selectPhoto)
+        pendingPhoto = null
+    }
+
     // Kept here so a chosen date survives rotation.
     val expiry = state.getStateFlow<Long?>(KEY_EXPIRY, null)
 
@@ -108,6 +124,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         const val KEY_QUANTITY = "quantity"
         const val KEY_EXPIRY = "expiry"
         const val KEY_PHOTO = "photo"
+        const val KEY_PENDING_PHOTO = "pendingPhoto"
         const val KEY_SCANNED = "scanned"
         const val DEFAULT_QUANTITY = 10
         const val MAX_QUANTITY = 999_999
