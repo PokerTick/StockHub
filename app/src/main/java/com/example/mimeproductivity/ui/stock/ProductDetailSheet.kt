@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.state.SaveState
+import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.BottomSheetProductDetailBinding
 import com.example.mimeproductivity.databinding.ViewBatchRowBinding
 import com.example.mimeproductivity.model.ProductBatch
@@ -34,6 +35,9 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
     private val viewModel by lazy { ViewModelProvider(requireActivity())[StockViewModel::class.java] }
     private val productId by lazy { requireArguments().getString(ARG_PRODUCT_ID).orEmpty() }
     private var stockUnit = ""
+    private var productName = ""
+    private var price = 0L
+    private var stock = 0
 
     // Kept in the fragment's saved state so a chosen date survives rotation.
     private var expiry: LocalDate? = null
@@ -51,7 +55,15 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
         expiry = savedInstanceState?.getLong(STATE_EXPIRY, NO_DATE)
             ?.takeIf { it != NO_DATE }?.let(LocalDate::ofEpochDay)
         showExpiry()
-        if (savedInstanceState == null) viewModel.restocking.reset()
+        if (savedInstanceState == null) {
+            viewModel.restocking.reset()
+            viewModel.selling.reset()
+        }
+        binding.inputSaleQuantity.doAfterTextChanged {
+            binding.layoutSaleQuantity.isErrorEnabled = false
+            showSaleTotal()
+        }
+        binding.buttonSell.setOnClickListener { sell() }
         binding.inputExpiry.setOnClickListener { openDatePicker() }
         binding.layoutExpiry.setEndIconOnClickListener {
             if (expiry == null) openDatePicker() else setExpiry(null)
@@ -67,7 +79,13 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
                     viewModel.product(productId).collect { item ->
                         if (item == null) return@collect dismiss()
                         stockUnit = item.product.stockUnit
-                        binding.textName.text = item.product.name
+                        productName = item.product.name
+                        price = item.product.price
+                        stock = item.product.stock
+                        binding.textName.text = productName
+                        binding.groupSale.isVisible = stock > 0
+                        binding.textSaleEmpty.isVisible = stock <= 0
+                        showSaleTotal()
                         binding.textStock.text = getString(
                             R.string.detail_stock,
                             getString(R.string.stock_quantity, item.product.stock, stockUnit),
@@ -76,6 +94,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
                 }
                 launch { viewModel.batchesOf(productId).collect(::showBatches) }
                 launch { viewModel.restocking.state.collect(::showRestockState) }
+                launch { viewModel.selling.state.collect(::showSaleState) }
             }
         }
     }
@@ -86,6 +105,12 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             skipCollapsed = true
             state = BottomSheetBehavior.STATE_EXPANDED
         }
+    }
+
+    // The view system restores the chosen method first; the list is set again so it stays complete.
+    override fun onResume() {
+        super.onResume()
+        binding.inputSaleMethod.setSimpleItems(R.array.transaction_methods)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -110,6 +135,55 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
                 } ?: getString(R.string.detail_no_expiry)
                 textTag.showExpiryTag(batch)
             }
+        }
+    }
+
+    private fun saleQuantity() = binding.inputSaleQuantity.text.toString().toIntOrNull() ?: 0
+
+    private fun showSaleTotal() {
+        binding.textSaleTotal.text =
+            getString(R.string.detail_sale_total, formatRupiah(price * saleQuantity()))
+    }
+
+    private fun sell() {
+        val quantity = saleQuantity()
+        val error = when {
+            quantity <= 0 -> getString(R.string.detail_error_sale_quantity)
+            quantity > stock -> getString(
+                R.string.detail_error_sale_stock,
+                getString(R.string.stock_quantity, stock, stockUnit),
+            )
+            else -> null
+        }
+        if (error != null) {
+            binding.layoutSaleQuantity.error = error
+            return
+        }
+        viewModel.sell(
+            productId,
+            quantity,
+            title = getString(R.string.detail_sale_title, productName),
+            category = resources.getStringArray(R.array.transaction_income_categories).first(),
+            method = binding.inputSaleMethod.text.toString(),
+        )
+    }
+
+    private fun showSaleState(state: SaveState) {
+        binding.buttonSell.isEnabled = state != SaveState.SAVING
+        when (state) {
+            SaveState.SAVED -> {
+                viewModel.selling.reset()
+                val total = formatRupiah(price * saleQuantity())
+                Toast.makeText(
+                    requireContext(), getString(R.string.detail_sold, total), Toast.LENGTH_SHORT
+                ).show()
+                dismiss()
+            }
+            SaveState.FAILED -> {
+                viewModel.selling.reset()
+                requireContext().showSaveFailed()
+            }
+            else -> Unit
         }
     }
 

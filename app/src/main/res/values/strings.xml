@@ -323,6 +323,15 @@
     <string name="detail_no_batch">Belum ada batch. Tambahkan restok di bawah.</string>
     <string name="detail_expiry_on">Kedaluwarsa %1$s</string>
     <string name="detail_no_expiry">Tanpa tanggal kedaluwarsa</string>
+    <string name="detail_section_sale">JUAL</string>
+    <string name="detail_sale_empty">Stok habis. Restok dulu sebelum menjual.</string>
+    <string name="detail_label_sale_quantity">JUMLAH TERJUAL</string>
+    <string name="detail_sale_total">Total: %1$s</string>
+    <string name="detail_sell">Simpan Penjualan</string>
+    <string name="detail_sale_title">Penjualan %1$s</string>
+    <string name="detail_error_sale_quantity">Isi jumlah terjual</string>
+    <string name="detail_error_sale_stock">Melebihi stok, tersisa %1$s</string>
+    <string name="detail_sold">Penjualan %1$s tercatat</string>
     <string name="detail_section_restock">RESTOK</string>
     <string name="detail_label_quantity">JUMLAH MASUK</string>
     <string name="detail_label_expiry">TANGGAL KEDALUWARSA (OPSIONAL)</string>

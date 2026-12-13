@@ -44,6 +44,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     val businessName = Repositories.session.profile.map { it.businessName }
     val loadState = Repositories.stock.loadState
     val restocking = SaveAction(viewModelScope)
+    val selling = SaveAction(viewModelScope)
 
     val status = state.getStateFlow<StockStatus?>(KEY_STATUS, null)
     val supplier = state.getStateFlow<String?>(KEY_SUPPLIER, null)
@@ -125,6 +126,9 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) =
         restocking.run { Repositories.stock.restock(productId, quantity, expiry, code) }
+
+    fun sell(productId: String, quantity: Int, title: String, category: String, method: String) =
+        selling.run { Repositories.stock.sell(productId, quantity, title, category, method) }
 
     private companion object {
         const val KEY_QUERY = "query"

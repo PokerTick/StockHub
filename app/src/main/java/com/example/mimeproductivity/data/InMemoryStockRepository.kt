@@ -3,7 +3,9 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.model.sellFefo
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -11,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 // TODO: replace with Room + the inventory API; data is lost when the process ends.
-class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() {
+class InMemoryStockRepository(private val finance: FinanceRepository) : StockRepository, Loadable by InMemoryLoadable() {
     private val _products = MutableStateFlow(DummyStockData.products)
     override val products: StateFlow<List<Product>> = _products.asStateFlow()
 
@@ -59,5 +61,20 @@ class InMemoryStockRepository : StockRepository, Loadable by InMemoryLoadable() 
             }
             all + ProductBatch("b${System.nanoTime()}", productId, batchCode, quantity, expiry)
         }
+    }
+
+    override suspend fun sell(
+        productId: String,
+        quantity: Int,
+        title: String,
+        category: String,
+        method: String,
+    ) {
+        val product = _products.value.first { it.id == productId }
+        _batches.update { it.sellFefo(productId, quantity) }
+        finance.add(
+            title, LocalDateTime.now(), product.price * quantity, method,
+            income = true, category = category, note = "",
+        )
     }
 }

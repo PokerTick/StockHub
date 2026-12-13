@@ -31,4 +31,7 @@ interface StockRepository : Loadable {
     suspend fun deleteProduct(id: String)
 
     suspend fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String)
+
+    // Also records the income, like POST /sales, so the user never enters a sale twice.
+    suspend fun sell(productId: String, quantity: Int, title: String, category: String, method: String)
 }
