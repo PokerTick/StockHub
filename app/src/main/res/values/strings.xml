@@ -35,7 +35,7 @@
     <string name="label_name">NAMA LENGKAP</string>
     <string name="name_hint">Contoh: Budi Santoso</string>
     <string name="register_phone_hint">812 xxxx</string>
-    <string name="phone_helper">Digunakan untuk verifikasi OTP WhatsApp atau SMS</string>
+    <string name="phone_helper">Dipakai untuk masuk ke akunmu</string>
     <string name="register_password_hint">Minimal 8 karakter</string>
     <string name="terms_full">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi StockHub</string>
     <string name="terms_link">Syarat &amp; Ketentuan</string>
@@ -114,7 +114,7 @@
     <string name="stock_none">Belum ada produk. Tambahkan produk pertamamu.</string>
     <string name="stock_empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</string>
     <string name="stock_tips_title">Tips Manajemen Stok</string>
-    <string name="stock_tips_text">Aktifkan notifikasi otomatis saat stok mencapai batas minimum agar pelanggan tidak kehabisan barang favorit.</string>
+    <string name="stock_tips_text">Atur stok minimum tiap produk. Yang menipis muncul di Notifikasi, jadi pelanggan tidak kehabisan barang favorit.</string>
     <string name="stock_add">Tambah Stok / Produk Baru</string>
     <string name="stock_cost">Beli: %1$s</string>
     <string name="stock_amount">● %1$s</string>
@@ -440,8 +440,6 @@
         <item>@string/onboarding_type_other</item>
     </string-array>
     <string name="feature_unavailable">Fitur ini belum tersedia.</string>
-    <string name="register_read_terms">Baca Syarat &amp; Ketentuan</string>
-    <string name="register_read_privacy">Baca Kebijakan Privasi</string>
     <string name="terms_text">Konten contoh. Kamu bertanggung jawab atas data usaha yang kamu masukkan dan menjaga kerahasiaan kata sandimu. Teks Syarat &amp; Ketentuan resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
     <string name="finance_report_name">laporan-keuangan-%1$s.csv</string>
     <string name="finance_report_saved">Laporan tersimpan.</string>

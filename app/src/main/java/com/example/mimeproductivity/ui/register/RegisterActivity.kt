@@ -3,9 +3,12 @@ package com.example.mimeproductivity.ui.register
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
+import android.view.View
 import android.text.SpannableString
 import android.text.Spanned
-import android.text.style.ForegroundColorSpan
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
 import android.text.style.StyleSpan
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -61,12 +64,6 @@ class RegisterActivity : AppCompatActivity() {
                 }
             }
         }
-        binding.buttonReadTerms.setOnClickListener {
-            showLegalDialog(R.string.terms_link, R.string.terms_text)
-        }
-        binding.buttonReadPrivacy.setOnClickListener {
-            showLegalDialog(R.string.privacy_link, R.string.profile_privacy_text)
-        }
         binding.buttonGoogle.markUnavailable()
         // TODO: registration, Google sign-in, country picker, official terms and privacy text.
     }
@@ -94,24 +91,34 @@ class RegisterActivity : AppCompatActivity() {
     private fun highlightTermsLinks() {
         val full = getString(R.string.terms_full)
         val text = SpannableString(full)
-        listOf(R.string.terms_link, R.string.privacy_link).forEach { id ->
-            val link = getString(id)
-            val start = full.indexOf(link)
+        listOf(
+            Triple(R.string.terms_link, R.string.terms_link, R.string.terms_text),
+            Triple(R.string.privacy_link, R.string.privacy_link, R.string.profile_privacy_text),
+        ).forEach { (link, title, body) ->
+            val label = getString(link)
+            val start = full.indexOf(label)
             if (start >= 0) {
-                text.setSpan(
+                listOf(
                     StyleSpan(Typeface.BOLD),
-                    start,
-                    start + link.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                text.setSpan(
-                    ForegroundColorSpan(getColor(R.color.primary)),
-                    start,
-                    start + link.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
+                    legalLink { showLegalDialog(title, body) },
+                ).forEach {
+                    text.setSpan(it, start, start + label.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
             }
         }
         binding.checkTerms.text = text
+        binding.checkTerms.movementMethod = LinkMovementMethod.getInstance()
+    }
+
+    private fun legalLink(open: () -> Unit) = object : ClickableSpan() {
+        override fun onClick(widget: View) {
+            // Without this the same tap would also tick the checkbox.
+            widget.cancelPendingInputEvents()
+            open()
+        }
+
+        override fun updateDrawState(paint: TextPaint) {
+            paint.color = getColor(R.color.primary)
+        }
     }
 }

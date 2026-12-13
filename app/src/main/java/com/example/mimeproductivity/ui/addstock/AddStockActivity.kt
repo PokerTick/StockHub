@@ -79,7 +79,7 @@ class AddStockActivity : AppCompatActivity() {
         observeState()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.photo.collect { binding.imagePreview.showPhoto(it) }
+                viewModel.photo.collect(::showPreview)
             }
         }
         viewModel.editing?.let { showEditing(it, fill = savedInstanceState == null) }
@@ -112,6 +112,16 @@ class AddStockActivity : AppCompatActivity() {
         binding.inputUnit.setSimpleItems(R.array.add_units)
         binding.inputSupplier.setSimpleItems(viewModel.suppliers.toTypedArray())
         updatePrices()
+    }
+
+    // A chosen photo takes the full width so it can be checked before saving.
+    private fun showPreview(uri: String?) = with(binding.imagePreview) {
+        if (!showPhoto(uri)) return@with
+        updateLayoutParams {
+            width = ViewGroup.LayoutParams.MATCH_PARENT
+            height = resources.getDimensionPixelSize(R.dimen.photo_preview_height)
+        }
+        setBackgroundResource(R.drawable.bg_info)
     }
 
     private fun openDatePicker() {

@@ -31,6 +31,7 @@
     <dimen name="avatar_size">32dp</dimen>
     <dimen name="avatar_padding">6dp</dimen>
     <dimen name="logo_size">64dp</dimen>
+    <dimen name="photo_preview_height">180dp</dimen>
     <dimen name="logo_padding">14dp</dimen>
     <dimen name="badge_size">24dp</dimen>
     <dimen name="badge_padding">4dp</dimen>
