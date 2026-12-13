@@ -16,6 +16,8 @@ class LoginViewModel : ViewModel() {
     private val session: SessionRepository = Repositories.session
     val signingIn = SaveAction(viewModelScope)
 
+    suspend fun isSignedIn() = session.isSignedIn()
+
     fun submit(phone: String, password: String): LoginErrors {
         val errors = LoginErrors(AuthValidator.phone(phone), AuthValidator.password(password))
         if (errors.isValid) {

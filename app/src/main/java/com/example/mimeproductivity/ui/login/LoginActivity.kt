@@ -6,6 +6,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
+import androidx.core.view.isInvisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -51,7 +52,7 @@ class LoginActivity : AppCompatActivity() {
                     binding.buttonLogin.isEnabled = state != SaveState.SAVING
                     if (state == SaveState.SAVED) {
                         viewModel.signingIn.reset()
-                        startActivity(Intent(this@LoginActivity, HomeActivity::class.java))
+                        openHome()
                     } else if (state == SaveState.FAILED) {
                         viewModel.signingIn.reset()
                         binding.root.showSaveFailed { login() }
@@ -62,6 +63,23 @@ class LoginActivity : AppCompatActivity() {
         // TODO: login, forgot password, Google sign-in (needs backend).
         binding.buttonForgot.markUnavailable()
         binding.buttonGoogle.markUnavailable()
+        if (isTaskRoot) skipWhenSignedIn()
+    }
+
+    // Hidden while the saved session is read, so a signed-in owner does not see the form flash.
+    private fun skipWhenSignedIn() {
+        binding.root.isInvisible = true
+        lifecycleScope.launch {
+            if (viewModel.isSignedIn()) openHome() else binding.root.isInvisible = false
+        }
+    }
+
+    // Login leaves the task, so Back from Home closes the app instead of asking to sign in again.
+    private fun openHome() {
+        startActivity(
+            Intent(this, HomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
     }
 
     private fun login() {

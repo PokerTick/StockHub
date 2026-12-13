@@ -4,19 +4,46 @@ import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.StaffMember
 import com.example.mimeproductivity.model.UserProfile
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-// TODO: read the role from DataStore after login; the backend must still enforce it (403 for STAFF).
-class InMemorySessionRepository : SessionRepository {
+// TODO: the role should come from the signed-in account; the backend must still enforce it (403 for STAFF).
+class InMemorySessionRepository(private val store: SessionStore) : SessionRepository {
     private val _profile = MutableStateFlow(DummyProfileData.profile)
     override val profile: StateFlow<UserProfile> = _profile.asStateFlow()
 
     override val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
+
+    // Restored here, not on the login screen: Android may recreate any screen after killing the app.
+    private val restore = CoroutineScope(Dispatchers.Main).launch {
+        val saved = store.read()
+        _profile.update {
+            it.copy(
+                ownerName = saved.ownerName ?: it.ownerName,
+                businessName = saved.businessName ?: it.businessName,
+                businessType = saved.businessType ?: it.businessType,
+                hasBusiness = saved.hasBusiness,
+            )
+        }
+    }
+
+    override suspend fun isSignedIn(): Boolean {
+        restore.join()
+        return store.read().signedIn
+    }
+
+    override suspend fun logout() {
+        store.clear()
+        _profile.value = DummyProfileData.profile
+        _staff.value = emptyList()
+    }
 
     private val _staff = MutableStateFlow(emptyList<StaffMember>())
     override val staff: StateFlow<List<StaffMember>> = _staff.asStateFlow()
@@ -32,9 +59,12 @@ class InMemorySessionRepository : SessionRepository {
     }
 
     // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
-    override suspend fun login(phone: String, password: String) = Unit
+    override suspend fun login(phone: String, password: String) = store.save(profile.value)
 
-    override suspend fun register(name: String, phone: String, password: String) = Unit
+    override suspend fun register(name: String, phone: String, password: String) {
+        _profile.update { it.copy(ownerName = name) }
+        store.save(profile.value)
+    }
 
     override suspend fun updateProfile(
         ownerName: String,
@@ -50,11 +80,13 @@ class InMemorySessionRepository : SessionRepository {
                 hasBusiness = hasBusiness,
             )
         }
+        store.save(profile.value)
     }
 
-    // TODO: send PATCH /profile/onboarding and keep the answers in DataStore.
+    // TODO: send PATCH /profile/onboarding.
     override suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String) {
         _profile.update { it.copy(hasBusiness = hasBusiness, businessType = businessType) }
+        store.save(profile.value)
     }
 
     // TODO: call the account deletion endpoint; nothing is stored on a server yet.

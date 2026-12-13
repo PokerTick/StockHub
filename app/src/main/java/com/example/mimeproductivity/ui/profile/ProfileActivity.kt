@@ -137,10 +137,11 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     // Clearing the task removes Home and the tabs, so Back cannot return to a signed-out session.
-    private fun logout() {
-        // TODO: clear tokens in DataStore and cached Room data once they exist.
+    private fun logout() = lifecycleScope.launch {
+        viewModel.logout()
+        // TODO: also clear tokens and cached business data once they exist.
         startActivity(
-            Intent(this, LoginActivity::class.java)
+            Intent(this@ProfileActivity, LoginActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         )
     }

@@ -20,6 +20,8 @@ class ProfileViewModel : ViewModel() {
         if (user.isPremium) null else DailyUsage.of(all, user.dailyLimit, LocalDate.now())
     }
 
+    suspend fun logout() = Repositories.session.logout()
+
     fun requestDeletion() = deleting.run { Repositories.session.requestDeletion() }
 
     fun limitForDemo(enabled: Boolean) = Repositories.session.setDemoLimit(enabled)

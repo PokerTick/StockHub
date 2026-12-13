@@ -11,6 +11,11 @@ interface SessionRepository {
     val isOwner: Flow<Boolean>
     val staff: StateFlow<List<StaffMember>>
 
+    // True when an earlier sign-in is still saved on this phone.
+    suspend fun isSignedIn(): Boolean
+
+    suspend fun logout()
+
     suspend fun login(phone: String, password: String)
 
     suspend fun register(name: String, phone: String, password: String)
