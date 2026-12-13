@@ -62,7 +62,7 @@ class OnboardingActivity : AppCompatActivity() {
                         openHome()
                     } else if (state == SaveState.FAILED) {
                         viewModel.saving.reset()
-                        showSaveFailed()
+                        binding.root.showSaveFailed { finishOnboarding() }
                     }
                 }
             }

@@ -52,7 +52,7 @@ class LoginActivity : AppCompatActivity() {
                         startActivity(Intent(this@LoginActivity, HomeActivity::class.java))
                     } else if (state == SaveState.FAILED) {
                         viewModel.signingIn.reset()
-                        showSaveFailed()
+                        binding.root.showSaveFailed { login() }
                     }
                 }
             }

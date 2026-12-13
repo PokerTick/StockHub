@@ -39,9 +39,9 @@ class GuideStepsActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 launch {
-                    viewModel.taskFailed.collect { failed ->
-                        if (!failed) return@collect
-                        showSaveFailed()
+                    viewModel.failedTask.collect { failed ->
+                        val (taskId, done) = failed ?: return@collect
+                        binding.root.showSaveFailed { viewModel.setTaskDone(taskId, done) }
                         // The box already flipped on tap; put it back to the stored state.
                         lastState?.let(::show)
                         viewModel.taskFailureShown()

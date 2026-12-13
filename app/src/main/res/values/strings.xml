@@ -409,7 +409,7 @@
     <string name="load_loading">Memuat data</string>
     <string name="load_error">Data gagal dimuat. Periksa koneksi lalu coba lagi.</string>
     <string name="action_retry">Coba Lagi</string>
-    <string name="save_failed">Gagal menyimpan. Coba lagi.</string>
+    <string name="save_failed">Gagal menyimpan.</string>
     <string name="finance_no_transactions">Belum ada transaksi.</string>
     <string name="home_no_top_products">Belum ada penjualan.</string>
     <string name="transactions_title">Semua Transaksi</string>

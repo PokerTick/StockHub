@@ -181,7 +181,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             }
             SaveState.FAILED -> {
                 viewModel.selling.reset()
-                requireContext().showSaveFailed()
+                binding.root.showSaveFailed { sell() }
             }
             else -> Unit
         }
@@ -225,7 +225,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             }
             SaveState.FAILED -> {
                 viewModel.restocking.reset()
-                requireContext().showSaveFailed()
+                binding.root.showSaveFailed { save() }
             }
             else -> Unit
         }

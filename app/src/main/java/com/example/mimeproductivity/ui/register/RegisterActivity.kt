@@ -59,7 +59,7 @@ class RegisterActivity : AppCompatActivity() {
                         startActivity(Intent(this@RegisterActivity, OnboardingActivity::class.java))
                     } else if (state == SaveState.FAILED) {
                         viewModel.registering.reset()
-                        showSaveFailed()
+                        binding.root.showSaveFailed { register() }
                     }
                 }
             }

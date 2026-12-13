@@ -96,7 +96,7 @@ class AddTransactionActivity : AppCompatActivity() {
                             }
                             SaveState.FAILED -> {
                                 viewModel.saving.reset()
-                                showSaveFailed()
+                                binding.root.showSaveFailed { save() }
                             }
                             else -> Unit
                         }

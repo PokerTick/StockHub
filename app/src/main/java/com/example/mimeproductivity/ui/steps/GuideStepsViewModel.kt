@@ -37,11 +37,12 @@ class GuideStepsViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     val loadState = Repositories.guide.loadState
 
-    private val _taskFailed = MutableStateFlow(false)
-    val taskFailed = _taskFailed.asStateFlow()
+    // The task and the state it should have had, so the write can be retried.
+    private val _failedTask = MutableStateFlow<Pair<String, Boolean>?>(null)
+    val failedTask = _failedTask.asStateFlow()
 
     fun taskFailureShown() {
-        _taskFailed.value = false
+        _failedTask.value = null
     }
 
     fun retry() {
@@ -60,7 +61,7 @@ class GuideStepsViewModel(private val state: SavedStateHandle) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _taskFailed.value = true
+                _failedTask.value = taskId to done
             }
         }
     }

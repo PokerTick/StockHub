@@ -95,7 +95,7 @@ class EditProfileActivity : AppCompatActivity() {
             finish()
         } else if (state == SaveState.FAILED) {
             viewModel.saving.reset()
-            showSaveFailed()
+            binding.root.showSaveFailed { save() }
         }
     }
 }

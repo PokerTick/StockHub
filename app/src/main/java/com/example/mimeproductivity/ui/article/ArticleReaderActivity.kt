@@ -41,7 +41,7 @@ class ArticleReaderActivity : AppCompatActivity() {
                 launch { viewModel.uiState.collect(::show) }
                 viewModel.saving.state.collect { state ->
                     if (state == SaveState.FAILED) {
-                        showSaveFailed()
+                        binding.root.showSaveFailed { viewModel.markDone() }
                         viewModel.saving.reset()
                     }
                 }

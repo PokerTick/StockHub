@@ -1,8 +1,16 @@
 package com.example.mimeproductivity.ui.common
 
-import android.content.Context
-import android.widget.Toast
+import android.view.View
 import com.example.mimeproductivity.R
+import com.google.android.material.snackbar.Snackbar
 
-fun Context.showSaveFailed() =
-    Toast.makeText(this, R.string.save_failed, Toast.LENGTH_SHORT).show()
+// The form is left as typed, so retrying sends the same input again.
+fun View.showSaveFailed(anchor: View? = null, retry: () -> Unit) {
+    Snackbar.make(this, R.string.save_failed, RETRY_DURATION)
+        .setAnchorView(anchor)
+        .setAction(R.string.action_retry) { retry() }
+        .show()
+}
+
+// The stock durations are too short to reach for the action.
+private const val RETRY_DURATION = 8000

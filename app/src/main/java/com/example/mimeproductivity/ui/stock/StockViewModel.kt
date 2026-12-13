@@ -122,7 +122,16 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
         state[KEY_SORT] = by
     }
 
-    fun delete(productId: String) = deleting.run { Repositories.stock.deleteProduct(productId) }
+    private var deletingId: String? = null
+
+    fun delete(productId: String) {
+        deletingId = productId
+        deleting.run { Repositories.stock.deleteProduct(productId) }
+    }
+
+    fun retryDelete() {
+        deletingId?.let(::delete)
+    }
 
     fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) =
         restocking.run { Repositories.stock.restock(productId, quantity, expiry, code) }
