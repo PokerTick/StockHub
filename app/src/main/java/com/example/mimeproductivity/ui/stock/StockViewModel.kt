@@ -9,6 +9,8 @@ import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
 import com.example.mimeproductivity.model.StockStatus
+import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.model.soldPerProduct
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +23,7 @@ data class StockItem(
     val product: Product,
     val nearestBatch: ProductBatch?,
     val showCost: Boolean = true,
+    val sold: Int = 0,
 )
 
 enum class StockSort { POPULAR, NAME, STOCK_LOW, PRICE_HIGH }
@@ -53,8 +56,11 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     // Total stock is the sum of batch quantities, like cached_total_stock in the PRD.
     private val items: Flow<List<StockItem>> =
-        combine(Repositories.stock.products, batches, Repositories.session.isOwner) { products, all, owner ->
+        combine(
+            Repositories.stock.products, batches, Repositories.session.isOwner, Repositories.stock.sales,
+        ) { products, all, owner, sales ->
             val today = LocalDate.now()
+            val sold = sales.soldPerProduct(TopProduct.DAYS, today)
             products.map { product ->
                 val own = all.filter { it.productId == product.id && it.quantity > 0 }
                 StockItem(
@@ -62,6 +68,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     own.filter { it.expiry != null }.minByOrNull { it.expiry!! }
                         ?.takeIf { it.expiryLevel(today) != null },
                     showCost = owner,
+                    sold = sold[product.id] ?: 0,
                 )
             }
         }
@@ -86,9 +93,8 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
             StockState(matches, wanted != null || from != null, StockSort.POPULAR, all.isNotEmpty())
         }.combine(sort) { shown, by -> shown.copy(items = shown.items.sortedFor(by), sort = by) }
 
-    // POPULAR keeps the repository order until the API can rank by sales.
     private fun List<StockItem>.sortedFor(by: StockSort) = when (by) {
-        StockSort.POPULAR -> this
+        StockSort.POPULAR -> sortedByDescending { it.sold }
         StockSort.NAME -> sortedBy { it.product.name.lowercase() }
         StockSort.STOCK_LOW -> sortedBy { it.product.stock }
         StockSort.PRICE_HIGH -> sortedByDescending { it.product.price }

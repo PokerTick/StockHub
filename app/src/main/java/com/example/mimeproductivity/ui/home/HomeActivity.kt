@@ -59,10 +59,12 @@ class HomeActivity : AppCompatActivity() {
         binding.setup.shortcutPos.setOnClickListener {
             startActivity(Intent(this, AddTransactionActivity::class.java))
         }
-        // TODO: withdraw, order check, catalog, QR, share and the full product ranking.
+        // The stock list opens sorted by best seller.
+        binding.products.buttonSeeAll.setOnClickListener { openTab(R.id.nav_stock) }
+        // TODO: withdraw, order check, catalog, QR and share.
         listOf(
             binding.balance.buttonWithdraw, binding.status.buttonCheck, binding.promo.buttonCatalog,
-            binding.promo.buttonQr, binding.promo.buttonShare, binding.products.buttonSeeAll,
+            binding.promo.buttonQr, binding.promo.buttonShare,
         ).forEach { it.markUnavailable() }
     }
 

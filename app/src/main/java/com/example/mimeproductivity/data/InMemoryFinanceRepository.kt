@@ -2,7 +2,6 @@ package com.example.mimeproductivity.data
 
 import com.example.mimeproductivity.core.state.DailyLimitException
 import com.example.mimeproductivity.model.DailyUsage
-import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.model.Transaction
 import com.example.mimeproductivity.model.TransactionType
 import java.time.LocalDate
@@ -16,8 +15,6 @@ import kotlinx.coroutines.flow.update
 class InMemoryFinanceRepository(private val session: SessionRepository) : FinanceRepository, Loadable by InMemoryLoadable() {
     private val _transactions = MutableStateFlow(DummyFinanceData.transactions())
     override val transactions: StateFlow<List<Transaction>> = _transactions.asStateFlow()
-
-    override val topProducts: StateFlow<List<TopProduct>> = MutableStateFlow(DummyHomeData.topProducts).asStateFlow()
 
     override fun ensureWithinDailyLimit() {
         val profile = session.profile.value

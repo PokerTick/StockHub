@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.mimeproductivity.core.state.LoadState
 import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.FinanceSummary
+import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.model.soldPerProduct
 import java.time.LocalDate
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -13,7 +15,10 @@ import kotlinx.coroutines.launch
 
 class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
     val balanceVisible = state.getStateFlow(KEY_BALANCE_VISIBLE, true)
-    val topProducts = Repositories.finance.topProducts
+    val topProducts = combine(Repositories.stock.products, Repositories.stock.sales) { products, sales ->
+        val sold = sales.soldPerProduct(TopProduct.DAYS, LocalDate.now())
+        TopProduct.of(products, sold, SHOWN_PRODUCTS)
+    }
 
     val loadState = combine(Repositories.finance.loadState, Repositories.guide.loadState) { a, b ->
         listOf(a, b).minBy { if (it == LoadState.ERROR) 0 else if (it == LoadState.LOADING) 1 else 2 }
@@ -42,5 +47,6 @@ class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
     private companion object {
         const val KEY_BALANCE_VISIBLE = "balanceVisible"
         const val BALANCE_DAYS = 30
+        const val SHOWN_PRODUCTS = 2
     }
 }

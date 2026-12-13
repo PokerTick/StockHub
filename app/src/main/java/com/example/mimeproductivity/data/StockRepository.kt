@@ -5,10 +5,12 @@ import kotlinx.coroutines.flow.StateFlow
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.model.Sale
 
 interface StockRepository : Loadable {
     val products: StateFlow<List<Product>>
     val batches: StateFlow<List<ProductBatch>>
+    val sales: StateFlow<List<Sale>>
 
     suspend fun addProduct(
         name: String,

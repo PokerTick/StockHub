@@ -3,6 +3,7 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.model.Sale
 import com.example.mimeproductivity.model.sellFefo
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -19,6 +20,9 @@ class InMemoryStockRepository(private val finance: FinanceRepository) : StockRep
 
     private val _batches = MutableStateFlow(DummyBatchData.batches())
     override val batches: StateFlow<List<ProductBatch>> = _batches.asStateFlow()
+
+    private val _sales = MutableStateFlow(DummyHomeData.sales())
+    override val sales: StateFlow<List<Sale>> = _sales.asStateFlow()
 
     override suspend fun addProduct(
         name: String,
@@ -73,6 +77,7 @@ class InMemoryStockRepository(private val finance: FinanceRepository) : StockRep
         val product = _products.value.first { it.id == productId }
         finance.ensureWithinDailyLimit()
         _batches.update { it.sellFefo(productId, quantity) }
+        _sales.update { it + Sale(productId, quantity, LocalDate.now()) }
         finance.add(
             title, LocalDateTime.now(), product.price * quantity, method,
             income = true, category = category, note = "",
