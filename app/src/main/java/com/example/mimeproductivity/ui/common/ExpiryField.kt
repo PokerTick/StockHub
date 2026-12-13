@@ -11,7 +11,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-// The optional expiry date field, shared by restock and the new product form.
 fun TextInputLayout.showExpiry(input: EditText, date: LocalDate?) {
     input.setText(date?.let(::formatExpiryDate).orEmpty())
     setEndIconDrawable(if (date == null) R.drawable.ic_calendar else R.drawable.ic_remove)

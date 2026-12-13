@@ -80,7 +80,6 @@ class GuideActivity : AppCompatActivity() {
         categoryCards.forEach { (card, category) ->
             card.root.setOnClickListener { viewModel.toggleCategory(category) }
         }
-        // TODO: notifications.
     }
 
     private val categoryCards by lazy {

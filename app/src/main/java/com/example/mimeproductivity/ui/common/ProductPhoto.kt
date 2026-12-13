@@ -27,7 +27,6 @@ fun ImageView.showPhoto(uri: String?): Boolean {
     return true
 }
 
-// Restores the icon look on a recycled view.
 fun ImageView.showPhotoPlaceholder(icon: Int) {
     setImageResource(icon)
     ImageViewCompat.setImageTintList(this, ColorStateList.valueOf(context.getColor(R.color.primary)))

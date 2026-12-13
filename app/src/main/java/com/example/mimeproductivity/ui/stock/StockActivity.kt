@@ -115,7 +115,7 @@ class StockActivity : AppCompatActivity() {
             )
         }
         observeProducts()
-        // TODO: barcode scan, voice search.
+        // TODO: barcode scan.
     }
 
     private fun showTotalBadge(total: Int) {

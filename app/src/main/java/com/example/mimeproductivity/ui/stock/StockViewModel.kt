@@ -148,7 +148,6 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     fun restock(productId: String, quantity: Int, expiry: LocalDate?, code: String) =
         restocking.run { Repositories.stock.restock(productId, quantity, expiry, code) }
 
-    // Every product, whatever the search and filters show.
     fun exportProducts(): List<Product> = Repositories.stock.products.value.map { product ->
         product.copy(stock = batches.value.filter { it.productId == product.id }.sumOf { it.quantity })
     }
