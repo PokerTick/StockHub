@@ -33,14 +33,17 @@ import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.openAddStock
 import com.example.mimeproductivity.ui.common.padForMainScreen
+import com.example.mimeproductivity.ui.common.scanBarcode
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.common.showScanFailed
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.common.showUnavailable
 import com.example.mimeproductivity.ui.common.writeCsv
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.time.LocalDate
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 class StockActivity : AppCompatActivity() {
@@ -95,7 +98,10 @@ class StockActivity : AppCompatActivity() {
         binding.buttonBack.setOnClickListener { finish() }
         binding.buttonAddProduct.setOnClickListener { openAddStock() }
         binding.buttonSort.setOnClickListener(::showSortMenu)
-        binding.buttonScan.markUnavailable()
+        binding.buttonScan.setOnClickListener {
+            val model = viewModel
+            scanBarcode(model::onScanned) { binding.root.showScanFailed() }
+        }
         binding.buttonExport.setOnClickListener {
             saveExport.launch(getString(R.string.stock_export_name, LocalDate.now().toString()))
         }
@@ -117,7 +123,6 @@ class StockActivity : AppCompatActivity() {
             )
         }
         observeProducts()
-        // TODO: barcode scan.
     }
 
     private fun showTotalBadge(total: Int) {
@@ -160,6 +165,25 @@ class StockActivity : AppCompatActivity() {
             binding.textLowValue, summary.lowStock, R.string.stock_low_unit,
             R.color.error
         )
+    }
+
+    private fun openScanned(code: String) {
+        val product = viewModel.findByBarcode(code)
+        if (product != null) {
+            openDetail(product.id)
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.scan_unknown_title)
+            .setMessage(getString(R.string.scan_unknown_message, code))
+            .setNegativeButton(R.string.stock_delete_cancel, null)
+            .setPositiveButton(R.string.scan_unknown_add) { _, _ ->
+                startActivity(
+                    Intent(this, AddStockActivity::class.java)
+                        .putExtra(AddStockActivity.EXTRA_BARCODE, code)
+                )
+            }
+            .show()
     }
 
     private fun openDetail(productId: String) {
@@ -238,6 +262,12 @@ class StockActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.summary.collect(::showSummaries) }
+                launch {
+                    viewModel.scanned.filterNotNull().collect {
+                        viewModel.onScanned(null)
+                        openScanned(it)
+                    }
+                }
                 launch {
                     viewModel.businessName.collect {
                         binding.textStore.text = getString(R.string.stock_subtitle, it)

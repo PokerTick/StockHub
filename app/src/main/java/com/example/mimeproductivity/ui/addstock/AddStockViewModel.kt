@@ -28,6 +28,17 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         state[KEY_PHOTO] = uri
     }
 
+    // A scan result waits here until the screen, possibly a recreated one, puts it in the field.
+    val scanned = state.getStateFlow<String?>(KEY_SCANNED, null)
+
+    fun onScanned(code: String?) {
+        state[KEY_SCANNED] = code
+    }
+
+    // The other product already using this code, if any.
+    fun barcodeOwner(code: String): Product? = Repositories.stock.products.value
+        .find { code.isNotBlank() && it.barcode == code.trim() && it.id != editing?.id }
+
     // Kept here so a chosen date survives rotation.
     val expiry = state.getStateFlow<Long?>(KEY_EXPIRY, null)
 
@@ -62,13 +73,14 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         price: Long,
         supplier: String,
         code: String,
+        barcode: String,
     ) = saving.run {
         val old = editing
         if (old == null) {
             Repositories.stock.addProduct(
                 name.trim(), label, category, unit, quantity.value,
                 minStock ?: DEFAULT_MIN_STOCK, cost, price, supplier.trim(),
-                expiry.value?.let(LocalDate::ofEpochDay), code, photo.value,
+                expiry.value?.let(LocalDate::ofEpochDay), code, photo.value, barcode.trim(),
             )
         } else {
             // Keep the richer label and second category unless the owner picked another one.
@@ -85,6 +97,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
                     price = price,
                     supplier = supplier.trim(),
                     photoUri = photo.value,
+                    barcode = barcode.trim(),
                 )
             )
         }
@@ -95,6 +108,7 @@ class AddStockViewModel(private val state: SavedStateHandle) : ViewModel() {
         const val KEY_QUANTITY = "quantity"
         const val KEY_EXPIRY = "expiry"
         const val KEY_PHOTO = "photo"
+        const val KEY_SCANNED = "scanned"
         const val DEFAULT_QUANTITY = 10
         const val MAX_QUANTITY = 999_999
     }

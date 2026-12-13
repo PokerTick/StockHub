@@ -27,15 +27,17 @@ import com.example.mimeproductivity.model.Margin
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.expiryPicker
-import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
+import com.example.mimeproductivity.ui.common.scanBarcode
+import com.example.mimeproductivity.ui.common.showScanFailed
 import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showPhoto
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textfield.TextInputLayout
 import java.time.LocalDate
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 class AddStockActivity : AppCompatActivity() {
@@ -57,8 +59,16 @@ class AddStockActivity : AppCompatActivity() {
         if (resources.configuration.screenWidthDp < MIN_TWO_COLUMN_WIDTH) stackFieldColumns()
         binding.header.textSubtitle.setText(R.string.add_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
-        // TODO: barcode scan and camera capture.
-        binding.buttonScan.markUnavailable()
+        // TODO: camera capture.
+        binding.buttonScan.setOnClickListener {
+            val model = viewModel
+            scanBarcode(model::onScanned) { binding.root.showScanFailed() }
+        }
+        binding.inputBarcode.doAfterTextChanged { binding.layoutBarcode.isErrorEnabled = false }
+        // Only on first creation: afterwards the field restores itself.
+        if (savedInstanceState == null) {
+            binding.inputBarcode.setText(intent.getStringExtra(EXTRA_BARCODE))
+        }
         binding.areaPhoto.setOnClickListener {
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
@@ -95,6 +105,7 @@ class AddStockActivity : AppCompatActivity() {
         binding.spaceColumns.isVisible = false
         if (!fill) return
         binding.inputName.setText(product.name)
+        binding.inputBarcode.setText(product.barcode)
         val categories = resources.getStringArray(R.array.add_categories)
         binding.inputCategory.setText(categories[product.categories.first().ordinal], false)
         binding.inputUnit.setText(product.unit, false)
@@ -183,6 +194,12 @@ class AddStockActivity : AppCompatActivity() {
                 }
                 launch { viewModel.margin.collect(::showMargin) }
                 launch {
+                    viewModel.scanned.filterNotNull().collect {
+                        binding.inputBarcode.setText(it)
+                        viewModel.onScanned(null)
+                    }
+                }
+                launch {
                     viewModel.expiry.collect {
                         binding.layoutExpiry.showExpiry(
                             binding.inputExpiry, it?.let(LocalDate::ofEpochDay)
@@ -232,7 +249,11 @@ class AddStockActivity : AppCompatActivity() {
         val priceOk = require(binding.layoutPrice, R.string.add_error_price) {
             (binding.inputPrice.text.toString().toLongOrNull() ?: 0) > 0
         }
-        if (nameOk && costOk && priceOk) {
+        val barcode = binding.inputBarcode.text.toString()
+        val owner = viewModel.barcodeOwner(barcode)
+        binding.layoutBarcode.isErrorEnabled = owner != null
+        if (owner != null) binding.layoutBarcode.error = getString(R.string.add_error_barcode, owner.name)
+        if (nameOk && costOk && priceOk && owner == null) {
             val categories = resources.getStringArray(R.array.add_categories)
             val categoryText = binding.inputCategory.text.toString()
             // The dropdown order matches Category, so its position picks the enum value.
@@ -248,6 +269,7 @@ class AddStockActivity : AppCompatActivity() {
                 price = binding.inputPrice.text.toString().toLong(),
                 supplier = binding.inputSupplier.text.toString(),
                 code = binding.inputCode.text.toString(),
+                barcode = barcode,
             )
         }
     }
@@ -261,6 +283,7 @@ class AddStockActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_PRODUCT_ID = "productId"
+        const val EXTRA_BARCODE = "barcode"
         private const val TAG_DATE = "expiryPicker"
         private const val MIN_TWO_COLUMN_WIDTH = 320
 

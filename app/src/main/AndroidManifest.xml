@@ -13,6 +13,11 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@style/Theme.StockHub">
+        <!-- Lets Play services download the scanner when the app is installed, not on the first scan. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
+
         <activity
             android:name=".ui.login.LoginActivity"
             android:exported="true"

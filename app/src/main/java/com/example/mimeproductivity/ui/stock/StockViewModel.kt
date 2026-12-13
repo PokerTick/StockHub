@@ -44,6 +44,15 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     private val sort = state.getStateFlow(KEY_SORT, StockSort.POPULAR)
     val deleting = SaveAction(viewModelScope)
 
+    // A scan result waits here until the screen, possibly a recreated one, can act on it.
+    val scanned = state.getStateFlow<String?>(KEY_SCANNED, null)
+
+    fun onScanned(code: String?) {
+        state[KEY_SCANNED] = code
+    }
+
+    fun findByBarcode(code: String) = Repositories.stock.products.value.find { it.barcode == code }
+
     val isOwner = Repositories.session.isOwner
     val businessName = Repositories.session.profile.map { it.businessName }
     val loadState = Repositories.stock.loadState
@@ -89,7 +98,8 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
                 (selected == null || selected in product.categories) &&
                     (wanted == null || product.status == wanted) &&
                     (from == null || product.supplier == from) &&
-                    product.name.contains(text.trim(), ignoreCase = true)
+                    (product.name.contains(text.trim(), ignoreCase = true) ||
+                        product.barcode.contains(text.trim(), ignoreCase = true))
             }
             StockState(matches, wanted != null || from != null, StockSort.POPULAR, all.isNotEmpty())
         }.combine(sort) { shown, by -> shown.copy(items = shown.items.sortedFor(by), sort = by) }
@@ -157,6 +167,7 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     private companion object {
         const val KEY_QUERY = "query"
+        const val KEY_SCANNED = "scanned"
         const val KEY_SORT = "sort"
         const val KEY_CATEGORY = "category"
         const val KEY_STATUS = "status"

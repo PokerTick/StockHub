@@ -490,4 +490,11 @@
     <string name="staff_remove_confirm">Hapus Staf</string>
     <string name="staff_removed">Staf dihapus.</string>
     <string name="action_show_password">Tampilkan atau sembunyikan kata sandi</string>
+    <string name="add_label_barcode">BARCODE (OPSIONAL)</string>
+    <string name="add_hint_barcode">Ketik atau tekan Scan</string>
+    <string name="add_error_barcode">Sudah dipakai %1$s</string>
+    <string name="scan_failed">Pemindai belum siap. Pastikan internet aktif, lalu coba lagi.</string>
+    <string name="scan_unknown_title">Barcode belum terdaftar</string>
+    <string name="scan_unknown_message">Tidak ada produk dengan barcode %1$s.</string>
+    <string name="scan_unknown_add">Tambah Produk</string>
 </resources>
