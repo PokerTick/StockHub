@@ -27,6 +27,7 @@ import com.example.mimeproductivity.ui.common.setUpTabs
 import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.finance.formatTransactionTime
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
+import java.time.LocalTime
 import kotlin.math.abs
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -63,6 +64,19 @@ class HomeActivity : AppCompatActivity() {
             binding.balance.buttonWithdraw, binding.status.buttonCheck, binding.promo.buttonCatalog,
             binding.promo.buttonQr, binding.promo.buttonShare, binding.products.buttonSeeAll,
         ).forEach { it.markUnavailable() }
+    }
+
+    // Set on every start so the greeting stays right when the app is reopened later.
+    override fun onStart() {
+        super.onStart()
+        binding.textGreeting.setText(
+            when (LocalTime.now().hour) {
+                in 4..10 -> R.string.home_greeting_morning
+                in 11..14 -> R.string.home_greeting_noon
+                in 15..17 -> R.string.home_greeting_afternoon
+                else -> R.string.home_greeting_evening
+            }
+        )
     }
 
     private fun showGuideProgress(progress: GuideProgress) = with(binding.setup) {

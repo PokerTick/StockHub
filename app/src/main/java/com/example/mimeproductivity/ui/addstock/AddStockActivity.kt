@@ -88,6 +88,7 @@ class AddStockActivity : AppCompatActivity() {
     // Stock is changed through restock batches, so the quantity stepper is hidden here.
     private fun showEditing(product: Product, fill: Boolean) {
         binding.textFormTitle.setText(R.string.edit_title)
+        binding.header.textSubtitle.setText(R.string.edit_title)
         binding.buttonSave.setText(R.string.edit_save)
         binding.boxQuantity.isVisible = false
         binding.boxBatch.isVisible = false
