@@ -22,6 +22,7 @@ import com.example.mimeproductivity.ui.common.expiryPicker
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.paywall.showDailyLimit
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -182,6 +183,10 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             SaveState.FAILED -> {
                 viewModel.selling.reset()
                 binding.root.showSaveFailed { sell() }
+            }
+            SaveState.LIMIT_REACHED -> {
+                viewModel.selling.reset()
+                requireActivity().showDailyLimit(binding.root)
             }
             else -> Unit
         }

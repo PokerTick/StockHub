@@ -71,6 +71,7 @@ class InMemoryStockRepository(private val finance: FinanceRepository) : StockRep
         method: String,
     ) {
         val product = _products.value.first { it.id == productId }
+        finance.ensureWithinDailyLimit()
         _batches.update { it.sellFefo(productId, quantity) }
         finance.add(
             title, LocalDateTime.now(), product.price * quantity, method,

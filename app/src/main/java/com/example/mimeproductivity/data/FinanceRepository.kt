@@ -9,6 +9,9 @@ interface FinanceRepository : Loadable {
     val transactions: StateFlow<List<Transaction>>
     val topProducts: StateFlow<List<TopProduct>>
 
+    // Throws DailyLimitException once a free account has used up today's entries.
+    fun ensureWithinDailyLimit()
+
     suspend fun add(
         title: String,
         dateTime: LocalDateTime,

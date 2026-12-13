@@ -2,12 +2,22 @@ package com.example.mimeproductivity.ui.profile
 
 import androidx.lifecycle.ViewModel
 import com.example.mimeproductivity.data.Repositories
+import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.UserProfile
+import java.time.LocalDate
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 
 class ProfileViewModel : ViewModel() {
     val profile: StateFlow<UserProfile> = Repositories.session.profile
+
+    // Null on Premium, which has no limit to show.
+    val usage = combine(Repositories.finance.transactions, profile) { all, user ->
+        if (user.isPremium) null else DailyUsage.of(all, user.dailyLimit, LocalDate.now())
+    }
+
+    fun limitForDemo(enabled: Boolean) = Repositories.session.setDemoLimit(enabled)
 
     fun previewAsStaff(staff: Boolean) =
         Repositories.session.setRole(if (staff) Role.STAFF else Role.OWNER)

@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ActivityProfileBinding
+import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.UserProfile
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
@@ -50,8 +51,12 @@ class ProfileActivity : AppCompatActivity() {
         binding.buttonLogout.setOnClickListener { confirmLogout() }
         // Listen to taps only: a listener on every check change would also fire when state is restored.
         binding.switchStaff.setOnClickListener { viewModel.previewAsStaff(binding.switchStaff.isChecked) }
+        binding.switchDemoLimit.setOnClickListener {
+            viewModel.limitForDemo(binding.switchDemoLimit.isChecked)
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.usage.collect(::showUsage) }
                 viewModel.profile.collect(::showProfile)
             }
         }
@@ -65,8 +70,18 @@ class ProfileActivity : AppCompatActivity() {
         binding.textBusinessType.text = profile.businessType
         binding.textPhone.text = profile.phone
         binding.switchStaff.isChecked = !owner
+        binding.switchDemoLimit.isChecked = profile.dailyLimit < DailyUsage.FREE_LIMIT
         // Only the owner can change the plan (PRD Feature J).
         binding.actionPremium.root.isVisible = owner && !profile.isPremium
+    }
+
+    private fun showUsage(usage: DailyUsage?) {
+        binding.groupUsage.isVisible = usage != null
+        if (usage == null) return
+        binding.textUsage.text = getString(R.string.profile_usage, usage.used, usage.limit)
+        binding.progressUsage.max = usage.limit
+        binding.progressUsage.progress = usage.used
+        binding.progressUsage.contentDescription = binding.textUsage.text
     }
 
     private fun showPaywall() {

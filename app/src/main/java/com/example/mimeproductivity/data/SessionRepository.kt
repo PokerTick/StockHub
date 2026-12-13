@@ -25,4 +25,7 @@ interface SessionRepository {
 
     // Demo only: lets the owner preview what a staff account sees.
     fun setRole(role: Role)
+
+    // Demo only: a tiny limit lets the paywall be shown without 150 entries.
+    fun setDemoLimit(enabled: Boolean)
 }

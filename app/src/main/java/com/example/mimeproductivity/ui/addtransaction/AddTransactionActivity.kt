@@ -14,6 +14,7 @@ import com.example.mimeproductivity.databinding.ActivityAddTransactionBinding
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.paywall.showDailyLimit
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -97,6 +98,10 @@ class AddTransactionActivity : AppCompatActivity() {
                             SaveState.FAILED -> {
                                 viewModel.saving.reset()
                                 binding.root.showSaveFailed { save() }
+                            }
+                            SaveState.LIMIT_REACHED -> {
+                                viewModel.saving.reset()
+                                showDailyLimit(binding.root)
                             }
                             else -> Unit
                         }

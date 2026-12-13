@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-enum class SaveState { IDLE, SAVING, SAVED, FAILED }
+enum class SaveState { IDLE, SAVING, SAVED, FAILED, LIMIT_REACHED }
 
 // One write at a time, so a double tap on a slow network cannot save twice.
 class SaveAction(private val scope: CoroutineScope) {
@@ -22,6 +22,8 @@ class SaveAction(private val scope: CoroutineScope) {
                 SaveState.SAVED
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: DailyLimitException) {
+                SaveState.LIMIT_REACHED
             } catch (e: Exception) {
                 SaveState.FAILED
             }

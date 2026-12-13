@@ -41,9 +41,11 @@ class PaywallSheet : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val limitReached = arguments?.getBoolean(ARG_LIMIT_REACHED) == true
-        binding.textReason.setText(
-            if (limitReached) R.string.paywall_reason_limit else R.string.paywall_reason_default
-        )
+        binding.textReason.text = if (limitReached) {
+            getString(R.string.paywall_reason_limit, arguments?.getInt(ARG_LIMIT))
+        } else {
+            getString(R.string.paywall_reason_default)
+        }
         rows.forEach { row ->
             ViewPlanRowBinding.inflate(layoutInflater, binding.listPlans, true).apply {
                 textFeature.setText(row.feature)
@@ -79,10 +81,10 @@ class PaywallSheet : BottomSheetDialogFragment() {
     companion object {
         const val TAG = "PaywallSheet"
         private const val ARG_LIMIT_REACHED = "limitReached"
+        private const val ARG_LIMIT = "limit"
 
-        // TODO: open with limitReached = true when the API answers 402 TIER_LIMIT_EXCEEDED.
-        fun newInstance(limitReached: Boolean) = PaywallSheet().apply {
-            arguments = bundleOf(ARG_LIMIT_REACHED to limitReached)
+        fun newInstance(limitReached: Boolean, limit: Int = 0) = PaywallSheet().apply {
+            arguments = bundleOf(ARG_LIMIT_REACHED to limitReached, ARG_LIMIT to limit)
         }
     }
 }

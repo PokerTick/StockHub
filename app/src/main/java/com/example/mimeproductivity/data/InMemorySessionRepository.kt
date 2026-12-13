@@ -1,5 +1,6 @@
 package com.example.mimeproductivity.data
 
+import com.example.mimeproductivity.model.DailyUsage
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.UserProfile
 import kotlinx.coroutines.flow.Flow
@@ -44,5 +45,13 @@ class InMemorySessionRepository : SessionRepository {
 
     override fun setRole(role: Role) {
         _profile.update { it.copy(role = role) }
+    }
+
+    override fun setDemoLimit(enabled: Boolean) {
+        _profile.update { it.copy(dailyLimit = if (enabled) DEMO_LIMIT else DailyUsage.FREE_LIMIT) }
+    }
+
+    private companion object {
+        const val DEMO_LIMIT = 5
     }
 }

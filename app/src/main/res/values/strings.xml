@@ -381,7 +381,7 @@
     <string name="action_open_steps">Buka langkah membangun usaha</string>
     <string name="paywall_title">Upgrade ke Premium</string>
     <string name="paywall_reason_default">Catat transaksi tanpa batas dan simpan seluruh riwayat usahamu.</string>
-    <string name="paywall_reason_limit">Batas 150 transaksi harian akun Gratis tercapai. Upgrade ke Premium untuk lanjut mencatat hari ini.</string>
+    <string name="paywall_reason_limit">Batas %1$d transaksi harian akun Gratis tercapai. Upgrade ke Premium untuk lanjut mencatat hari ini.</string>
     <string name="paywall_free">GRATIS</string>
     <string name="paywall_premium">PREMIUM</string>
     <string name="paywall_row_transactions">Transaksi harian</string>
@@ -451,4 +451,8 @@
         <item>@string/onboarding_stage_running</item>
         <item>@string/onboarding_stage_new</item>
     </string-array>
+    <string name="profile_label_usage">TRANSAKSI HARI INI</string>
+    <string name="profile_usage">%1$d dari %2$d transaksi</string>
+    <string name="profile_demo_limit">Batas 5 transaksi per hari (demo)</string>
+    <string name="limit_reached_staff">Batas transaksi harian tercapai. Minta pemilik untuk upgrade.</string>
 </resources>
