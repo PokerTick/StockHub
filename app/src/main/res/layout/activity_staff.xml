@@ -127,7 +127,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm"
-                app:endIconMode="password_toggle">
+                app:endIconMode="password_toggle"
+                app:endIconContentDescription="@string/action_show_password">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_password"

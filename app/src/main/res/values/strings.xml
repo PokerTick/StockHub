@@ -489,4 +489,5 @@
     <string name="staff_remove_cancel">Batal</string>
     <string name="staff_remove_confirm">Hapus Staf</string>
     <string name="staff_removed">Staf dihapus.</string>
+    <string name="action_show_password">Tampilkan atau sembunyikan kata sandi</string>
 </resources>

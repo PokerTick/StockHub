@@ -177,6 +177,7 @@
                 app:startIconTint="@color/hint"
                 app:endIconDrawable="@drawable/ic_password_toggle_slashed"
                 app:endIconMode="password_toggle"
+                app:endIconContentDescription="@string/action_show_password"
                 app:endIconTint="@color/hint">
 
                 <com.google.android.material.textfield.TextInputEditText

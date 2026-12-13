@@ -40,6 +40,8 @@ class LoginActivity : AppCompatActivity() {
         binding.buttonRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
+        // Decorative icon: a null listener keeps TalkBack from stopping on it.
+        binding.layoutPhone.setEndIconOnClickListener(null)
         binding.layoutPhone.clearErrorWhenTyping()
         binding.layoutPassword.clearErrorWhenTyping()
         binding.buttonLogin.setOnClickListener { login() }

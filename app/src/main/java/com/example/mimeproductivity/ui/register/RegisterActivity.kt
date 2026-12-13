@@ -44,6 +44,9 @@ class RegisterActivity : AppCompatActivity() {
         binding.divider.textDivider.setText(R.string.register_divider)
         styleDivider()
         highlightTermsLinks()
+        // Decorative icons: a null listener keeps TalkBack from stopping on it.
+        binding.layoutName.setStartIconOnClickListener(null)
+        binding.layoutPassword.setStartIconOnClickListener(null)
         binding.header.buttonBack.setOnClickListener { finish() }
         binding.buttonLogin.setOnClickListener { finish() }
         binding.checkTerms.setOnCheckedChangeListener { _, _ -> binding.textTermsError.isVisible = false }

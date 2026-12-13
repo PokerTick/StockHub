@@ -101,6 +101,8 @@ class StockActivity : AppCompatActivity() {
         }
         // The long hint is cut off once the system font is enlarged.
         if (resources.configuration.fontScale > 1f) binding.inputSearch.setHint(R.string.stock_search_hint_short)
+        // Decorative icon: a null listener keeps TalkBack from stopping on it.
+        binding.layoutSearch.setStartIconOnClickListener(null)
         binding.layoutSearch.setEndIconOnClickListener { startVoiceSearch() }
         binding.buttonFilter.setOnClickListener { openFilter() }
         binding.inputSearch.doAfterTextChanged { viewModel.search(it.toString()) }
