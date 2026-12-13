@@ -458,4 +458,10 @@
     <string name="stock_export">Ekspor CSV</string>
     <string name="stock_export_name">stok-produk-%1$s.csv</string>
     <string name="stock_exported">Daftar stok tersimpan.</string>
+    <plurals name="forecast_days">
+        <item quantity="other">Stok diperkirakan habis dalam %1$d hari</item>
+    </plurals>
+    <string name="forecast_not_enough">Catat penjualan minimal 4 minggu agar perkiraan stok muncul.</string>
+    <string name="forecast_no_sales">Belum ada penjualan 8 minggu terakhir, jadi belum bisa diperkirakan.</string>
+    <string name="forecast_sold_out">Stok sudah habis.</string>
 </resources>

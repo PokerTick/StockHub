@@ -18,6 +18,7 @@ import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.BottomSheetProductDetailBinding
 import com.example.mimeproductivity.databinding.ViewBatchRowBinding
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.model.StockForecast
 import com.example.mimeproductivity.ui.common.expiryPicker
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.showExpiry
@@ -94,6 +95,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
                     }
                 }
                 launch { viewModel.batchesOf(productId).collect(::showBatches) }
+                launch { viewModel.forecast(productId).collect(::showForecast) }
                 launch { viewModel.restocking.state.collect(::showRestockState) }
                 launch { viewModel.selling.state.collect(::showSaleState) }
             }
@@ -122,6 +124,16 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun showForecast(forecast: StockForecast) {
+        binding.textForecast.text = when (forecast) {
+            StockForecast.NotEnoughData -> getString(R.string.forecast_not_enough)
+            StockForecast.NoRecentSales -> getString(R.string.forecast_no_sales)
+            StockForecast.SoldOut -> getString(R.string.forecast_sold_out)
+            is StockForecast.DaysLeft ->
+                resources.getQuantityString(R.plurals.forecast_days, forecast.days, forecast.days)
+        }
     }
 
     private fun showBatches(batches: List<ProductBatch>) {

@@ -8,6 +8,7 @@ import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.Category
 import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
+import com.example.mimeproductivity.model.StockForecast
 import com.example.mimeproductivity.model.StockStatus
 import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.model.soldPerProduct
@@ -101,6 +102,11 @@ class StockViewModel(private val state: SavedStateHandle) : ViewModel() {
     }
 
     fun product(id: String): Flow<StockItem?> = items.map { all -> all.find { it.product.id == id } }
+
+    fun forecast(id: String): Flow<StockForecast> =
+        combine(product(id), Repositories.stock.sales) { item, sales ->
+            StockForecast.of(sales, id, item?.product?.stock ?: 0, LocalDate.now())
+        }
 
     fun batchesOf(id: String): Flow<List<ProductBatch>> = batches.map { all ->
         all.filter { it.productId == id && it.quantity > 0 }

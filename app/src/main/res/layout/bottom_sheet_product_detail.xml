@@ -35,6 +35,16 @@
         tools:text="Total stok: 48 pcs" />
 
     <TextView
+        android:id="@+id/text_forecast"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:background="@drawable/bg_square_white"
+        android:padding="@dimen/space_md"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        tools:text="Stok diperkirakan habis dalam 12 hari" />
+
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_lg"
