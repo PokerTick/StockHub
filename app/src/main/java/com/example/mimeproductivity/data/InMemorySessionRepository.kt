@@ -26,6 +26,11 @@ class InMemorySessionRepository : SessionRepository {
         _staff.update { it + StaffMember(name, phone) }
     }
 
+    // TODO: call DELETE /business/staff, which also ends that account's sessions.
+    override suspend fun removeStaff(phone: String) {
+        _staff.update { staff -> staff.filterNot { it.phone == phone } }
+    }
+
     // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
     override suspend fun login(phone: String, password: String) = Unit
 

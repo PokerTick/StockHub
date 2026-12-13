@@ -27,6 +27,8 @@ interface SessionRepository {
 
     suspend fun addStaff(name: String, phone: String, password: String)
 
+    suspend fun removeStaff(phone: String)
+
     // Right to erasure under UU PDP; the server does the deleting.
     suspend fun requestDeletion()
 

@@ -1,27 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/space_sm"
     android:background="@drawable/bg_square_white"
-    android:padding="@dimen/space_md"
-    android:screenReaderFocusable="true"
-    android:orientation="vertical">
+    android:gravity="center_vertical"
+    android:padding="@dimen/space_md">
 
-    <TextView
-        android:id="@+id/text_name"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.StockHub.Title"
-        tools:text="Staf Contoh" />
+        android:layout_weight="1"
+        android:screenReaderFocusable="true"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/text_phone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceLabelMedium"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        tools:text="+62 812345678" />
+        <TextView
+            android:id="@+id/text_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.StockHub.Title"
+            tools:text="Staf Contoh" />
+
+        <TextView
+            android:id="@+id/text_phone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="+62 812345678" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/button_remove"
+        style="@style/Widget.StockHub.RoundButton"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginStart="@dimen/space_sm"
+        android:src="@drawable/ic_remove"
+        app:tint="?attr/colorError"
+        tools:ignore="ContentDescription" />
 </LinearLayout>

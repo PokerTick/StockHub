@@ -483,4 +483,10 @@
     <string name="catalog_line">• %1$s: %2$s</string>
     <string name="catalog_empty">Belum ada produk yang tersedia untuk dibagikan.</string>
     <string name="stock_search_hint_short">Cari produk...</string>
+    <string name="staff_remove_description">Hapus staf %1$s</string>
+    <string name="staff_remove_title">Hapus %1$s?</string>
+    <string name="staff_remove_message">Akun ini tidak bisa lagi masuk ke usahamu.</string>
+    <string name="staff_remove_cancel">Batal</string>
+    <string name="staff_remove_confirm">Hapus Staf</string>
+    <string name="staff_removed">Staf dihapus.</string>
 </resources>

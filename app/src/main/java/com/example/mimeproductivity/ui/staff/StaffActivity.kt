@@ -18,11 +18,13 @@ import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class StaffActivity : AppCompatActivity() {
     private lateinit var binding: ActivityStaffBinding
     private val viewModel: StaffViewModel by viewModels()
+    private var lastRemoved: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +40,7 @@ class StaffActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.staff.collect(::showStaff) }
+                launch { viewModel.removing.state.collect(::showRemoveState) }
                 viewModel.saving.state.collect(::showSaveState)
             }
         }
@@ -64,7 +67,31 @@ class StaffActivity : AppCompatActivity() {
             ItemStaffBinding.inflate(layoutInflater, binding.listStaff, true).apply {
                 textName.text = member.name
                 textPhone.text = getString(R.string.staff_phone, member.phone)
+                buttonRemove.contentDescription = getString(R.string.staff_remove_description, member.name)
+                buttonRemove.setOnClickListener { confirmRemoval(member) }
             }
+        }
+    }
+
+    private fun confirmRemoval(member: StaffMember) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.staff_remove_title, member.name))
+            .setMessage(R.string.staff_remove_message)
+            .setNegativeButton(R.string.staff_remove_cancel, null)
+            .setPositiveButton(R.string.staff_remove_confirm) { _, _ ->
+                lastRemoved = member.phone
+                viewModel.remove(member.phone)
+            }
+            .show()
+    }
+
+    private fun showRemoveState(state: SaveState) {
+        if (state == SaveState.SAVED) {
+            viewModel.removing.reset()
+            Toast.makeText(this, R.string.staff_removed, Toast.LENGTH_SHORT).show()
+        } else if (state == SaveState.FAILED) {
+            viewModel.removing.reset()
+            binding.root.showSaveFailed { lastRemoved?.let(viewModel::remove) }
         }
     }
 

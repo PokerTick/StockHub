@@ -19,6 +19,9 @@ data class StaffErrors(
 class StaffViewModel : ViewModel() {
     val staff = Repositories.session.staff
     val saving = SaveAction(viewModelScope)
+    val removing = SaveAction(viewModelScope)
+
+    fun remove(phone: String) = removing.run { Repositories.session.removeStaff(phone) }
 
     fun submit(name: String, phone: String, password: String): StaffErrors {
         val number = AuthValidator.normalizePhone(phone)
