@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -61,11 +62,26 @@ class HomeActivity : AppCompatActivity() {
         }
         // The stock list opens sorted by best seller.
         binding.products.buttonSeeAll.setOnClickListener { openTab(R.id.nav_stock) }
-        // TODO: withdraw, order check, catalog, QR and share.
+        binding.promo.buttonShare.setOnClickListener { shareCatalog() }
+        // TODO: withdraw, order check, online catalog and QR.
         listOf(
             binding.balance.buttonWithdraw, binding.status.buttonCheck, binding.promo.buttonCatalog,
-            binding.promo.buttonQr, binding.promo.buttonShare,
+            binding.promo.buttonQr,
         ).forEach { it.markUnavailable() }
+    }
+
+    private fun shareCatalog() {
+        val products = viewModel.catalogProducts()
+        if (products.isEmpty()) {
+            Toast.makeText(this, R.string.catalog_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val lines = products.joinToString("\n") {
+            getString(R.string.catalog_line, it.name, formatRupiah(it.price))
+        }
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, getString(R.string.catalog_message, viewModel.storeName, lines))
+        startActivity(Intent.createChooser(send, getString(R.string.action_share)))
     }
 
     // Set on every start so the greeting stays right when the app is reopened later.

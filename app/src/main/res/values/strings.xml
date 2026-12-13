@@ -479,4 +479,7 @@
     <string name="staff_add">Tambah Staf</string>
     <string name="staff_added">Staf ditambahkan.</string>
     <string name="staff_error_phone_taken">Nomor ini sudah terdaftar</string>
+    <string name="catalog_message">Katalog %1$s\n\n%2$s</string>
+    <string name="catalog_line">• %1$s: %2$s</string>
+    <string name="catalog_empty">Belum ada produk yang tersedia untuk dibagikan.</string>
 </resources>

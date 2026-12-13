@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.mimeproductivity.core.state.LoadState
 import com.example.mimeproductivity.data.Repositories
 import com.example.mimeproductivity.model.FinanceSummary
+import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.TopProduct
 import com.example.mimeproductivity.model.soldPerProduct
 import java.time.LocalDate
@@ -39,6 +40,14 @@ class HomeViewModel(private val state: SavedStateHandle) : ViewModel() {
 
     // The list is newest first, so this is when the balance last changed.
     val updatedAt = Repositories.finance.transactions.map { it.firstOrNull()?.dateTime }
+
+    // What can be sold right now; buying prices never leave the app this way.
+    fun catalogProducts(): List<Product> {
+        val inStock = Repositories.stock.batches.value.filter { it.quantity > 0 }.map { it.productId }.toSet()
+        return Repositories.stock.products.value.filter { it.id in inStock }
+    }
+
+    val storeName get() = Repositories.session.profile.value.businessName
 
     fun toggleBalance() {
         state[KEY_BALANCE_VISIBLE] = !balanceVisible.value
