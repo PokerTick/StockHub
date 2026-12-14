@@ -296,7 +296,7 @@
     <string name="profile_label_phone">NOMOR HP</string>
     <string name="profile_section_other">LAINNYA</string>
     <string name="profile_privacy_subtitle">Cara StockHub menjaga data usahamu</string>
-    <string name="profile_privacy_text">Konten contoh. StockHub hanya memakai data usahamu untuk menjalankan fitur aplikasi, seperti stok dan laporan keuangan. Teks kebijakan privasi resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
+    <string name="profile_privacy_text">Konten contoh. StockHub hanya memakai data usahamu untuk menjalankan fitur aplikasi, seperti stok dan laporan keuangan. Scan barcode memakai layanan Google di HP: aplikasi hanya menerima kode hasil scan, dan layanan itu dapat mengirim data diagnostik ke Google. Bagian scan ini contoh dan perlu disetujui tim. Teks kebijakan privasi resmi akan ditambahkan oleh tim sebelum aplikasi dirilis.</string>
     <string name="profile_privacy_close">Tutup</string>
     <string name="profile_logout">Keluar dari Akun</string>
     <string name="profile_logout_title">Keluar dari akun?</string>
