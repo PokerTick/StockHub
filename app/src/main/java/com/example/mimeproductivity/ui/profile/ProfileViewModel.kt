@@ -10,6 +10,7 @@ import com.example.mimeproductivity.model.UserProfile
 import java.time.LocalDate
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
 
 class ProfileViewModel : ViewModel() {
     val deleting = SaveAction(viewModelScope)
@@ -20,7 +21,16 @@ class ProfileViewModel : ViewModel() {
         if (user.isPremium) null else DailyUsage.of(all, user.dailyLimit, LocalDate.now())
     }
 
-    suspend fun logout() = Repositories.session.logout()
+    val notifications = Repositories.alertStore.enabled
+
+    fun setNotifications(enabled: Boolean) {
+        viewModelScope.launch { Repositories.alertStore.setEnabled(enabled) }
+    }
+
+    suspend fun logout() {
+        Repositories.alertStore.setEnabled(false)
+        Repositories.session.logout()
+    }
 
     fun requestDeletion() = deleting.run { Repositories.session.requestDeletion() }
 

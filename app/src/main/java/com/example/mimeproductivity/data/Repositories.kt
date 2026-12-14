@@ -11,9 +11,12 @@ import kotlinx.coroutines.runBlocking
 object Repositories {
     private lateinit var sessionStore: SessionStore
     private lateinit var database: StockHubDatabase
+    lateinit var alertStore: AlertStore
+        private set
 
     fun init(context: Context) {
         sessionStore = SessionStore(context)
+        alertStore = AlertStore(context)
         database = Room.databaseBuilder(context, StockHubDatabase::class.java, "stockhub.db").build()
         // Any screen may be the first one after Android restarts the app, and it reads current
         // values at once, so the small local database is loaded before the first screen.

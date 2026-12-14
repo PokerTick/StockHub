@@ -1,8 +1,12 @@
 package com.example.mimeproductivity.ui.profile
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -21,14 +25,21 @@ import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.common.showLegalDialog
 import com.example.mimeproductivity.ui.common.showSaveFailed
 import com.example.mimeproductivity.ui.login.LoginActivity
+import com.example.mimeproductivity.ui.notification.StockAlertWorker
 import com.example.mimeproductivity.ui.paywall.PaywallSheet
 import com.example.mimeproductivity.ui.staff.StaffActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class ProfileActivity : AppCompatActivity() {
     private lateinit var binding: ActivityProfileBinding
     private val viewModel: ProfileViewModel by viewModels()
+
+    private val askNotifications =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) enableNotifications() else showNotificationsBlocked()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,9 +77,25 @@ class ProfileActivity : AppCompatActivity() {
         binding.switchDemoLimit.setOnClickListener {
             viewModel.limitForDemo(binding.switchDemoLimit.isChecked)
         }
+        binding.switchNotification.setOnClickListener {
+            when {
+                !binding.switchNotification.isChecked -> {
+                    viewModel.setNotifications(false)
+                    StockAlertWorker.cancel(this)
+                }
+                canNotify() -> enableNotifications()
+                else -> askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.usage.collect(::showUsage) }
+                // Collected again on return from system settings, where the permission may change.
+                launch {
+                    viewModel.notifications.collect {
+                        binding.switchNotification.isChecked = it && canNotify()
+                    }
+                }
                 launch { viewModel.deleting.state.collect(::showDeletion) }
                 viewModel.profile.collect(::showProfile)
             }
@@ -98,6 +125,28 @@ class ProfileActivity : AppCompatActivity() {
         binding.progressUsage.max = usage.limit
         binding.progressUsage.progress = usage.used
         binding.progressUsage.contentDescription = binding.textUsage.text
+    }
+
+    private fun canNotify() =
+        checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    private fun enableNotifications() {
+        binding.switchNotification.isChecked = true
+        viewModel.setNotifications(true)
+        StockAlertWorker.schedule(this)
+    }
+
+    // Android stops showing the dialog after repeated refusals, so offer the settings screen.
+    private fun showNotificationsBlocked() {
+        binding.switchNotification.isChecked = false
+        Snackbar.make(binding.root, R.string.profile_notification_blocked, Snackbar.LENGTH_LONG)
+            .setAction(R.string.profile_notification_settings) {
+                startActivity(
+                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                )
+            }
+            .show()
     }
 
     private fun showPaywall() {
@@ -139,6 +188,7 @@ class ProfileActivity : AppCompatActivity() {
     // Clearing the task removes Home and the tabs, so Back cannot return to a signed-out session.
     private fun logout() = lifecycleScope.launch {
         viewModel.logout()
+        StockAlertWorker.cancel(this@ProfileActivity)
         // TODO: also clear tokens and cached business data once they exist.
         startActivity(
             Intent(this@ProfileActivity, LoginActivity::class.java)

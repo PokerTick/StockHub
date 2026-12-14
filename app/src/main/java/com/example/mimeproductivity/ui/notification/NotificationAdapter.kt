@@ -26,14 +26,10 @@ class NotificationAdapter : ListAdapter<StockAlert, NotificationAdapter.Holder>(
             val context = root.context
             val product = alert.product
             val resources = context.resources
+            textTitle.text = alert.title(context)
             when (alert) {
                 is StockAlert.LowStock -> {
-                    val out = product.status == StockStatus.OUT
-                    textTitle.text = context.getString(
-                        if (out) R.string.notification_out else R.string.notification_low,
-                        product.name,
-                    )
-                    textMessage.text = if (out) {
+                    textMessage.text = if (product.status == StockStatus.OUT) {
                         context.getString(R.string.notification_out_message)
                     } else {
                         context.getString(
@@ -43,7 +39,6 @@ class NotificationAdapter : ListAdapter<StockAlert, NotificationAdapter.Holder>(
                 }
                 is StockAlert.Expiring -> {
                     val days = alert.daysLeft.toInt()
-                    textTitle.text = context.getString(R.string.notification_expiry, product.name)
                     val status = when {
                         days < 0 -> context.getString(R.string.expiry_expired)
                         days == 0 -> context.getString(R.string.expiry_today)

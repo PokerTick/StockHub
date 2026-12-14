@@ -8,8 +8,12 @@ sealed interface StockAlert {
     // Lower comes first: what cannot wait until tomorrow sits at the top.
     val priority: Int
 
+    // Changes when the situation gets worse, so that is announced again.
+    val key: String
+
     data class LowStock(override val product: Product) : StockAlert {
         override val priority get() = if (product.status == StockStatus.OUT) 1 else 2
+        override val key get() = "low:${product.id}:${product.status}"
     }
 
     data class Expiring(
@@ -19,6 +23,7 @@ sealed interface StockAlert {
         val urgent: Boolean,
     ) : StockAlert {
         override val priority get() = if (urgent) 0 else 3
+        override val key get() = "expiry:${batch.id}:$urgent"
     }
 
     companion object {

@@ -501,4 +501,12 @@
     <string name="add_photo_gallery">Pilih dari galeri</string>
     <string name="add_photo_no_camera">Tidak ada aplikasi kamera di HP ini.</string>
     <string name="add_photo_failed">Foto tidak bisa dibaca. Pilih foto lain.</string>
+    <string name="profile_notification">Notifikasi stok</string>
+    <string name="profile_notification_hint">Beri tahu stok menipis, habis, atau mendekati kedaluwarsa. Dicek berkala, paling cepat tiap 15 menit.</string>
+    <string name="profile_notification_blocked">Notifikasi belum diizinkan untuk StockHub.</string>
+    <string name="profile_notification_settings">Pengaturan</string>
+    <string name="notification_channel">Stok menipis dan kedaluwarsa</string>
+    <plurals name="notification_summary">
+        <item quantity="other">%1$d peringatan stok</item>
+    </plurals>
 </resources>
