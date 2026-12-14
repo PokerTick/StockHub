@@ -5,10 +5,11 @@ import com.example.mimeproductivity.model.StockStatus
 
 object StockCsv {
     fun build(products: List<Product>): String = Csv.build(
-        listOf("Nama", "Kategori", "Stok", "Satuan", "Stok Minimum", "Harga Beli", "Harga Jual", "Supplier", "Status"),
+        listOf("Nama", "Barcode", "Kategori", "Stok", "Satuan", "Stok Minimum", "Harga Beli", "Harga Jual", "Supplier", "Status"),
         products.map {
             listOf(
                 Csv.text(it.name),
+                Csv.text(it.barcode),
                 Csv.text(it.label),
                 it.stock.toString(),
                 Csv.text(it.stockUnit),
