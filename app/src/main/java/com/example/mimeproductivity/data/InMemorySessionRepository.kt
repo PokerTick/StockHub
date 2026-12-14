@@ -15,14 +15,18 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // TODO: the role should come from the signed-in account; the backend must still enforce it (403 for STAFF).
-class InMemorySessionRepository(private val store: SessionStore) : SessionRepository {
+class InMemorySessionRepository(
+    private val store: SessionStore,
+    scope: CoroutineScope = CoroutineScope(Dispatchers.Main),
+    private val now: () -> Long = System::currentTimeMillis,
+) : SessionRepository {
     private val _profile = MutableStateFlow(DummyProfileData.profile)
     override val profile: StateFlow<UserProfile> = _profile.asStateFlow()
 
     override val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
 
     // Restored here, not on the login screen: Android may recreate any screen after killing the app.
-    private val restore = CoroutineScope(Dispatchers.Main).launch {
+    private val restore = scope.launch {
         val saved = store.read()
         _profile.update {
             it.copy(
@@ -61,9 +65,12 @@ class InMemorySessionRepository(private val store: SessionStore) : SessionReposi
     // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
     override suspend fun login(phone: String, password: String) = store.save(profile.value)
 
+    override val consent = store.consent
+
+    // Reached only after the form has checked the consent box.
     override suspend fun register(name: String, phone: String, password: String) {
         _profile.update { it.copy(ownerName = name) }
-        store.save(profile.value)
+        store.saveRegistration(profile.value, now())
     }
 
     override suspend fun updateProfile(

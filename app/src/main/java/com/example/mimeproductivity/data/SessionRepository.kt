@@ -2,6 +2,7 @@ package com.example.mimeproductivity.data
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import com.example.mimeproductivity.model.PdpConsent
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.StaffMember
 import com.example.mimeproductivity.model.UserProfile
@@ -10,6 +11,9 @@ interface SessionRepository {
     val profile: StateFlow<UserProfile>
     val isOwner: Flow<Boolean>
     val staff: StateFlow<List<StaffMember>>
+
+    // UU PDP audit record of the consent given at registration.
+    val consent: Flow<PdpConsent>
 
     // True when an earlier sign-in is still saved on this phone.
     suspend fun isSignedIn(): Boolean
