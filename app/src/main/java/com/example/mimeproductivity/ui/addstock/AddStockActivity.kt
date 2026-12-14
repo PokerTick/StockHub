@@ -29,6 +29,7 @@ import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.ui.common.TakePhoto
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.expiryPicker
+import com.example.mimeproductivity.ui.common.keepPhoto
 import com.example.mimeproductivity.ui.common.newPhotoUri
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
@@ -50,7 +51,11 @@ class AddStockActivity : AppCompatActivity() {
 
     // The system photo picker shares only the chosen picture, so no storage permission is needed.
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) {
-        if (it != null) viewModel.selectPhoto(it.toString())
+        if (it != null) lifecycleScope.launch {
+            val kept = keepPhoto(it)
+            if (kept != null) viewModel.selectPhoto(kept)
+            else Toast.makeText(this@AddStockActivity, R.string.add_photo_failed, Toast.LENGTH_SHORT).show()
+        }
     }
 
     // The camera app takes the picture and writes it for us, so no camera permission is needed.

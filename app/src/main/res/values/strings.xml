@@ -500,4 +500,5 @@
     <string name="add_photo_camera">Ambil foto</string>
     <string name="add_photo_gallery">Pilih dari galeri</string>
     <string name="add_photo_no_camera">Tidak ada aplikasi kamera di HP ini.</string>
+    <string name="add_photo_failed">Foto tidak bisa dibaca. Pilih foto lain.</string>
 </resources>

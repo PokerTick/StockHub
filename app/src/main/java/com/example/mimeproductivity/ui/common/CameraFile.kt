@@ -7,6 +7,9 @@ import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import java.io.File
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 // The system no longer grants the camera app access to the output file by itself, so ask for it.
 class TakePhoto : ActivityResultContracts.TakePicture() {
@@ -17,10 +20,29 @@ class TakePhoto : ActivityResultContracts.TakePicture() {
         }
 }
 
-// Where the camera app should write the next photo. Cache is enough while products live in memory.
-// TODO: move to filesDir once products are stored, or the system may remove the pictures.
-fun Context.newPhotoUri(): Uri {
-    val folder = File(cacheDir, "photos").apply { mkdirs() }
-    val file = File(folder, "${System.currentTimeMillis()}.jpg")
-    return FileProvider.getUriForFile(this, "$packageName.photos", file)
+// Where the camera app should write the next photo.
+// TODO: delete pictures that no product uses anymore.
+fun Context.newPhotoUri(): Uri = uriOf(newPhotoFile())
+
+// The photo picker only lends access for a while, so the chosen picture is copied into the app.
+suspend fun Context.keepPhoto(source: Uri): String? = withContext(Dispatchers.IO) {
+    val target = newPhotoFile()
+    try {
+        contentResolver.openInputStream(source)?.use { input ->
+            target.outputStream().use(input::copyTo)
+            uriOf(target).toString()
+        }
+    } catch (e: IOException) {
+        target.delete()
+        null
+    } catch (e: SecurityException) {
+        null
+    }
 }
+
+private fun Context.newPhotoFile(): File {
+    val folder = File(filesDir, "photos").apply { mkdirs() }
+    return File(folder, "${System.currentTimeMillis()}.jpg")
+}
+
+private fun Context.uriOf(file: File) = FileProvider.getUriForFile(this, "$packageName.photos", file)
