@@ -14,3 +14,6 @@
 # ML Kit creates its registrars by name from the manifest, so R8 must keep their constructors.
 # Without this the release build crashes as soon as the barcode scanner is opened.
 -keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+
+# Gson fills the API classes by field name through reflection.
+-keepclassmembers class com.example.mimeproductivity.data.remote.dto.** { <fields>; <init>(...); }
