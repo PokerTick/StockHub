@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BusinessType {
+  FOOD
+  GROCERY
+  FASHION
+  SERVICE
+  OTHER
+}
+
+enum BusinessTier {
+  FREE
+  PREMIUM
+}
+
+enum UserRole {
+  OWNER
+  STAFF
+}
+
+enum GuideItemType {
+  STEP
+  ARTICLE
+}
+
+enum GuideStatus {
+  BELUM
+  SEDANG
+  SELESAI
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum MovementType {
+  RESTOCK
+  SALE
+  ADJUSTMENT
+  EXPIRED
+}
+
+model Business {
+  id                  String          @id @default(uuid()) @db.Uuid
+  name                String
+  businessType        BusinessType    @default(OTHER) @map("business_type")
+  hasExistingBusiness Boolean?        @map("has_existing_business")
+  tier                BusinessTier    @default(FREE)
+  dailyTxLimit        Int             @default(150) @map("daily_tx_limit")
+  createdAt           DateTime        @default(now()) @map("created_at")
+  updatedAt           DateTime        @updatedAt @map("updated_at")
+
+  users          User[]
+  guideProgress  GuideProgress[]
+  products       Product[]
+  productBatches ProductBatch[]
+  transactions   Transaction[]
+  stockMovements StockMovement[]
+
+  @@map("businesses")
+}
+
+model User {
+  id           String    @id @db.Uuid
+  businessId   String    @map("business_id") @db.Uuid
+  fullName     String    @map("full_name")
+  email        String?   @unique
+  phone        String?   @unique
+  avatarUrl    String?   @map("avatar_url")
+  role         UserRole  @default(OWNER)
+  pdpConsentAt DateTime? @map("pdp_consent_at")
+  fcmToken     String?   @map("fcm_token")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  business     Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([businessId])
+  @@map("users")
+}
+
+model GuideProgress {
+  id         String        @id @default(uuid()) @db.Uuid
+  businessId String        @map("business_id") @db.Uuid
+  itemType   GuideItemType @map("item_type")
+  itemKey    String        @map("item_key")
+  status     GuideStatus   @default(BELUM)
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, itemType, itemKey])
+  @@map("guide_progress")
+}
+
+model Product {
+  id                String   @id @default(uuid()) @db.Uuid
+  businessId        String   @map("business_id") @db.Uuid
+  name              String
+  description       String?
+  category          String?
+  supplierName      String?  @map("supplier_name")
+  buyPrice          Decimal  @map("buy_price") @db.Decimal(14, 2)
+  sellPrice         Decimal  @map("sell_price") @db.Decimal(14, 2)
+  lowStockThreshold Int      @default(5) @map("low_stock_threshold")
+  cachedTotalStock  Int      @default(0) @map("cached_total_stock")
+  imageUrl          String?  @map("image_url")
+  isDeleted         Boolean  @default(false) @map("is_deleted")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  batches        ProductBatch[]
+  stockMovements StockMovement[]
+
+  @@index([businessId, isDeleted])
+  @@map("products")
+}
+
+model ProductBatch {
+  id           String    @id @default(uuid()) @db.Uuid
+  productId    String    @map("product_id") @db.Uuid
+  businessId   String    @map("business_id") @db.Uuid
+  batchCode    String    @map("batch_code")
+  qtyInitial   Int       @map("qty_initial")
+  qtyRemaining Int       @map("qty_remaining")
+  expiryDate   DateTime? @map("expiry_date") @db.Date
+  receivedAt   DateTime  @default(now()) @map("received_at")
+
+  product        Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  stockMovements StockMovement[]
+
+  @@index([businessId, expiryDate])
+  @@index([productId, expiryDate, receivedAt])
+  @@map("product_batches")
+}
+
+model Transaction {
+  id              String          @id @default(uuid()) @db.Uuid
+  businessId      String          @map("business_id") @db.Uuid
+  createdBy       String          @map("created_by") @db.Uuid
+  type            TransactionType
+  category        String
+  amount          Decimal         @db.Decimal(14, 2)
+  note            String?
+  transactionDate DateTime        @default(now()) @map("transaction_date")
+  isAutoFromSale  Boolean         @default(false) @map("is_auto_from_sale")
+  createdAt       DateTime        @default(now()) @map("created_at")
+
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  creator        User            @relation(fields: [createdBy], references: [id])
+  stockMovements StockMovement[]
+
+  @@index([businessId, createdAt])
+  @@index([businessId, transactionDate])
+  @@map("transactions")
+}
+
+model StockMovement {
+  id            String       @id @default(uuid()) @db.Uuid
+  businessId    String       @map("business_id") @db.Uuid
+  productId     String       @map("product_id") @db.Uuid
+  batchId       String       @map("batch_id") @db.Uuid
+  transactionId String?      @map("transaction_id") @db.Uuid
+  movementType  MovementType @map("movement_type")
+  qtyChange     Int          @map("qty_change")
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  business    Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product     Product      @relation(fields: [productId], references: [id])
+  batch       ProductBatch @relation(fields: [batchId], references: [id])
+  transaction Transaction? @relation(fields: [transactionId], references: [id])
+
+  @@index([businessId, createdAt])
+  @@index([productId, movementType, createdAt])
+  @@map("stock_movements")
+}
