@@ -1,9 +1,8 @@
 {
   "version": 2,
+  "buildCommand": "npx prisma generate",
+  "outputDirectory": "public",
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api"
-    }
+    { "source": "/(.*)", "destination": "/api" }
   ]
 }
