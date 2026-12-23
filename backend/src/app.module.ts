@@ -6,8 +6,12 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { AlertsModule } from './modules/alerts/alerts.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { BillingModule } from './modules/billing/billing.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { ExportModule } from './modules/export/export.module';
 import { FinanceModule } from './modules/finance/finance.module';
 import { GuidesModule } from './modules/guides/guides.module';
 import { HealthModule } from './modules/health/health.module';
@@ -36,6 +40,10 @@ import { SupabaseModule } from './supabase/supabase.module';
     InventoryModule,
     FinanceModule,
     GuidesModule,
+    AnalyticsModule,
+    AlertsModule,
+    ExportModule,
+    BillingModule,
   ],
   providers: [
     {

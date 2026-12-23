@@ -61,6 +61,12 @@ describe('Swagger OpenAPI Docs (e2e)', () => {
         '/api/v1/guides/steps',
         '/api/v1/guides/progress',
         '/api/v1/knowledge/modules',
+        '/api/v1/analytics/overview',
+        '/api/v1/analytics/forecast',
+        '/api/v1/alerts/summary',
+        '/api/v1/export/csv',
+        '/api/v1/billing/status',
+        '/api/v1/billing/upgrade-sandbox',
       ]),
     );
   });
