@@ -166,8 +166,9 @@ class ApiSessionRepository(
         staffIds = staffIds - phone
     }
 
-    // TODO: the server deletes at once, but the dialog texts still describe a request; change them
-    // when this repository goes live.
+    override val deletesAccount = true
+
+    // The server deletes the business and its staff accounts at once.
     override suspend fun requestDeletion() {
         apiAction { api.deleteAccount() }.getOrThrow()
     }

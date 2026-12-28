@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel : ViewModel() {
     val deleting = SaveAction(viewModelScope)
+    val deletesAccount = Repositories.session.deletesAccount
     val profile: StateFlow<UserProfile> = Repositories.session.profile
 
     // Null on Premium, which has no limit to show.

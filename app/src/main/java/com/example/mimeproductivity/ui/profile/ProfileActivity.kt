@@ -68,7 +68,8 @@ class ProfileActivity : AppCompatActivity() {
         ) { startActivity(Intent(this, StaffActivity::class.java)) }
         binding.actionDelete.show(
             R.drawable.ic_warning, R.drawable.bg_tile_primary, R.color.primary,
-            R.string.delete_account_title, R.string.delete_account_subtitle,
+            R.string.delete_account_title,
+            if (viewModel.deletesAccount) R.string.delete_account_now_subtitle else R.string.delete_account_subtitle,
         ) { confirmDeletion() }
         binding.buttonLogout.setOnClickListener { confirmLogout() }
         // Listen to taps only: a listener on every check change would also fire when state is restored.
@@ -156,18 +157,22 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     private fun confirmDeletion() {
+        val now = viewModel.deletesAccount
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.delete_account_title)
-            .setMessage(R.string.delete_account_message)
+            .setMessage(if (now) R.string.delete_account_now_message else R.string.delete_account_message)
             .setNegativeButton(R.string.profile_logout_cancel, null)
-            .setPositiveButton(R.string.delete_account_confirm) { _, _ -> viewModel.requestDeletion() }
+            .setPositiveButton(
+                if (now) R.string.delete_account_now_confirm else R.string.delete_account_confirm
+            ) { _, _ -> viewModel.requestDeletion() }
             .show()
     }
 
     private fun showDeletion(state: SaveState) {
         if (state == SaveState.SAVED) {
             viewModel.deleting.reset()
-            Toast.makeText(this, R.string.delete_account_sent, Toast.LENGTH_LONG).show()
+            val done = if (viewModel.deletesAccount) R.string.delete_account_now_done else R.string.delete_account_sent
+            Toast.makeText(this, done, Toast.LENGTH_LONG).show()
             logout()
         } else if (state == SaveState.FAILED) {
             viewModel.deleting.reset()

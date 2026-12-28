@@ -38,6 +38,9 @@ interface SessionRepository {
 
     suspend fun removeStaff(phone: String)
 
+    // False without a server: the request then has nobody to carry it out.
+    val deletesAccount: Boolean
+
     // Right to erasure under UU PDP; the server does the deleting.
     suspend fun requestDeletion()
 
