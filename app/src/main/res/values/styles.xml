@@ -87,7 +87,7 @@
         <item name="iconPadding">@dimen/space_md</item>
     </style>
     <style name="Widget.StockHub.Button.Raised" parent="Widget.StockHub.Button">
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">@animator/raised_button</item>
         <item name="android:elevation">@dimen/raised_elevation</item>
         <item name="android:outlineSpotShadowColor">?attr/colorPrimary</item>
         <item name="android:outlineAmbientShadowColor">?attr/colorPrimary</item>

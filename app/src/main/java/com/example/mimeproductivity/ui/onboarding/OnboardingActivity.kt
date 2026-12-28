@@ -15,6 +15,7 @@ import com.example.mimeproductivity.model.BusinessType
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.example.mimeproductivity.ui.home.HomeActivity
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -56,7 +57,7 @@ class OnboardingActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.saving.state.collect { state ->
-                    binding.buttonFinish.isEnabled = state != SaveState.SAVING
+                    binding.buttonFinish.showSaving(state == SaveState.SAVING)
                     if (state == SaveState.SAVED) {
                         viewModel.saving.reset()
                         openHome()

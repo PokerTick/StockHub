@@ -26,6 +26,7 @@ import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showLegalDialog
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.example.mimeproductivity.ui.onboarding.OnboardingActivity
 import kotlinx.coroutines.launch
 
@@ -56,7 +57,7 @@ class RegisterActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.registering.state.collect { state ->
-                    binding.buttonRegister.isEnabled = state != SaveState.SAVING
+                    binding.buttonRegister.showSaving(state == SaveState.SAVING)
                     if (state == SaveState.SAVED) {
                         viewModel.registering.reset()
                         startActivity(Intent(this@RegisterActivity, OnboardingActivity::class.java))
