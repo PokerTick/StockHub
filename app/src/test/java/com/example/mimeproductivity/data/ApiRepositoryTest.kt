@@ -21,6 +21,8 @@ import com.google.gson.JsonParser
 import java.io.File
 import java.time.LocalDateTime
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -301,6 +303,26 @@ class ApiRepositoryTest {
         stock.refresh()
 
         assertEquals(LoadState.ERROR, stock.loadState.value)
-        assertEquals(2, calls.size)
+        assertEquals(1, calls.count { it.route == "GET products" })
+        assertEquals(1, calls.count { it.route == "POST auth/refresh" })
+    }
+
+    @Test
+    fun stockListsLoadAtTheSameTime() = runBlocking {
+        stubStock()
+        // Each answer waits for the other two requests, so loading one by one would time out.
+        val arrived = CountDownLatch(3)
+        listOf("GET products", "GET inventory/batches", "GET inventory/movements").forEach { route ->
+            val answer = answers.getValue(route)
+            on(route) {
+                arrived.countDown()
+                if (arrived.await(5, TimeUnit.SECONDS)) answer(it) else MockResponse().setResponseCode(504)
+            }
+        }
+        val stock = ApiStockRepository(api, ApiFinanceRepository(api, owner()))
+
+        stock.refresh()
+
+        assertEquals(LoadState.READY, stock.loadState.value)
     }
 }

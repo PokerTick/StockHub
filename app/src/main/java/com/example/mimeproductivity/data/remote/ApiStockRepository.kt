@@ -12,6 +12,8 @@ import com.example.mimeproductivity.model.Product
 import com.example.mimeproductivity.model.ProductBatch
 import com.example.mimeproductivity.model.Sale
 import java.time.LocalDate
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,12 +37,18 @@ class ApiStockRepository private constructor(
 
     private constructor(api: StockHubApi, finance: FinanceRepository, cache: RemoteStock) :
         this(api, finance, cache, CachedTable {
-            val products = apiCall { api.products() }.getOrThrow().items.orEmpty()
-            val batches = apiCall { api.batches() }.getOrThrow().items.orEmpty()
-            val sales = apiCall { api.movements("SALE", MAX_MOVEMENTS) }.getOrThrow().items.orEmpty()
-            cache.products.value = products.map { it.toModel() }
-            cache.batches.value = batches.map { it.toModel() }
-            cache.sales.value = sales.map { it.toSale() }
+            coroutineScope {
+                val products = async { apiCall { api.products() }.getOrThrow().items.orEmpty() }
+                val batches = async { apiCall { api.batches() }.getOrThrow().items.orEmpty() }
+                val sales = async { apiCall { api.movements("SALE", MAX_MOVEMENTS) }.getOrThrow().items.orEmpty() }
+                // Mapped before the first assignment, so a failure leaves the old lists together.
+                val newProducts = products.await().map { it.toModel() }
+                val newBatches = batches.await().map { it.toModel() }
+                val newSales = sales.await().map { it.toSale() }
+                cache.products.value = newProducts
+                cache.batches.value = newBatches
+                cache.sales.value = newSales
+            }
         })
 
     override val products: StateFlow<List<Product>> = cache.products.asStateFlow()
@@ -101,7 +109,6 @@ class ApiStockRepository private constructor(
         method: String,
     ) {
         val request = SaleRequest(productId, quantity, title)
-        table.write { apiAction { api.createSale(request) }.getOrThrow() }
-        finance.refresh()
+        table.write(alsoReload = finance::refresh) { apiAction { api.createSale(request) }.getOrThrow() }
     }
 }
