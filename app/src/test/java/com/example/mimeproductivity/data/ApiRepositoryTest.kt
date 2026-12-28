@@ -1,6 +1,9 @@
 package com.example.mimeproductivity.data
 
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import com.example.mimeproductivity.core.state.LoadState
 import com.example.mimeproductivity.core.state.SaveAction
 import com.example.mimeproductivity.core.state.SaveState
@@ -56,7 +59,13 @@ class ApiRepositoryTest {
         override fun encrypt(plain: String) = plain
         override fun decrypt(stored: String) = stored
     }
-    private val tokens by lazy { TokenStore(dataStore("tokens"), plainCipher) }
+    // In memory, because DataStore cannot replace an existing file on Windows and tokens are saved twice.
+    private val tokenData = object : DataStore<Preferences> {
+        override val data = MutableStateFlow(emptyPreferences())
+        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+            transform(data.value).also { data.value = it }
+    }
+    private val tokens = TokenStore(tokenData, plainCipher)
     private val api by lazy { ApiClient.create(tokens, server.url("/api/v1/").toString()) }
     private val labels = listOf("Kuliner", "Kelontong", "Fashion", "Jasa", "Lainnya")
 
