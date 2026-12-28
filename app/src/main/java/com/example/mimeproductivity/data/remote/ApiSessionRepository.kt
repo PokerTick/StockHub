@@ -4,6 +4,7 @@ import com.example.mimeproductivity.data.AuthTokens
 import com.example.mimeproductivity.data.SessionRepository
 import com.example.mimeproductivity.data.SessionStore
 import com.example.mimeproductivity.data.TokenStore
+import com.example.mimeproductivity.data.finishWrite
 import com.example.mimeproductivity.data.remote.dto.AuthData
 import com.example.mimeproductivity.data.remote.dto.BusinessDto
 import com.example.mimeproductivity.data.remote.dto.LoginRequest
@@ -126,7 +127,7 @@ class ApiSessionRepository(
         businessName: String,
         businessType: String,
         hasBusiness: Boolean?,
-    ) {
+    ) = finishWrite {
         // The server refuses business details from staff.
         val isOwner = profile.value.role == Role.OWNER
         val request = ProfileRequest(ownerName, businessName.takeIf { isOwner && it.isNotBlank() })
@@ -143,7 +144,7 @@ class ApiSessionRepository(
         store.save(profile.value)
     }
 
-    override suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String) {
+    override suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String) = finishWrite {
         sendOnboarding(hasBusiness, businessType)
         _profile.update { it.copy(hasBusiness = hasBusiness, businessType = businessType) }
         store.save(profile.value)
@@ -154,12 +155,12 @@ class ApiSessionRepository(
         apiAction { api.onboarding(request) }.getOrThrow()
     }
 
-    override suspend fun addStaff(name: String, phone: String, password: String) {
+    override suspend fun addStaff(name: String, phone: String, password: String) = finishWrite {
         apiAction { api.addStaff(StaffRequest(name, phone, password)) }.getOrThrow()
         loadStaff()
     }
 
-    override suspend fun removeStaff(phone: String) {
+    override suspend fun removeStaff(phone: String) = finishWrite {
         val id = staffIds[phone] ?: throw ApiException("Unknown staff member")
         apiAction { api.removeStaff(id) }.getOrThrow()
         _staff.update { staff -> staff.filterNot { it.phone == phone } }
