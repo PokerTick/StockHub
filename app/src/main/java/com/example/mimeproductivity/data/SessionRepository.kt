@@ -1,24 +1,49 @@
 package com.example.mimeproductivity.data
 
-import com.example.mimeproductivity.model.Role
-import com.example.mimeproductivity.model.UserProfile
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
+import com.example.mimeproductivity.model.PdpConsent
+import com.example.mimeproductivity.model.Role
+import com.example.mimeproductivity.model.StaffMember
+import com.example.mimeproductivity.model.UserProfile
 
-// The signed-in user, shared by every screen that changes with the role.
-// TODO: read the role from DataStore after login; the backend must still enforce it (403 for STAFF).
-object SessionRepository {
-    private val _profile = MutableStateFlow(DummyProfileData.profile)
-    val profile: StateFlow<UserProfile> = _profile.asStateFlow()
+interface SessionRepository {
+    val profile: StateFlow<UserProfile>
+    val isOwner: Flow<Boolean>
+    val staff: StateFlow<List<StaffMember>>
 
-    val isOwner: Flow<Boolean> = profile.map { it.role == Role.OWNER }
+    // UU PDP audit record of the consent given at registration.
+    val consent: Flow<PdpConsent>
+
+    // True when an earlier sign-in is still saved on this phone.
+    suspend fun isSignedIn(): Boolean
+
+    suspend fun logout()
+
+    suspend fun login(phone: String, password: String)
+
+    suspend fun register(name: String, phone: String, password: String)
+
+    // The phone number is the login identity, so it is not editable here.
+    suspend fun updateProfile(
+        ownerName: String,
+        businessName: String,
+        businessType: String,
+        hasBusiness: Boolean?,
+    )
+
+    suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String)
+
+    suspend fun addStaff(name: String, phone: String, password: String)
+
+    suspend fun removeStaff(phone: String)
+
+    // Right to erasure under UU PDP; the server does the deleting.
+    suspend fun requestDeletion()
 
     // Demo only: lets the owner preview what a staff account sees.
-    fun setRole(role: Role) {
-        _profile.update { it.copy(role = role) }
-    }
+    fun setRole(role: Role)
+
+    // Demo only: a tiny limit lets the paywall be shown without 150 entries.
+    fun setDemoLimit(enabled: Boolean)
 }

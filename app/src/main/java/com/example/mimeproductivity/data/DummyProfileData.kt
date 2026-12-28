@@ -3,7 +3,6 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.UserProfile
 
-// TODO: replace with the signed-in user from DataStore and the profile API.
 object DummyProfileData {
     val profile = UserProfile(
         id = "u1",

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stock_search_hint">Cari nama produk, barcode, SKU...</string>
+</resources>

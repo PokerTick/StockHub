@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -18,11 +18,17 @@ import com.example.mimeproductivity.databinding.ViewProductRowBinding
 import com.example.mimeproductivity.model.FinanceSummary
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.TopProduct
+import com.example.mimeproductivity.ui.addtransaction.AddTransactionActivity
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
+import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.openTab
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
+import com.example.mimeproductivity.ui.finance.formatTransactionTime
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
+import java.time.LocalTime
 import kotlin.math.abs
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -33,7 +39,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
@@ -46,16 +52,49 @@ class HomeActivity : AppCompatActivity() {
             startActivity(Intent(this, GuideStepsActivity::class.java))
         }
 
-        val (first, second) = viewModel.topProducts
-        binding.products.productFirst.show(first)
-        binding.products.productSecond.show(second)
-
         binding.status.switchOpen.setOnCheckedChangeListener { button, isOpen ->
             button.setText(if (isOpen) R.string.home_open else R.string.home_closed)
         }
         binding.buttonToggleBalance.setOnClickListener { viewModel.toggleBalance() }
         observeBalance()
-        // TODO: remaining buttons and navigation to other screens.
+        binding.setup.shortcutPos.setOnClickListener {
+            startActivity(Intent(this, AddTransactionActivity::class.java))
+        }
+        // The stock list opens sorted by best seller.
+        binding.products.buttonSeeAll.setOnClickListener { openTab(R.id.nav_stock) }
+        binding.promo.buttonShare.setOnClickListener { shareCatalog() }
+        // TODO: withdraw, order check, online catalog and QR.
+        listOf(
+            binding.balance.buttonWithdraw, binding.status.buttonCheck, binding.promo.buttonCatalog,
+            binding.promo.buttonQr,
+        ).forEach { it.markUnavailable() }
+    }
+
+    private fun shareCatalog() {
+        val products = viewModel.catalogProducts()
+        if (products.isEmpty()) {
+            Toast.makeText(this, R.string.catalog_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val lines = products.joinToString("\n") {
+            getString(R.string.catalog_line, it.name, formatRupiah(it.price))
+        }
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, getString(R.string.catalog_message, viewModel.storeName, lines))
+        startActivity(Intent.createChooser(send, getString(R.string.action_share)))
+    }
+
+    // Set on every start so the greeting stays right when the app is reopened later.
+    override fun onStart() {
+        super.onStart()
+        binding.textGreeting.setText(
+            when (LocalTime.now().hour) {
+                in 4..10 -> R.string.home_greeting_morning
+                in 11..14 -> R.string.home_greeting_noon
+                in 15..17 -> R.string.home_greeting_afternoon
+                else -> R.string.home_greeting_evening
+            }
+        )
     }
 
     private fun showGuideProgress(progress: GuideProgress) = with(binding.setup) {
@@ -71,6 +110,19 @@ class HomeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.guideProgress.collect(::showGuideProgress) }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
+                launch { viewModel.topProducts.collect(::showTopProducts) }
+                launch { viewModel.businessName.collect { binding.textStoreName.text = it } }
+                launch {
+                    viewModel.updatedAt.collect {
+                        binding.balance.textUpdated.isVisible = it != null
+                        if (it == null) return@collect
+                        binding.balance.textUpdated.text = getString(
+                            R.string.home_updated_at,
+                            formatTransactionTime(this@HomeActivity, it),
+                        )
+                    }
+                }
                 // The balance is profit, which staff accounts must not see (PRD Feature J).
                 launch {
                     viewModel.isOwner.collect {
@@ -82,6 +134,15 @@ class HomeActivity : AppCompatActivity() {
                     .collect { (balance, visible) -> showBalance(balance, visible) }
             }
         }
+    }
+
+    private fun showTopProducts(products: List<TopProduct>) = with(binding.products) {
+        listOf(productFirst, productSecond).forEachIndexed { index, row ->
+            val product = products.getOrNull(index)
+            row.root.isVisible = product != null
+            if (product != null) row.show(product)
+        }
+        textNoProducts.isVisible = products.isEmpty()
     }
 
     private fun showBalance(summary: FinanceSummary, visible: Boolean) {

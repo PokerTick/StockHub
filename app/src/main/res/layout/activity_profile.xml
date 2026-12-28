@@ -130,6 +130,34 @@
                         android:layout_marginTop="@dimen/space_xs"
                         android:textAppearance="@style/TextAppearance.StockHub.Body"
                         tools:text="+62 812 •••• ••12" />
+
+                    <LinearLayout
+                        android:id="@+id/group_usage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_lg"
+                            android:text="@string/profile_label_usage"
+                            android:textAppearance="@style/TextAppearance.StockHub.FieldLabel" />
+
+                        <TextView
+                            android:id="@+id/text_usage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.StockHub.Body"
+                            tools:text="3 dari 150 transaksi" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/progress_usage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -142,7 +170,20 @@
                 android:accessibilityHeading="true" />
 
             <include
+                android:id="@+id/action_edit"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <include
                 android:id="@+id/action_premium"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm" />
+
+            <include
+                android:id="@+id/action_staff"
                 layout="@layout/view_action_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -154,6 +195,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_sm" />
+
+            <include
+                android:id="@+id/action_delete"
+                layout="@layout/view_action_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_notification"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:minHeight="@dimen/touch_target"
+                android:saveEnabled="false"
+                android:text="@string/profile_notification"
+                android:textAppearance="@style/TextAppearance.StockHub.Body" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/profile_notification_hint"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_staff"
@@ -171,6 +236,16 @@
                 android:text="@string/profile_staff_preview_hint"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_demo_limit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:minHeight="@dimen/touch_target"
+                android:saveEnabled="false"
+                android:text="@string/profile_demo_limit"
+                android:textAppearance="@style/TextAppearance.StockHub.Body" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_logout"

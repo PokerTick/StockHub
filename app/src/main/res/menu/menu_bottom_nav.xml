@@ -8,7 +8,6 @@
         android:id="@+id/nav_guide"
         android:icon="@drawable/ic_guide"
         android:title="@string/nav_guide" />
-    <!-- Empty slot under the center button. -->
     <item
         android:id="@+id/nav_placeholder"
         android:enabled="false"

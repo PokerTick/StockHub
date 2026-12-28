@@ -29,3 +29,17 @@ data class ProductBatch(
         const val WARNING_DAYS = 14
     }
 }
+
+// FEFO: the soonest expiry leaves first and undated batches last. The sort is stable, so batches
+// with the same date keep their arrival order.
+fun List<ProductBatch>.sellFefo(productId: String, quantity: Int): List<ProductBatch> {
+    val own = filter { it.productId == productId }
+    require(quantity in 1..own.sumOf { it.quantity }) { "Not enough stock" }
+    var left = quantity
+    val remaining = own.sortedWith(compareBy(nullsLast<LocalDate>()) { it.expiry }).associate {
+        val taken = minOf(left, it.quantity)
+        left -= taken
+        it.id to it.quantity - taken
+    }
+    return map { batch -> remaining[batch.id]?.let { batch.copy(quantity = it) } ?: batch }
+}

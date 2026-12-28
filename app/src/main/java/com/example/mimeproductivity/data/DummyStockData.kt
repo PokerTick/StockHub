@@ -5,7 +5,6 @@ import com.example.mimeproductivity.model.Category.FOOD
 import com.example.mimeproductivity.model.Category.GROCERY
 import com.example.mimeproductivity.model.Product
 
-// TODO: replace with API data.
 object DummyStockData {
     private const val MIN_STOCK = 5
 

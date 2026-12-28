@@ -3,6 +3,7 @@ package com.example.mimeproductivity.ui.stock
 import android.text.SpannableString
 import android.text.style.RelativeSizeSpan
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
@@ -13,14 +14,18 @@ import com.example.mimeproductivity.R
 import com.example.mimeproductivity.core.util.formatRupiah
 import com.example.mimeproductivity.databinding.ItemProductBinding
 import com.example.mimeproductivity.model.StockStatus
+import com.example.mimeproductivity.ui.common.showPhoto
+import com.example.mimeproductivity.ui.common.showPhotoPlaceholder
 
 class ProductAdapter(
     private val onOpen: (StockItem) -> Unit,
+    private val onMore: (View, StockItem) -> Unit,
 ) : ListAdapter<StockItem, ProductAdapter.Holder>(Diff) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
         ItemProductBinding.inflate(LayoutInflater.from(parent.context), parent, false),
         onOpen,
+        onMore,
     )
 
     override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind(getItem(position))
@@ -28,6 +33,7 @@ class ProductAdapter(
     class Holder(
         private val binding: ItemProductBinding,
         private val onOpen: (StockItem) -> Unit,
+        private val onMore: (View, StockItem) -> Unit,
     ) :
         RecyclerView.ViewHolder(binding.root) {
 
@@ -35,6 +41,9 @@ class ProductAdapter(
             val product = item.product
             val context = root.context
             root.setOnClickListener { onOpen(item) }
+            // Editing and deleting the catalogue is the owner's job (PRD Feature J).
+            buttonMore.isVisible = item.showCost
+            buttonMore.setOnClickListener { onMore(it, item) }
             textExpiry.showExpiryTag(item.nearestBatch)
             val low = product.isLowStock
             val out = product.status == StockStatus.OUT
@@ -46,6 +55,9 @@ class ProductAdapter(
             textLow.isVisible = low
             textLow.setText(if (out) R.string.stock_out_tag else R.string.stock_low_tag)
             // Fading the picture marks an empty shelf without lowering the text contrast.
+            if (!imageProduct.showPhoto(product.photoUri)) {
+                imageProduct.showPhotoPlaceholder(R.drawable.ic_stock)
+            }
             imageProduct.alpha = if (out) OUT_IMAGE_ALPHA else 1f
             textPrice.text = formatRupiah(product.price)
             textCost.text = context.getString(R.string.stock_cost, formatRupiah(product.cost))

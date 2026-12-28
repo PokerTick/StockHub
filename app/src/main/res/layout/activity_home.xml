@@ -13,7 +13,7 @@
         android:id="@+id/header"
         layout="@layout/view_main_header" />
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -61,14 +61,16 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/home_greeting"
+                            android:id="@+id/text_greeting"
+                            tools:text="@string/home_greeting_morning"
                             android:textAppearance="?attr/textAppearanceBodyMedium"
                             android:textColor="?attr/colorOnPrimary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/home_store_name"
+                            android:id="@+id/text_store_name"
+                            tools:text="Toko Berkah Utama"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
                             android:textColor="?attr/colorOnPrimary"
                             android:accessibilityHeading="true" />
@@ -122,6 +124,13 @@
             </LinearLayout>
         </FrameLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/load"
+        layout="@layout/view_load_state"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
     <include
         android:id="@+id/nav"
