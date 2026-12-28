@@ -6,12 +6,22 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
-    const val BASE_URL = "https://stockhub-api.vercel.app/api/v1/"
+    const val BASE_URL = "https://backend-zeta-nine-34.vercel.app/api/v1/"
 
-    fun create(tokens: TokenStore, baseUrl: String = BASE_URL): StockHubApi =
+    fun create(tokens: TokenStore, baseUrl: String = BASE_URL): StockHubApi {
+        val plain = OkHttpClient()
+        val refreshApi = build(plain, baseUrl)
+        val client = plain.newBuilder()
+            .addInterceptor(AuthInterceptor(tokens))
+            .authenticator(TokenAuthenticator(tokens, refreshApi))
+            .build()
+        return build(client, baseUrl)
+    }
+
+    private fun build(client: OkHttpClient, baseUrl: String): StockHubApi =
         Retrofit.Builder()
             .baseUrl(baseUrl)
-            .client(OkHttpClient.Builder().addInterceptor(AuthInterceptor(tokens)).build())
+            .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(StockHubApi::class.java)

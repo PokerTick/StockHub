@@ -5,6 +5,7 @@ import com.example.mimeproductivity.data.remote.ApiClient
 import com.example.mimeproductivity.data.remote.ApiResult
 import com.example.mimeproductivity.data.remote.apiCall
 import com.example.mimeproductivity.data.remote.toModel
+import com.example.mimeproductivity.model.Category
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,16 +53,17 @@ class ApiLayerTest {
         tokens.save(AuthTokens("abc", null))
         server.enqueue(
             MockResponse().setBody(
-                """{"success":true,"data":[{"id":"p1","name":"Beras","category":"GROCERY",
+                """{"success":true,"data":{"items":[{"id":"p1","name":"Beras","category":"Sembako",
                 "supplierName":"UD Maju","buyPrice":10000,"sellPrice":12000,
-                "lowStockThreshold":5,"cachedTotalStock":8}]}""",
+                "lowStockThreshold":5,"cachedTotalStock":8}],"total":1}}""",
             ),
         )
 
         val result = apiCall { api().products() }
 
-        val product = (result as ApiResult.Success).data.single().toModel()
+        val product = (result as ApiResult.Success).data.items!!.single().toModel()
         assertEquals("Beras", product.name)
+        assertEquals(setOf(Category.GROCERY), product.categories)
         assertEquals(12_000L, product.price)
         assertEquals(8, product.stock)
         val request = server.takeRequest()
@@ -71,7 +73,7 @@ class ApiLayerTest {
 
     @Test
     fun noTokenMeansNoAuthorizationHeader() = runBlocking {
-        server.enqueue(MockResponse().setBody("""{"success":true,"data":[]}"""))
+        server.enqueue(MockResponse().setBody("""{"success":true,"data":{"items":[]}}"""))
 
         apiCall { api().products() }
 

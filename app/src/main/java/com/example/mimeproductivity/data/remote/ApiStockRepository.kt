@@ -19,7 +19,11 @@ import kotlinx.coroutines.flow.asStateFlow
 private class RemoteStock {
     val products = MutableStateFlow(emptyList<Product>())
     val batches = MutableStateFlow(emptyList<ProductBatch>())
+    val sales = MutableStateFlow(emptyList<Sale>())
 }
+
+// The most the server returns in one call.
+private const val MAX_MOVEMENTS = 100
 
 class ApiStockRepository private constructor(
     private val api: StockHubApi,
@@ -31,20 +35,19 @@ class ApiStockRepository private constructor(
 
     private constructor(api: StockHubApi, finance: FinanceRepository, cache: RemoteStock) :
         this(api, finance, cache, CachedTable {
-            val products = apiCall { api.products() }.getOrThrow().map { it.toModel() }
-            // One request per product: the PRD has no endpoint for all batches.
-            val batches = products.flatMap { product ->
-                apiCall { api.batches(product.id) }.getOrThrow().map { it.toModel(product.id) }
-            }
-            cache.products.value = products
-            cache.batches.value = batches
+            val products = apiCall { api.products() }.getOrThrow().items.orEmpty()
+            val batches = apiCall { api.batches() }.getOrThrow().items.orEmpty()
+            val sales = apiCall { api.movements("SALE", MAX_MOVEMENTS) }.getOrThrow().items.orEmpty()
+            cache.products.value = products.map { it.toModel() }
+            cache.batches.value = batches.map { it.toModel() }
+            cache.sales.value = sales.map { it.toSale() }
         })
 
     override val products: StateFlow<List<Product>> = cache.products.asStateFlow()
     override val batches: StateFlow<List<ProductBatch>> = cache.batches.asStateFlow()
 
-    // The PRD has no endpoint for sales history; forecasts come from /analytics.
-    override val sales: StateFlow<List<Sale>> = MutableStateFlow(emptyList<Sale>())
+    // TODO: only the last 100 sales; a busy shop needs /analytics for its ranking and forecast.
+    override val sales: StateFlow<List<Sale>> = cache.sales.asStateFlow()
 
     // unit, label, photo and barcode have no field in the API.
     override suspend fun addProduct(
@@ -62,15 +65,18 @@ class ApiStockRepository private constructor(
         photoUri: String?,
         barcode: String,
     ) {
-        val request = ProductRequest(name, category.name, supplier, cost, price, minStock)
-        var id = ""
-        table.write { id = apiCall { api.createProduct(request) }.getOrThrow().toModel().id }
-        // TODO: a failed first restock leaves the product without stock; the API cannot do both at once.
-        if (quantity > 0) restock(id, quantity, expiry, code)
+        val request = ProductRequest(
+            name, category.toApi(), supplier, cost, price, minStock,
+            initialStock = quantity,
+            initialExpiryDate = expiry?.toString(),
+            initialBatchCode = code.trim().ifEmpty { null },
+        )
+        table.write { apiAction { api.createProduct(request) }.getOrThrow() }
     }
 
     override suspend fun updateProduct(product: Product) {
-        val category = product.categories.firstOrNull()?.name.orEmpty()
+        // Null leaves a category this app does not know unchanged on the server.
+        val category = product.categories.firstOrNull()?.toApi()
         val request = ProductRequest(
             product.name, category, product.supplier, product.cost, product.price, product.minStock,
         )

@@ -2,11 +2,15 @@ package com.example.mimeproductivity.data.remote.dto
 
 data class ProductRequest(
     val name: String,
-    val category: String,
+    val category: String?,
     val supplierName: String,
     val buyPrice: Long,
     val sellPrice: Long,
     val lowStockThreshold: Int,
+    // Only for a new product: PATCH rejects unknown fields, and null ones are left out of the JSON.
+    val initialStock: Int? = null,
+    val initialExpiryDate: String? = null,
+    val initialBatchCode: String? = null,
 )
 
 data class RestockRequest(val quantity: Int, val expiryDate: String?, val batchCode: String?)
@@ -37,6 +41,8 @@ data class BatchDto(
     val expiryDate: String?,
     val receivedAt: String?,
 )
+
+data class MovementDto(val productId: String?, val qtyChange: Int?, val createdAt: String?)
 
 data class SaleData(
     val transactionId: String?,

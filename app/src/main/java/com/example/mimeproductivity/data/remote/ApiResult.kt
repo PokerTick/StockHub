@@ -1,6 +1,7 @@
 package com.example.mimeproductivity.data.remote
 
 import com.example.mimeproductivity.core.state.DailyLimitException
+import com.example.mimeproductivity.core.state.ServerMessageException
 import com.example.mimeproductivity.data.remote.dto.Envelope
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
@@ -59,7 +60,11 @@ private fun parseError(text: String) = try {
 fun <T> ApiResult<T>.getOrThrow(): T = when (this) {
     is ApiResult.Success -> data
     is ApiResult.Error ->
-        if (httpCode == PAYMENT_REQUIRED) throw DailyLimitException()
-        else throw ApiException(message ?: "HTTP $httpCode")
+        when {
+            httpCode == PAYMENT_REQUIRED -> throw DailyLimitException()
+            // Only the backend sends a code; other texts are technical and not for the user.
+            code != null && message != null -> throw ServerMessageException(message)
+            else -> throw ApiException(message ?: "HTTP $httpCode")
+        }
     is ApiResult.NetworkError -> throw ApiException("Network failure", cause)
 }

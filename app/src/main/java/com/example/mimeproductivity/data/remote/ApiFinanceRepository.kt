@@ -5,7 +5,9 @@ import com.example.mimeproductivity.data.CachedTable
 import com.example.mimeproductivity.data.FinanceRepository
 import com.example.mimeproductivity.data.Loadable
 import com.example.mimeproductivity.data.remote.dto.TransactionRequest
+import com.example.mimeproductivity.data.remote.dto.TransactionDto
 import com.example.mimeproductivity.model.DailyUsage
+import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.Transaction
 import com.example.mimeproductivity.model.UserProfile
 import java.time.LocalDate
@@ -13,6 +15,20 @@ import java.time.LocalDateTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+
+private const val PAGE_SIZE = 100
+private const val HISTORY_MONTHS = 12L
+
+private suspend fun StockHubApi.allTransactions(): List<TransactionDto> {
+    val start = LocalDate.now(BUSINESS_ZONE).minusMonths(HISTORY_MONTHS).toString()
+    val all = mutableListOf<TransactionDto>()
+    var page = 1
+    do {
+        val list = apiCall { transactions(start, page, PAGE_SIZE) }.getOrThrow()
+        all += list.items.orEmpty()
+    } while (page++ < (list.pagination?.totalPages ?: 1))
+    return all
+}
 
 class ApiFinanceRepository private constructor(
     private val api: StockHubApi,
@@ -28,8 +44,8 @@ class ApiFinanceRepository private constructor(
         profile: StateFlow<UserProfile>,
         cache: MutableStateFlow<List<Transaction>>,
     ) : this(api, profile, cache, CachedTable {
-        val list = apiCall { api.transactions() }.getOrThrow()
-        cache.value = list.items.orEmpty().map { it.toModel() }.sortedByDescending { it.dateTime }
+        val all = if (profile.value.role == Role.OWNER) api.allTransactions() else emptyList()
+        cache.value = all.map { it.toModel() }.distinctBy { it.id }.sortedByDescending { it.dateTime }
     })
 
     override val transactions: StateFlow<List<Transaction>> = cache.asStateFlow()
@@ -55,7 +71,7 @@ class ApiFinanceRepository private constructor(
             category = category,
             amount = amount,
             date = dateTime.atZone(BUSINESS_ZONE).toOffsetDateTime().toString(),
-            note = note.ifBlank { title },
+            note = listOf(title, note).filter { it.isNotBlank() }.joinToString("\n"),
         )
         table.write { apiAction { api.createTransaction(request) }.getOrThrow() }
     }
