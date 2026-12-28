@@ -20,7 +20,6 @@ class TakePhoto : ActivityResultContracts.TakePicture() {
         }
 }
 
-// Where the camera app should write the next photo.
 // TODO: delete pictures that no product uses anymore.
 fun Context.newPhotoUri(): Uri = uriOf(newPhotoFile())
 

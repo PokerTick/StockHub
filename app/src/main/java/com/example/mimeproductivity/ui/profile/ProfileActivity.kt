@@ -50,7 +50,6 @@ class ProfileActivity : AppCompatActivity() {
         binding.header.textSubtitle.setText(R.string.profile_subtitle)
         binding.header.buttonBack.setOnClickListener { finish() }
 
-        // TODO: fill isPremium from the API once the plan is known.
         binding.actionEdit.show(
             R.drawable.ic_person, R.drawable.bg_tile_primary, R.color.primary,
             R.string.edit_profile_title, R.string.edit_profile_subtitle,
@@ -189,7 +188,7 @@ class ProfileActivity : AppCompatActivity() {
     private fun logout() = lifecycleScope.launch {
         viewModel.logout()
         StockAlertWorker.cancel(this@ProfileActivity)
-        // TODO: also clear tokens and cached business data once they exist.
+        // TODO: also clear the local database on sign-out.
         startActivity(
             Intent(this@ProfileActivity, LoginActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

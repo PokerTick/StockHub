@@ -103,7 +103,7 @@ class StaffActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.staff_added, Toast.LENGTH_SHORT).show()
         } else if (state == SaveState.FAILED) {
             viewModel.saving.reset()
-            binding.root.showSaveFailed { add() }
+            binding.root.showSaveFailed(message = viewModel.saving.errorMessage) { add() }
         }
     }
 }

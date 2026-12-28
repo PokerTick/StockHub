@@ -253,7 +253,7 @@ class StockActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.stock_deleted, Toast.LENGTH_SHORT).show()
             viewModel.deleting.reset()
         } else if (state == SaveState.FAILED) {
-            binding.root.showSaveFailed(binding.nav.root, viewModel::retryDelete)
+            binding.root.showSaveFailed(binding.nav.root, viewModel.deleting.errorMessage, viewModel::retryDelete)
             viewModel.deleting.reset()
         }
     }

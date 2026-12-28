@@ -62,13 +62,13 @@ class RegisterActivity : AppCompatActivity() {
                         startActivity(Intent(this@RegisterActivity, OnboardingActivity::class.java))
                     } else if (state == SaveState.FAILED) {
                         viewModel.registering.reset()
-                        binding.root.showSaveFailed { register() }
+                        binding.root.showSaveFailed(message = viewModel.registering.errorMessage) { register() }
                     }
                 }
             }
         }
         binding.buttonGoogle.markUnavailable()
-        // TODO: registration, Google sign-in, country picker, official terms and privacy text.
+        // TODO: Google sign-in, country picker, official terms and privacy text.
     }
 
     private fun register() {

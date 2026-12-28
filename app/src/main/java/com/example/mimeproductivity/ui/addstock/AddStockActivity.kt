@@ -218,7 +218,7 @@ class AddStockActivity : AppCompatActivity() {
                             }
                             SaveState.FAILED -> {
                                 viewModel.saving.reset()
-                                binding.root.showSaveFailed { save() }
+                                binding.root.showSaveFailed(message = viewModel.saving.errorMessage) { save() }
                             }
                             else -> Unit
                         }

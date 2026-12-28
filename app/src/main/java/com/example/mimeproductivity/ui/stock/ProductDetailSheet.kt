@@ -194,7 +194,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             }
             SaveState.FAILED -> {
                 viewModel.selling.reset()
-                binding.root.showSaveFailed { sell() }
+                binding.root.showSaveFailed(message = viewModel.selling.errorMessage) { sell() }
             }
             SaveState.LIMIT_REACHED -> {
                 viewModel.selling.reset()
@@ -242,7 +242,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
             }
             SaveState.FAILED -> {
                 viewModel.restocking.reset()
-                binding.root.showSaveFailed { save() }
+                binding.root.showSaveFailed(message = viewModel.restocking.errorMessage) { save() }
             }
             else -> Unit
         }

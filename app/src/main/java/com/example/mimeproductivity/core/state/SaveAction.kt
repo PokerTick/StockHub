@@ -13,9 +13,14 @@ class SaveAction(private val scope: CoroutineScope) {
     private val _state = MutableStateFlow(SaveState.IDLE)
     val state = _state.asStateFlow()
 
+    // Why the last write failed, when the server said so. Kept after reset, which screens call first.
+    var errorMessage: String? = null
+        private set
+
     fun run(write: suspend () -> Unit) {
         if (_state.value == SaveState.SAVING) return
         _state.value = SaveState.SAVING
+        errorMessage = null
         scope.launch {
             _state.value = try {
                 write()
@@ -24,6 +29,9 @@ class SaveAction(private val scope: CoroutineScope) {
                 throw e
             } catch (e: DailyLimitException) {
                 SaveState.LIMIT_REACHED
+            } catch (e: ServerMessageException) {
+                errorMessage = e.message
+                SaveState.FAILED
             } catch (e: Exception) {
                 SaveState.FAILED
             }

@@ -55,12 +55,12 @@ class LoginActivity : AppCompatActivity() {
                         openHome()
                     } else if (state == SaveState.FAILED) {
                         viewModel.signingIn.reset()
-                        binding.root.showSaveFailed { login() }
+                        binding.root.showSaveFailed(message = viewModel.signingIn.errorMessage) { login() }
                     }
                 }
             }
         }
-        // TODO: login, forgot password, Google sign-in (needs backend).
+        // TODO: forgot password and Google sign-in.
         binding.buttonForgot.markUnavailable()
         binding.buttonGoogle.markUnavailable()
         if (isTaskRoot) skipWhenSignedIn()
