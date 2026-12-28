@@ -2,8 +2,8 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import express, { Request, Response } from 'express';
-import { configureApp } from '../src/app.bootstrap';
-import { AppModule } from '../src/app.module';
+import { configureApp } from './app.bootstrap';
+import { AppModule } from './app.module';
 
 let cachedServerPromise: Promise<express.Express> | null = null;
 
