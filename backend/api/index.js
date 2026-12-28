@@ -1,10 +1,3 @@
-import express from 'express';
+const serverless = require('../dist/serverless');
 
-const app = express();
-app.use(express.json());
-
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
-
-export default app;
+module.exports = serverless.default || serverless;
