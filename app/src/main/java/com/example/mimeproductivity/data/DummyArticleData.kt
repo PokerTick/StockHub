@@ -3,7 +3,7 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.ArticleSection
 import com.example.mimeproductivity.model.GuideArticle
 
-// TODO: replace with GET /knowledge/modules; this text is sample content, not reviewed guidance.
+// Sample content, not reviewed guidance.
 object DummyArticleData {
     private val articles = listOf(
         GuideArticle(

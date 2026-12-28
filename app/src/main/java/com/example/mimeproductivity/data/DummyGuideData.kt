@@ -4,7 +4,6 @@ import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.model.GuideModule
 import com.example.mimeproductivity.model.GuideNote
 
-// TODO: replace with API data.
 object DummyGuideData {
     val modules = listOf(
         GuideModule(

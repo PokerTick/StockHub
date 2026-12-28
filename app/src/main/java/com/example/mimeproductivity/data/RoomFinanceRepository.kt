@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-// TODO: sync with POST /transactions once the API is ready.
 class RoomFinanceRepository private constructor(
     private val dao: FinanceDao,
     private val profile: StateFlow<UserProfile>,

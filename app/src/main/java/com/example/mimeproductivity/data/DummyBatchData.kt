@@ -3,7 +3,6 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.ProductBatch
 import java.time.LocalDate
 
-// TODO: replace with product batches from the API.
 // Dates are relative to today so every expiry color stays visible in the demo.
 object DummyBatchData {
     fun batches(today: LocalDate = LocalDate.now()) = listOf(

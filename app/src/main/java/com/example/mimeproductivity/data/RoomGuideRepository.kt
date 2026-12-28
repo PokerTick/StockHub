@@ -17,7 +17,6 @@ private class GuideCache {
     val doneTasks = MutableStateFlow(emptySet<String>())
 }
 
-// TODO: sync with PATCH /guides/progress once the API is ready.
 class RoomGuideRepository private constructor(
     private val dao: GuideDao,
     private val cache: GuideCache,

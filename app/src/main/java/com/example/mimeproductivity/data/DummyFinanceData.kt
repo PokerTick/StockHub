@@ -9,7 +9,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-// TODO: replace with API data.
 // Dates are relative to today so every period (daily, weekly, monthly) has figures in the demo.
 object DummyFinanceData {
     fun transactions(today: LocalDate = LocalDate.now()): List<Transaction> {

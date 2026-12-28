@@ -20,7 +20,6 @@ private class StockCache {
     val sales = MutableStateFlow(emptyList<Sale>())
 }
 
-// TODO: sync with the inventory API once it is ready.
 class RoomStockRepository private constructor(
     private val dao: StockDao,
     private val finance: FinanceRepository,

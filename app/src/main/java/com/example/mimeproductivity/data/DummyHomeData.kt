@@ -3,7 +3,6 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.Sale
 import java.time.LocalDate
 
-// TODO: replace with stock movements from the API.
 // Behind "Produk Terlaris" and the runout forecast. p4 has too little history on purpose.
 object DummyHomeData {
     fun sales(today: LocalDate = LocalDate.now()): List<Sale> =

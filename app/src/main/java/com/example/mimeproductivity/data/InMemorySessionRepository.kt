@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// TODO: the role should come from the signed-in account; the backend must still enforce it (403 for STAFF).
 class InMemorySessionRepository(
     private val store: SessionStore,
     scope: CoroutineScope = CoroutineScope(Dispatchers.Main),
@@ -52,17 +51,16 @@ class InMemorySessionRepository(
     private val _staff = MutableStateFlow(emptyList<StaffMember>())
     override val staff: StateFlow<List<StaffMember>> = _staff.asStateFlow()
 
-    // TODO: call POST /business/staff. The password goes to the server and is never kept here.
+    // The password is dropped: without a server there is no account to create.
     override suspend fun addStaff(name: String, phone: String, password: String) {
         _staff.update { it + StaffMember(name, phone) }
     }
 
-    // TODO: call DELETE /business/staff, which also ends that account's sessions.
     override suspend fun removeStaff(phone: String) {
         _staff.update { staff -> staff.filterNot { it.phone == phone } }
     }
 
-    // TODO: call POST /auth/login and /auth/register; every valid form is accepted until then.
+    // Without a server every valid form is accepted.
     override suspend fun login(phone: String, password: String) = store.save(profile.value)
 
     override val consent = store.consent
@@ -90,13 +88,12 @@ class InMemorySessionRepository(
         store.save(profile.value)
     }
 
-    // TODO: send PATCH /profile/onboarding.
     override suspend fun saveOnboarding(hasBusiness: Boolean, businessType: String) {
         _profile.update { it.copy(hasBusiness = hasBusiness, businessType = businessType) }
         store.save(profile.value)
     }
 
-    // TODO: call the account deletion endpoint; nothing is stored on a server yet.
+    // Nothing is stored on a server, so there is nothing to delete.
     override suspend fun requestDeletion() = Unit
 
     override fun setRole(role: Role) {

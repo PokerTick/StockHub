@@ -26,7 +26,6 @@ abstract class StockHubDatabase : RoomDatabase() {
     abstract fun seedDao(): SeedDao
 }
 
-// TODO: remove the sample data once the API provides the real records.
 suspend fun StockHubDatabase.seedSampleData() = withTransaction {
     if (seedDao().count() == 0) {
         stockDao().saveProducts(DummyStockData.products.map { it.toEntity() })
