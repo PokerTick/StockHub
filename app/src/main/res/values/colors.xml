@@ -28,9 +28,9 @@
     <color name="surface_container">#E6EEFF</color>
     <color name="surface_container_high">#DEE9FC</color>
     <color name="surface_container_highest">#D9E3F6</color>
-    <color name="outline">#907067</color>
+    <color name="outline">#82655D</color>
     <color name="outline_variant">#E4BEB4</color>
-    <color name="hint">#907067</color>
+    <color name="hint">#82655D</color>
     <color name="google_blue">#4285F4</color>
     <color name="google_green">#34A853</color>
     <color name="google_yellow">#FBBC05</color>

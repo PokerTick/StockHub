@@ -13,7 +13,7 @@
         android:id="@+id/header"
         layout="@layout/view_main_header" />
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -49,16 +49,21 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/stock_title"
+                        android:maxLines="1"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="@dimen/autosize_min"
+                        app:autoSizeMaxTextSize="@dimen/text_heading_large"
                         android:textAppearance="?attr/textAppearanceTitleLarge"
                         android:accessibilityHeading="true" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/stock_subtitle"
+                        android:id="@+id/text_store"
+                        tools:text="Toko Berkah Utama • Gudang Depan"
                         android:textAppearance="@style/TextAppearance.StockHub.Subtitle"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -104,6 +109,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/stock_search_hint"
+                    android:textColorHint="@color/hint"
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:maxLines="1"
@@ -182,7 +188,7 @@
                         android:padding="@dimen/space_sm">
 
                         <ImageView
-                            android:layout_width="@dimen/info_icon"
+                            android:layout_width="@dimen/stat_icon_stock"
                             android:layout_height="@dimen/info_icon"
                             android:background="@drawable/bg_info"
                             android:importantForAccessibility="no"
@@ -236,7 +242,7 @@
                         android:padding="@dimen/space_sm">
 
                         <ImageView
-                            android:layout_width="@dimen/info_icon"
+                            android:layout_width="@dimen/stat_icon_stock"
                             android:layout_height="@dimen/info_icon"
                             android:background="@drawable/bg_badge_low"
                             android:importantForAccessibility="no"
@@ -294,7 +300,7 @@
                     style="@style/Widget.StockHub.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/stock_sort"
+                    tools:text="Urutkan: Terlaris"
                     app:icon="@drawable/ic_sort"
                     android:textSize="@dimen/text_label"
                     app:iconSize="@dimen/chip_icon" />
@@ -309,6 +315,15 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:itemCount="3"
                 tools:listitem="@layout/item_product" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_export"
+                style="@style/Widget.StockHub.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/stock_export" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -378,6 +393,13 @@
                 app:iconGravity="textStart" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/load"
+        layout="@layout/view_load_state"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
     <include
         android:id="@+id/nav"

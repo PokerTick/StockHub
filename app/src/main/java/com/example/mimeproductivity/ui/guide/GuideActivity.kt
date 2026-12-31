@@ -2,7 +2,6 @@ package com.example.mimeproductivity.ui.guide
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -14,9 +13,11 @@ import com.example.mimeproductivity.databinding.ActivityGuideBinding
 import com.example.mimeproductivity.model.GuideCategory
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.ui.article.ArticleReaderActivity
+import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForMainScreen
 import com.example.mimeproductivity.ui.common.setUpHeader
 import com.example.mimeproductivity.ui.common.setUpTabs
+import com.example.mimeproductivity.ui.common.show
 import com.example.mimeproductivity.ui.steps.GuideStepsActivity
 import kotlinx.coroutines.launch
 
@@ -29,7 +30,7 @@ class GuideActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableLightEdgeToEdge()
         binding = ActivityGuideBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForMainScreen(binding.nav.root)
@@ -37,6 +38,7 @@ class GuideActivity : AppCompatActivity() {
         setUpHeader(binding.header)
 
         binding.listModules.adapter = adapter
+        binding.buttonSeeAll.setOnClickListener { viewModel.toggleShowAll() }
         binding.buttonBack.setOnClickListener { finish() }
         binding.cardProgress.setOnClickListener {
             startActivity(Intent(this, GuideStepsActivity::class.java))
@@ -50,6 +52,24 @@ class GuideActivity : AppCompatActivity() {
                     }
                 }
                 launch { viewModel.progress.collect(::showProgress) }
+                launch {
+                    viewModel.showingAll.collect {
+                        binding.buttonSeeAll.setText(
+                            if (it) R.string.guide_see_less else R.string.guide_see_all
+                        )
+                    }
+                }
+                launch {
+                    viewModel.stage.collect { running ->
+                        binding.textRecommended.isVisible = running != null
+                        if (running != null) {
+                            binding.textRecommended.setText(
+                                if (running) R.string.guide_order_running else R.string.guide_order_new
+                            )
+                        }
+                    }
+                }
+                launch { viewModel.loadState.collect { binding.load.show(it, binding.scrollContent, viewModel::retry) } }
                 viewModel.category.collect(::showCategories)
             }
         }
@@ -60,7 +80,6 @@ class GuideActivity : AppCompatActivity() {
         categoryCards.forEach { (card, category) ->
             card.root.setOnClickListener { viewModel.toggleCategory(category) }
         }
-        // TODO: see all, notifications.
     }
 
     private val categoryCards by lazy {

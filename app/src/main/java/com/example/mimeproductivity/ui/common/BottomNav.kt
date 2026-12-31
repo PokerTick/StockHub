@@ -2,6 +2,7 @@ package com.example.mimeproductivity.ui.common
 
 import android.app.Activity
 import android.content.Intent
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mimeproductivity.R
 import com.example.mimeproductivity.databinding.ViewBottomNavBinding
@@ -16,6 +17,9 @@ fun AppCompatActivity.setUpTabs(bar: ViewBottomNavBinding, currentTab: Int) {
     bar.fabAdd.setOnClickListener { openQuickActions() }
     val nav = bar.bottomNav
     nav.selectedItemId = currentTab
+    // The empty slot under the center button is not a real tab; menu items have no binding.
+    nav.findViewById<View>(R.id.nav_placeholder).importantForAccessibility =
+        View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
     nav.setOnItemSelectedListener { item ->
         if (item.itemId != currentTab) openTab(item.itemId)
         item.itemId == currentTab

@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.mimeproductivity.R
@@ -55,9 +56,33 @@ class SalesChartView @JvmOverloads constructor(
         null
     }
 
-    fun setValues(values: List<Long>) {
+    private var selected = 0
+    private var touchedIndex: Int? = null
+
+    // Called with the column to show; keyboard and TalkBack clicks step through the days.
+    var onDayPicked: (Int) -> Unit = {}
+
+    fun show(values: List<Long>, selected: Int) {
         this.values = values
+        this.selected = selected
         invalidate()
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (values.isEmpty()) return false
+        // A scroll that starts on the chart is cancelled by the parent, so only a real tap picks.
+        if (event.actionMasked == MotionEvent.ACTION_UP) {
+            touchedIndex = (event.x * values.size / width).toInt().coerceIn(values.indices)
+            performClick()
+        }
+        return true
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        if (values.isNotEmpty()) onDayPicked(touchedIndex ?: ((selected + 1) % values.size))
+        touchedIndex = null
+        return true
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -104,9 +129,9 @@ class SalesChartView @JvmOverloads constructor(
         canvas.drawPath(line, linePaint)
 
         if (values.max() > 0) {
-            val peak = values.indexOf(values.max())
-            canvas.drawCircle(xs[peak], ys[peak], dotRadius, dotRingPaint)
-            canvas.drawCircle(xs[peak], ys[peak], dotRadius - lineWidth, dotPaint)
+            val index = selected.coerceIn(values.indices)
+            canvas.drawCircle(xs[index], ys[index], dotRadius, dotRingPaint)
+            canvas.drawCircle(xs[index], ys[index], dotRadius - lineWidth, dotPaint)
         }
     }
 

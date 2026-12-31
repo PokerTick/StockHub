@@ -3,7 +3,6 @@ package com.example.mimeproductivity.data
 import com.example.mimeproductivity.model.GuideStep
 import com.example.mimeproductivity.model.GuideTask
 
-// TODO: replace with GET /guides/steps?businessType= once the curriculum JSON is final.
 object DummyGuideSteps {
     val steps = listOf(
         step("s1", "Ide Usaha", "Pastikan produkmu dicari orang.",
