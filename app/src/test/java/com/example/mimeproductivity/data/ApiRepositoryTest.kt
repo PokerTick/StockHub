@@ -1,6 +1,9 @@
 package com.example.mimeproductivity.data
 
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import com.example.mimeproductivity.core.state.LoadState
 import com.example.mimeproductivity.core.state.SaveAction
 import com.example.mimeproductivity.core.state.SaveState
@@ -18,6 +21,8 @@ import com.google.gson.JsonParser
 import java.io.File
 import java.time.LocalDateTime
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -56,7 +61,13 @@ class ApiRepositoryTest {
         override fun encrypt(plain: String) = plain
         override fun decrypt(stored: String) = stored
     }
-    private val tokens by lazy { TokenStore(dataStore("tokens"), plainCipher) }
+    // In memory, because DataStore cannot replace an existing file on Windows and tokens are saved twice.
+    private val tokenData = object : DataStore<Preferences> {
+        override val data = MutableStateFlow(emptyPreferences())
+        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) =
+            transform(data.value).also { data.value = it }
+    }
+    private val tokens = TokenStore(tokenData, plainCipher)
     private val api by lazy { ApiClient.create(tokens, server.url("/api/v1/").toString()) }
     private val labels = listOf("Kuliner", "Kelontong", "Fashion", "Jasa", "Lainnya")
 
@@ -292,6 +303,26 @@ class ApiRepositoryTest {
         stock.refresh()
 
         assertEquals(LoadState.ERROR, stock.loadState.value)
-        assertEquals(2, calls.size)
+        assertEquals(1, calls.count { it.route == "GET products" })
+        assertEquals(1, calls.count { it.route == "POST auth/refresh" })
+    }
+
+    @Test
+    fun stockListsLoadAtTheSameTime() = runBlocking {
+        stubStock()
+        // Each answer waits for the other two requests, so loading one by one would time out.
+        val arrived = CountDownLatch(3)
+        listOf("GET products", "GET inventory/batches", "GET inventory/movements").forEach { route ->
+            val answer = answers.getValue(route)
+            on(route) {
+                arrived.countDown()
+                if (arrived.await(5, TimeUnit.SECONDS)) answer(it) else MockResponse().setResponseCode(504)
+            }
+        }
+        val stock = ApiStockRepository(api, ApiFinanceRepository(api, owner()))
+
+        stock.refresh()
+
+        assertEquals(LoadState.READY, stock.loadState.value)
     }
 }

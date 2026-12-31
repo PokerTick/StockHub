@@ -8,6 +8,8 @@ import com.example.mimeproductivity.model.GuideArticle
 import com.example.mimeproductivity.model.GuideModule
 import com.example.mimeproductivity.model.GuideProgress
 import com.example.mimeproductivity.model.GuideStep
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,8 +31,11 @@ class ApiGuideRepository private constructor(
     constructor(api: StockHubApi) : this(api, RemoteGuide())
 
     private constructor(api: StockHubApi, cache: RemoteGuide) : this(api, cache, CachedTable {
-        val steps = apiCall { api.guideSteps() }.getOrThrow().steps.orEmpty()
-        val modules = apiCall { api.modules() }.getOrThrow().modules.orEmpty()
+        val (steps, modules) = coroutineScope {
+            val steps = async { apiCall { api.guideSteps() }.getOrThrow().steps.orEmpty() }
+            val modules = async { apiCall { api.modules() }.getOrThrow().modules.orEmpty() }
+            steps.await() to modules.await()
+        }
         cache.steps.value = steps.map { it.toModel() }
         cache.doneTasks.value = steps.flatMap { it.tasks.orEmpty() }
             .filter { it.isCompleted == true }

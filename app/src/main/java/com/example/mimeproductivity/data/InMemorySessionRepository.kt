@@ -93,6 +93,8 @@ class InMemorySessionRepository(
         store.save(profile.value)
     }
 
+    override val deletesAccount = false
+
     // Nothing is stored on a server, so there is nothing to delete.
     override suspend fun requestDeletion() = Unit
 

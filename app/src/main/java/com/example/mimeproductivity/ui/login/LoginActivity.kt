@@ -19,6 +19,7 @@ import com.example.mimeproductivity.ui.common.markUnavailable
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.example.mimeproductivity.ui.home.HomeActivity
 import com.example.mimeproductivity.ui.register.RegisterActivity
 import kotlinx.coroutines.launch
@@ -49,7 +50,7 @@ class LoginActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.signingIn.state.collect { state ->
-                    binding.buttonLogin.isEnabled = state != SaveState.SAVING
+                    binding.buttonLogin.showSaving(state == SaveState.SAVING)
                     if (state == SaveState.SAVED) {
                         viewModel.signingIn.reset()
                         openHome()

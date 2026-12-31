@@ -2,8 +2,10 @@ package com.example.mimeproductivity.data
 
 import com.example.mimeproductivity.core.state.LoadState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -16,9 +18,15 @@ class CachedTable(private val load: suspend () -> Unit) : Loadable {
 
     override suspend fun refresh() = lock.withLock { reload() }
 
-    suspend fun write(change: suspend () -> Unit) = lock.withLock {
-        change()
-        reload()
+    // alsoReload is for another table the change touches; both load at once to keep saving short.
+    suspend fun write(alsoReload: suspend () -> Unit = {}, change: suspend () -> Unit) = finishWrite {
+        lock.withLock {
+            change()
+            coroutineScope {
+                launch { alsoReload() }
+                reload()
+            }
+        }
     }
 
     private suspend fun reload() {

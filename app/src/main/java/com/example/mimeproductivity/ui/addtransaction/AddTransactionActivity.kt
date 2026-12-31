@@ -14,6 +14,7 @@ import com.example.mimeproductivity.databinding.ActivityAddTransactionBinding
 import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.example.mimeproductivity.ui.paywall.showDailyLimit
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
@@ -86,7 +87,7 @@ class AddTransactionActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.saving.state.collect { state ->
-                        binding.buttonSave.isEnabled = state != SaveState.SAVING
+                        binding.buttonSave.showSaving(state == SaveState.SAVING)
                         when (state) {
                             SaveState.SAVED -> {
                                 viewModel.saving.reset()

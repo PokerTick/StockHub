@@ -38,6 +38,7 @@ import com.example.mimeproductivity.ui.common.showScanFailed
 import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showPhoto
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
@@ -204,7 +205,7 @@ class AddStockActivity : AppCompatActivity() {
                 }
                 launch {
                     viewModel.saving.state.collect { state ->
-                        binding.buttonSave.isEnabled = state != SaveState.SAVING
+                        binding.buttonSave.showSaving(state == SaveState.SAVING)
                         when (state) {
                             SaveState.SAVED -> {
                                 viewModel.saving.reset()

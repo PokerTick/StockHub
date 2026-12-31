@@ -18,6 +18,7 @@ import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
@@ -96,7 +97,7 @@ class StaffActivity : AppCompatActivity() {
     }
 
     private fun showSaveState(state: SaveState) {
-        binding.buttonAdd.isEnabled = state != SaveState.SAVING
+        binding.buttonAdd.showSaving(state == SaveState.SAVING)
         if (state == SaveState.SAVED) {
             viewModel.saving.reset()
             listOf(binding.inputName, binding.inputPhone, binding.inputPassword).forEach { it.text = null }

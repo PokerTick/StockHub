@@ -19,6 +19,7 @@ import com.example.mimeproductivity.ui.common.enableLightEdgeToEdge
 import com.example.mimeproductivity.ui.common.padForSystemBarsAndKeyboard
 import com.example.mimeproductivity.ui.common.showFieldError
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import kotlinx.coroutines.launch
 
 class EditProfileActivity : AppCompatActivity() {
@@ -88,7 +89,7 @@ class EditProfileActivity : AppCompatActivity() {
     }
 
     private fun showSaveState(state: SaveState) {
-        binding.buttonSave.isEnabled = state != SaveState.SAVING
+        binding.buttonSave.showSaving(state == SaveState.SAVING)
         if (state == SaveState.SAVED) {
             viewModel.saving.reset()
             Toast.makeText(this, R.string.edit_saved, Toast.LENGTH_SHORT).show()

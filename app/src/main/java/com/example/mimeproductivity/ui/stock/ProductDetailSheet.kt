@@ -23,6 +23,7 @@ import com.example.mimeproductivity.ui.common.expiryPicker
 import com.example.mimeproductivity.ui.common.onDatePicked
 import com.example.mimeproductivity.ui.common.showExpiry
 import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.example.mimeproductivity.ui.paywall.showDailyLimit
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -182,7 +183,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
     }
 
     private fun showSaleState(state: SaveState) {
-        binding.buttonSell.isEnabled = state != SaveState.SAVING
+        binding.buttonSell.showSaving(state == SaveState.SAVING)
         when (state) {
             SaveState.SAVED -> {
                 viewModel.selling.reset()
@@ -229,7 +230,7 @@ class ProductDetailSheet : BottomSheetDialogFragment() {
     }
 
     private fun showRestockState(state: SaveState) {
-        binding.buttonRestock.isEnabled = state != SaveState.SAVING
+        binding.buttonRestock.showSaving(state == SaveState.SAVING)
         when (state) {
             SaveState.SAVED -> {
                 viewModel.restocking.reset()
