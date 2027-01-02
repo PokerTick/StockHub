@@ -396,6 +396,9 @@
     <string name="paywall_row_description">%1$s: Gratis %2$s, Premium %3$s</string>
     <string name="paywall_upgrade">Upgrade ke Premium</string>
     <string name="paywall_later">Nanti Saja</string>
+    <string name="paywall_sandbox">Ini simulasi untuk demo. Tidak ada uang yang dibayarkan.</string>
+    <string name="paywall_upgraded">Akunmu sudah Premium.</string>
+    <string name="paywall_failed">Upgrade gagal. Periksa koneksi lalu coba lagi.</string>
     <string name="paywall_unavailable">Pembayaran belum tersedia di versi ini.</string>
     <string name="profile_premium_subtitle">Transaksi tanpa batas dan semua riwayat</string>
     <string name="auth_error_name_required">Nama lengkap wajib diisi.</string>

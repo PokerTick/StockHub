@@ -12,6 +12,7 @@ import com.example.mimeproductivity.data.remote.dto.OnboardingRequest
 import com.example.mimeproductivity.data.remote.dto.ProfileRequest
 import com.example.mimeproductivity.data.remote.dto.RegisterRequest
 import com.example.mimeproductivity.data.remote.dto.StaffRequest
+import com.example.mimeproductivity.data.remote.dto.UpgradeRequest
 import com.example.mimeproductivity.data.remote.dto.UserDto
 import com.example.mimeproductivity.model.Role
 import com.example.mimeproductivity.model.StaffMember
@@ -28,6 +29,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 private val SIGNED_OUT = UserProfile("", "", "", "", "", Role.STAFF)
+private const val PREMIUM_PLAN = "PREMIUM_MONTHLY"
 private const val LOGOUT_TIMEOUT_MS = 3_000L
 
 class ApiSessionRepository(
@@ -172,6 +174,14 @@ class ApiSessionRepository(
     // The server deletes the business and its staff accounts at once.
     override suspend fun requestDeletion() {
         apiAction { api.deleteAccount() }.getOrThrow()
+    }
+
+    override val canUpgrade = true
+
+    override suspend fun upgradeToPremium() = finishWrite {
+        val data = apiCall { api.upgrade(UpgradeRequest(PREMIUM_PLAN)) }.getOrThrow()
+        if (data.business?.tier != PREMIUM_TIER) throw ApiException("Plan was not changed")
+        _profile.update { it.copy(isPremium = true) }
     }
 
     // The role and the limit come from the server, so the demo switches do nothing here.

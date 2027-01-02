@@ -164,6 +164,41 @@ class ApiRepositoryTest {
     }
 
     @Test
+    fun upgradeTurnsTheAccountPremium() = runBlocking {
+        on("POST billing/upgrade-sandbox") {
+            ok("""{"plan":"PREMIUM_MONTHLY","sandboxVerified":true,"business":{"id":"b1","name":"Toko",
+                "businessType":"OTHER","tier":"PREMIUM","dailyTxLimit":150}}""")
+        }
+        val session = ApiSessionRepository(
+            api, SessionStore(dataStore("session")), tokens, BusinessTypeCodes(labels), scope,
+        )
+
+        session.upgradeToPremium()
+
+        assertTrue(session.profile.value.isPremium)
+        assertEquals("PREMIUM_MONTHLY", calls.single().json["plan"].asString)
+    }
+
+    @Test
+    fun rejectedUpgradeKeepsTheFreePlan() = runBlocking {
+        on("POST billing/upgrade-sandbox") {
+            MockResponse().setResponseCode(403).setBody(
+                """{"success":false,"error":{"code":"FORBIDDEN","message":"Khusus pemilik."}}""",
+            )
+        }
+        val session = ApiSessionRepository(
+            api, SessionStore(dataStore("session")), tokens, BusinessTypeCodes(labels), scope,
+        )
+        val saving = SaveAction(scope)
+
+        saving.run { session.upgradeToPremium() }
+
+        saving.state.first { it == SaveState.FAILED }
+        assertEquals("Khusus pemilik.", saving.errorMessage)
+        assertFalse(session.profile.value.isPremium)
+    }
+
+    @Test
     fun businessTypeCodesMatchTheServerEnum() {
         val codes = BusinessTypeCodes(labels)
 

@@ -4,19 +4,30 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.mimeproductivity.R
+import com.example.mimeproductivity.core.state.SaveState
 import com.example.mimeproductivity.databinding.BottomSheetPaywallBinding
 import com.example.mimeproductivity.databinding.ViewPlanRowBinding
+import com.example.mimeproductivity.ui.common.showSaveFailed
+import com.example.mimeproductivity.ui.common.showSaving
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
 class PaywallSheet : BottomSheetDialogFragment() {
     private var _binding: BottomSheetPaywallBinding? = null
     private val binding get() = _binding!!
+    private val viewModel by lazy { ViewModelProvider(this)[PaywallViewModel::class.java] }
 
     private data class PlanRow(
         @StringRes val feature: Int,
@@ -57,11 +68,30 @@ class PaywallSheet : BottomSheetDialogFragment() {
                 )
             }
         }
+        binding.textSandbox.isVisible = viewModel.canUpgrade
         binding.buttonUpgrade.setOnClickListener {
-            // TODO: call POST /billing/upgrade-sandbox, then open the Midtrans sandbox checkout link.
-            Snackbar.make(binding.root, R.string.paywall_unavailable, Snackbar.LENGTH_LONG).show()
+            if (viewModel.canUpgrade) viewModel.upgrade()
+            else Snackbar.make(binding.root, R.string.paywall_unavailable, Snackbar.LENGTH_LONG).show()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.upgrading.state.collect(::showUpgradeState)
+            }
         }
         binding.buttonLater.setOnClickListener { dismiss() }
+    }
+
+    private fun showUpgradeState(state: SaveState) {
+        binding.buttonUpgrade.showSaving(state == SaveState.SAVING)
+        if (state == SaveState.SAVED) {
+            viewModel.upgrading.reset()
+            Toast.makeText(requireContext(), R.string.paywall_upgraded, Toast.LENGTH_LONG).show()
+            dismiss()
+        } else if (state == SaveState.FAILED) {
+            viewModel.upgrading.reset()
+            val message = viewModel.upgrading.errorMessage ?: getString(R.string.paywall_failed)
+            binding.root.showSaveFailed(message = message) { viewModel.upgrade() }
+        }
     }
 
     // On short screens (landscape) the default peek height hides the buttons; open fully instead.

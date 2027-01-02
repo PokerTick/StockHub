@@ -88,6 +88,15 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <TextView
+            android:id="@+id/text_sandbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/paywall_sandbox"
+            android:textAppearance="@style/TextAppearance.StockHub.Body"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
         <Button
             android:id="@+id/button_upgrade"
             style="@style/Widget.StockHub.Button.Raised"

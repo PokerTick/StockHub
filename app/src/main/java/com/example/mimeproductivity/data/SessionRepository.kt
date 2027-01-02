@@ -44,6 +44,12 @@ interface SessionRepository {
     // Right to erasure under UU PDP; the server does the deleting.
     suspend fun requestDeletion()
 
+    // False without a server: there is no plan to change.
+    val canUpgrade: Boolean
+
+    // Simulated payment: the server turns the plan to Premium without charging anyone.
+    suspend fun upgradeToPremium()
+
     // Demo only: lets the owner preview what a staff account sees.
     fun setRole(role: Role)
 

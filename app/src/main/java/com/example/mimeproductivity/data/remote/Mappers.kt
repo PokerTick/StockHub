@@ -35,6 +35,8 @@ import java.time.format.DateTimeFormatter
 // The PRD counts business days in this zone.
 val BUSINESS_ZONE: ZoneId = ZoneId.of("Asia/Jakarta")
 
+internal const val PREMIUM_TIER = "PREMIUM"
+
 private const val ISO_DATE_LENGTH = 10
 
 private fun <T : Any> T?.required(field: String): T =
@@ -153,6 +155,6 @@ fun UserDto.toProfile(business: BusinessDto?, types: BusinessTypeCodes) = UserPr
     // An unknown role gets the fewest rights.
     role = if (role == "OWNER") Role.OWNER else Role.STAFF,
     hasBusiness = business?.hasExistingBusiness,
-    isPremium = business?.tier == "PREMIUM",
+    isPremium = business?.tier == PREMIUM_TIER,
     dailyLimit = business?.dailyTxLimit ?: DailyUsage.FREE_LIMIT,
 )

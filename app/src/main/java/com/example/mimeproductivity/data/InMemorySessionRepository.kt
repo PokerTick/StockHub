@@ -98,6 +98,10 @@ class InMemorySessionRepository(
     // Nothing is stored on a server, so there is nothing to delete.
     override suspend fun requestDeletion() = Unit
 
+    override val canUpgrade = false
+
+    override suspend fun upgradeToPremium() = throw UnsupportedOperationException("Needs a server")
+
     override fun setRole(role: Role) {
         _profile.update { it.copy(role = role) }
     }
